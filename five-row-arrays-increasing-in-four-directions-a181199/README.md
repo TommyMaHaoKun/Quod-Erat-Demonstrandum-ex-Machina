@@ -48,4 +48,4 @@ Proof with exact symbolic certificates. The proof and the programs were produced
 
 ## License
 
-The paper is licensed under [CC BY 4.0](../LICENSE-CC-BY-4.0.txt), and so are the certificates; the code is under the [MIT License](../LICENSE). The two OEIS-derived files in `reproducibility/data/` remain under the OEIS's CC BY-SA 4.0 license.
+Original material is licensed under [MITNC-1.0](../LICENSE). The two OEIS-derived files in `reproducibility/data/` remain under the OEIS's CC BY-SA 4.0 license.

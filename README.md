@@ -72,6 +72,6 @@ These are AI-generated mathematical results. Each proof was checked by internal 
 
 ## License
 
-- **Code** — all programs in the `reproducibility/` folders and Lean source/configuration files in the `lean/` folders — is released under the [MIT License](LICENSE).
-- **Papers, READMEs, certificates and data** are released under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt) (CC BY 4.0). Please credit the paper's author and link to this repository.
+Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). Please credit the paper's author and link to this repository.
+
 - **Exceptions:** `four-row-arrays-increasing-in-four-directions-a181198/reproducibility/data/OEIS_b181198.txt` is taken from the [OEIS](https://oeis.org/A181198). `five-row-arrays-increasing-in-four-directions-a181199/reproducibility/data/OEIS_b181199.txt` and `oeis_recurrence.json` in the same folder are taken from the [OEIS](https://oeis.org/A181199). All three remain under their original CC BY-SA 4.0 license.

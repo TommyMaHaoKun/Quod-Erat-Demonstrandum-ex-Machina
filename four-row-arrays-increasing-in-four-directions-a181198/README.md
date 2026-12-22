@@ -31,4 +31,4 @@ Analytic proof with exact symbolic certificates. The proof and the programs were
 
 ## License
 
-The paper and data are licensed under [CC BY 4.0](../LICENSE-CC-BY-4.0.txt); the code is under the [MIT License](../LICENSE).
+Original material is licensed under [MITNC-1.0](../LICENSE).

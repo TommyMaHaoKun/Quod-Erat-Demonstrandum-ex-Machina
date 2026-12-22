@@ -64,5 +64,4 @@ positive widths. It does not certify the paper's novelty claims, its
 literature survey, or every additional structural classification in the
 paper. Formal checking does not constitute external peer review.
 
-Lean code is covered by the repository's [MIT License](../../LICENSE);
-this documentation is under [CC BY 4.0](../../LICENSE-CC-BY-4.0.txt).
+Original material is licensed under [MITNC-1.0](../../LICENSE).

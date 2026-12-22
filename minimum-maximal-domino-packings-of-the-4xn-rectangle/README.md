@@ -31,4 +31,4 @@ The minimum size and exact count for every positive width have been formalized i
 
 ## License
 
-The paper and data are licensed under [CC BY 4.0](../LICENSE-CC-BY-4.0.txt); the code is under the [MIT License](../LICENSE).
+Original material is licensed under [MITNC-1.0](../LICENSE).

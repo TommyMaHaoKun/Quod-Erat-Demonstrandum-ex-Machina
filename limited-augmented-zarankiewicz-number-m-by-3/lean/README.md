@@ -48,5 +48,4 @@ the local verification record. Formal checking does not establish novelty
 or external peer review of the paper, and its scope is exactly the statement
 described above.
 
-Lean code is covered by the repository's [MIT License](../../LICENSE);
-this documentation is under [CC BY 4.0](../../LICENSE-CC-BY-4.0.txt).
+Original material is licensed under [MITNC-1.0](../../LICENSE).

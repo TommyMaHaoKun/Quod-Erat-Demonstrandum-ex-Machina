@@ -79,6 +79,4 @@ See [VERIFICATION.md](VERIFICATION.md) for the build record and checked
 source hashes. This is formal verification of the stated mathematical
 result, not external peer review of the paper.
 
-Lean code and the build helper are covered by the repository's
-[MIT License](../../LICENSE); documentation is under
-[CC BY 4.0](../../LICENSE-CC-BY-4.0.txt).
+Original material is licensed under [MITNC-1.0](../../LICENSE).

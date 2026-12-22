@@ -30,4 +30,4 @@ The six-term counting formula and the exceptional initial values have been forma
 
 ## License
 
-The paper and data are licensed under [CC BY 4.0](../LICENSE-CC-BY-4.0.txt); the code is under the [MIT License](../LICENSE).
+Original material is licensed under [MITNC-1.0](../LICENSE).
