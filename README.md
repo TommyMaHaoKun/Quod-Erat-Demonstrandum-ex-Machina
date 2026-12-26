@@ -43,6 +43,7 @@ This repository accepts original mathematical results only. Previously published
 | 35 | [Squarefree prime predecessors and OEIS A343087](squarefree-prime-predecessors-a343087/) | Both minima exist for every index and agree on a set of positive lower density. The full equality remains open. | GPT 6.3 Astra | [PDF](squarefree-prime-predecessors-a343087/paper.pdf) |
 | 36 | [Universal real-rootedness for polynomial recurrences](undecidability-of-real-rootedness-for-polynomial-recurrences/) | Undecidable even for a single fixed recurrence over ℤ[t,X] with one integer parameter in its initial polynomials | GPT 6.3 Astra | [PDF](undecidability-of-real-rootedness-for-polynomial-recurrences/paper.pdf) |
 | 37 | [Small discrepancy for binary linear forms](small-discrepancy-for-the-form-2a-plus-3b/) | The classical Erdős–Fuchs obstruction holds exactly for equal positive integer coefficients. Counterexamples for every unequal pair include 2a + 3b. | GPT 6.3 Astra | [PDF](small-discrepancy-for-the-form-2a-plus-3b/paper.pdf) |
+| 38 | [Odd Hardy sums and their limiting law](odd-hardy-sums-and-their-limiting-law/) | An even Schwartz density with unbounded support for the centered fluctuation, and a signed counting identity. Positivity at every modulus remains open. | GPT 6.3 Astra | [Counting](odd-hardy-sums-and-their-limiting-law/paper.pdf) · [Distribution](odd-hardy-sums-and-their-limiting-law/distribution.pdf) |
 
 ## Layout
 
@@ -76,7 +77,7 @@ Build instructions, exact theorem names, and verification records are in each pr
 
 ### Left to Solve
 
-The following files use the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md) and its pinned Lean environment. Each folder gives the statement, scope and commands.
+These projects use the Lean version pinned by [Left to Solve](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md). Each folder specifies how to check its files, including standalone lemmas and reductions.
 
 | Problem | Lean-checked scope | File |
 |---|---|---|
@@ -87,6 +88,7 @@ The following files use the [Left to Solve checker](https://github.com/lefttosol
 | A343087 above 304 | Reduction of prime existence to a shifted-prime estimate and a lower sieve bound | [Lean](squarefree-prime-predecessors-a343087/lean/oeis-a343087.R1.H1.R1.H2.R1.lean) |
 | Real roots in arbitrary-order recurrences | Undecidability of the full decision problem, witnessed by a fixed recurrence | [Lean](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/mo-486445.lean) |
 | Small discrepancy for 2a + 3b | Finite-prefix criterion, a sufficient logarithmic bound and [Fourier separation](small-discrepancy-for-the-form-2a-plus-3b/lean/DigitSeparation.lean). The analytic construction is in the paper. | [Lean](small-discrepancy-for-the-form-2a-plus-3b/lean/FinitePrefixes.lean) |
+| Odd Hardy sums | Cancellation of mixed signs and a lower bound on the positive count in the primitive variables | [Lean](odd-hardy-sums-and-their-limiting-law/lean/PairCancellation.lean) |
 
 ## Status
 

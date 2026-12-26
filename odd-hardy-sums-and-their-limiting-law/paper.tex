@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sgn}{sgn}
+\title{A signed representation formula for the odd part of the Hardy sum}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={A signed representation formula for the odd part of the Hardy sum}}
+\begin{document}
+\maketitle
+For integers $n\ge2$ set
+\[
+ S(h,n)=\sum_{j=1}^{n-1}(-1)^{j+1+\lfloor hj/n\rfloor},\qquad
+ A(n)=\sum_{\substack{1\le h<n\\h+n\ {\rm odd}}}S(h,n).
+\]
+The question raised by Ray~\cite{ray} asks whether $A(n)>0$ for all such $n$.
+It extends the prime-modulus question of Berndt et al.~\cite{bb}.  We
+derive an exact counting formulation. The issue left open by this
+reduction is a comparison of two sets of representations.
+
+For positive coprime odd integers $u<v$ write $\epsilon(u,v)=1$ if
+the least positive inverse of $u$ modulo $v$ is smaller than $v/2$,
+and $\epsilon(u,v)=-1$ otherwise.  Let $\mathcal D_n$ consist of tuples
+of positive odd integers satisfying
+\[
+              ui+vj=2n,\qquad u<v,\qquad \gcd(u,v)=1.
+\]
+Let $B_\pm(n)$ count its tuples with $i=j$ and $\epsilon(u,v)=\pm1$.
+Let $N_{ab}(n)$ count its tuples with $i>j$ and
+\[
+       \epsilon(u,v)=a,\qquad \epsilon(j/g,i/g)=b,\qquad g=\gcd(i,j).
+\]
+Here $a,b\in\{+1,-1\}$, abbreviated by their signs.
+\begin{theorem}\label{main}
+For every $n\ge2$,
+\[
+ A(n)=\sum_{\mathcal D_n}\epsilon(u,v)
+     =B_+(n)+N_{++}(n)-N_{--}(n).
+\]
+Moreover $B_+(n)+B_-(n)=\lfloor n/2\rfloor$ and $B_+(n)\ge1$.
+\end{theorem}
+
+\section{The sign of a pair}
+When $b\ge2$ and $u$ is a positive odd integer coprime to $b$, set
+$\sigma_b(u)=1$ if its least positive inverse modulo $2b$ is less
+than $b$, and $-1$ otherwise. Put $\sigma_1(u)=1$.
+\begin{lemma}\label{sign}
+For $b\ge1$ and positive odd $u$ prime to $b$,
+\[
+ \epsilon(u,u+2b)=\sigma_b(u)=
+ \begin{cases}
+ 1,&u=1,\\
+ (-1)^{\alpha+1},&u>1,\quad \alpha\in\{1,\ldots,u-1\},\
+                   b\alpha\equiv1\pmod u.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The case $u=1$ is immediate. For $u>1$ let $f$ be the integer in
+$(0,u)$ such that $2bf\equiv-1\pmod u$. If $\alpha$ is odd then
+$f=(u-\alpha)/2$, otherwise $f=u-\alpha/2$. Hence $2f<u$ holds
+exactly for odd $\alpha$. For $v=u+2b$, the integer $(1+vf)/u$
+is the least positive inverse of $u$ modulo $v$, and it is less
+than $v/2$ exactly when $2f<u$, since $v>2$. The same calculation
+with $2b$ in place of $v$ works for $b\ge2$. For $b=1$ one has
+$\alpha=1$.
+\end{proof}
+
+\section{Even continued fractions with a marked digit}
+We recall the even continued fraction formula for the Hardy sum
+(cf.\ L\"ageler~\cite{lag}) and give the details for our conventions.
+For coprime positive $h,n$ of opposite parity,
+\[
+ S(h,n)+S(n,h)=1.
+\]
+Indeed, expand $(-1)^m=1+2\sum_{r=1}^m(-1)^r$ in both floor signs.
+The two interior sums partition $1\le j<n$, $1\le r<h$ by
+$r n < j h$ or $r n > j h$ and have total
+$-2(\sum_j(-1)^j)(\sum_r(-1)^r)=0$. The constant terms sum to one.
+Also $S(-h,n)=-S(h,n)$ for coprime $h,n$ by the identity for floors
+of negatives, and $S(h+2n,n)=S(h,n)$. Define $S(h,1)=0$.
+
+Every nonzero reduced $h/n$ with $|h|<n$ and opposite parities has a
+unique finite expansion
+\[
+ \frac{h}{n}=[a_1,\ldots,a_m]_{\rm ev}
+ =\cfrac{1}{a_1-\cfrac{1}{a_2-\ddots-\cfrac1{a_m}}},
+ \qquad a_r\in2\mathbb Z\setminus\{0\}.
+\]
+At each stage $a_1$ is the nearest even integer to $n/h$, and the
+next fraction is $a_1-n/h$. The parity assumption excludes a tie.
+The denominator decreases, opposite parities are preserved and zero
+terminates the expansion. Conversely every such digit word gives a
+fraction of this form, by induction from the last digit. Reciprocity,
+periodicity and oddness give
+\[
+                   S(h,n)=\sum_{r=1}^m\sgn(a_r).
+\]
+For example when $h>0$ the recurrence is
+$S(h,n)=1+S(a_1 h-n,h)$.  Negating all digits treats $h<0$.
+
+First restrict the sum defining $A(n)$ to coprime pairs and denote
+the result by $A_*(n)$. Mark a digit of a word with first digit
+positive. By negating the whole word when the marked digit is
+negative, this is bijectively equivalent to a word with positive
+marked digit $2t$, arbitrary first sign, weighted by that first
+sign. Write it as $(P,2t,Q)$, and write $K(W)$ for the upper
+left entry of the matrix
+\[
+ M(W)=\prod_{a\ {\rm in}\ W}\begin{pmatrix}a&-1\\1&0\end{pmatrix}
+\]
+taken in word order. The empty word has matrix $I$ and fraction
+zero. For a nonempty word, $M_{21}(W)/K(W)$ equals its fraction,
+and $-M_{12}(W)/K(W)$ equals the fraction of its reverse. These
+claims follow by matrix multiplication, or by reversing the
+continuant recursion. In particular the reduced denominator is
+$|K(W)|$, since the determinant is one.
+
+Write the first row of $M(P)$, multiplied by $\sgn K(P)$, as
+$(b,-c)$, and the first column of $M(Q)$, multiplied by
+$\sgn K(Q)$, as $(d,e)^T$. Then $|c|<b$ and $|e|<d$, and both
+pairs are coprime of opposite parity. Conversely these pairs
+determine $P,Q$ uniquely by the continued fraction construction,
+including $(1,0)$ for the empty word. Multiplication gives
+\[
+ n=(2tb-c)d-be
+   =ud+bq,\qquad u=(2t-1)b-c,\qquad q=d-e.
+\]
+The expression is positive by the strict bounds on $c,e$.
+Here $u,q$ are positive odd, $(u,b)=(q,d)=1$ and $q<2d$.
+Conversely $u,b$ determine the unique $t\ge1$ with
+$2(t-1)b<u<2tb$, and thus $c$, while $q,d$ determine $e$.
+Setting
+\[
+                  v=u+2b,\qquad i=2d-q,\qquad j=q
+\]
+therefore gives precisely $\mathcal D_n$ with $\gcd(i,j)=1$.
+
+To identify the weight, if $b=1$ the prefix is empty and the
+first digit is positive. Otherwise write the first column of
+$\sgn K(P)\,M(P)$ as $(b,h')^T$ and its lower right entry as
+$m'$. We have $bm'+ch'=1$, $|h'|<b$, and the sign of $h'$ is
+the first digit sign. Modulo two the digit matrices are the swap
+matrix, so $m'\equiv b\pmod2$ and $h'\not\equiv b\pmod2$.
+Since $c\equiv b-u\pmod{2b}$, the determinant equation implies
+$u h'\equiv b-1\pmod{2b}$. Therefore $h'=b-y$, with $y$ the
+least positive inverse of $u$ modulo $2b$, and the weight equals
+$\epsilon(u,v)$ by Lemma~\ref{sign}.
+
+Finally, if $g$ is odd and $h+n$ is odd, then
+$S(gh,gn)=S(h,n)$. Write each index as $\ell n+j$ with
+$0\le j<n$. The terms at $j=0$, $1\le\ell<g$, cancel.
+Each $j>0$ appears with the alternating signs $(-1)^\ell$
+for $0\le\ell<g$, of sum one. Thus $A(n)=\sum_{g\mid n,\ g\ {\rm odd}} A_*(n/g)$, where $A_*(1)=0$. Multiplying $i,j$
+by $g$ removes the coprimality requirement on that pair and
+gives the first equality of Theorem~\ref{main}.
+
+\section{Separating the two orders}
+Write $L,R,D$ for the sums of $\epsilon(u,v)$ on the three parts
+$i<j$, $i>j$, $i=j$ of $\mathcal D_n$. There is a bijection from
+$i\ne j$ to $v-u>2$ which preserves the sign on $i>j$ and
+reverses it on $i<j$. Put $w=|i-j|$, $\min(i,j)=kw+r$ with
+$0<r<w$, and define
+\[
+ U=k(u+v)+\begin{cases}u,&i>j,\\v,&i<j,\end{cases}
+ \quad V=U+u+v,\quad I=w-r,\quad J=r.
+\]
+Then $UI+VJ=ui+vj$ and the new first pair is coprime.
+For the inverse let $u,v$ be, in increasing order, the positive
+remainder of $U$ modulo $V-U$ and its complement to $V-U$.
+They are distinct because $V-U>2$ and $(U,V)=1$.
+The quotient gives $k$, the selected remainder gives the order
+of $i,j$, and $w=I+J$, $r=J$ complete the reconstruction.
+
+Set $a=(u+v)/2$. By Lemma~\ref{sign},
+$\epsilon(U,V)=\sigma_a(U)$, equal to $\sigma_a(u)$ for $i>j$
+and $-\sigma_a(u)$ for $i<j$ because $v\equiv-u\pmod{2a}$.
+But $\sigma_a(u)=\sigma_{a-u}(u)=\epsilon(u,v)$, again by that
+lemma since $a\equiv a-u\pmod u$.
+
+The omitted tuples with $v-u=2$ all have sign $+1$, and their
+number is $B=\lfloor n/2\rfloor$. Indeed they satisfy $n=um+j$,
+$m=(i+j)/2$, with $0<j<2m$ odd. Every $1\le m<n$ of parity
+opposite to $n$ provides exactly one such representation by
+reducing $n-m$ modulo $2m$. The tuples with $i=j$ also number
+$B$. To see this, start with an odd $t<n$ and take
+$g=\gcd(t,2n)$, $u=t/g$, $v=(2n-t)/g$, $i=j=g$.
+The inverse is $t=ui$. Consequently
+\[
+ L+R+D=B+R-L,\qquad D=B_+-B_-,\qquad B=B_++B_-,
+ \quad\text{so}\quad L=B_-.
+\]
+On the region $i>j$ the involution
+\[
+              (u,v,i,j)\longmapsto(j/g,i/g,gv,gu),
+              \qquad g=\gcd(i,j)
+\]
+exchanges the two signs in the definition of $N_{ab}$. Their
+mixed cases cancel, so $R=N_{++}-N_{--}$. This proves the
+second equality of Theorem~\ref{main}. The tuple
+$(1,2n-1,1,1)$ gives $B_+\ge1$.
+
+
+\section{The part with one short factor}
+An explicit family of positive terms can be extracted from $N_{++}$.
+For $m\ge2$ put
+\[
+ P(m)=m-2+2
+ \sum_{\substack{1<r<m,\ r\ {\rm odd}\\ (r,m)=1\\
+                 \overline m_{r}\ {\rm odd}}}
+ \left(\left\lfloor\frac{m-1}{r}\right\rfloor-1\right),
+\]
+where $\overline m_{r}$ denotes the least positive inverse of $m$
+modulo $r$.  In $N_{ab}(n)$ let $N_{ab}^{\circ}(n)$ denote the portion
+with $\min(u,j/g)>1$.
+\begin{lemma}
+At every modulus,
+\[
+ A(n)=B_+(n)+\sum_{\substack{m\mid n,\ m\ge2\\n/m\ {\rm odd}}}P(m)
+     +N_{++}^{\circ}(n)-N_{--}^{\circ}(n).
+\]
+In particular the first two terms total at least $n-1$.
+\end{lemma}
+\begin{proof}
+Divide $i,j$ by their odd common factor $g$ and write $m=n/g$.
+For each $m$, use the resulting primitive coefficients to set
+$v=u+2a$, $j/g=t$ and $i/g=t+2b$. Thus
+\[
+                m=ut+at+bu,\qquad (a,u)=(b,t)=1,\qquad a,b>0.
+\]
+The two signs are $\epsilon(u,u+2a)$ and $\epsilon(t,t+2b)$.
+When $u=t=1$, both are positive and $a+b=m-1$ gives $m-2$
+choices. If $u=r>1$ and $t=1$ then $a=m-r-rb$. There are
+$\lfloor(m-1)/r\rfloor-1$ choices of $b$ when $(r,m)=1$ and
+none otherwise. The sign for $t=1$ is positive, and by
+Lemma~\ref{sign} the other is positive exactly for odd
+$\overline m_r$. Exchanging the two pairs gives the same contribution
+from $u=1$, $t>1$. This proves the identity. For the bound retain only
+$B_+\ge1$ and the $m-2$ term at $m=n$.
+\end{proof}
+
+There is a single-sum version of the explicit contribution. For positive
+odd $x<n$ put $g_x=\gcd(x,n)$ and
+\[
+ W_n(x)=
+ \begin{cases}
+  n/x-1,& x\mid n,\\
+  2\lfloor n/x\rfloor-1,& x\nmid n,\quad
+       \overline{(n/g_x)}_{\,x/g_x}\ \text{odd},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Then $B_+(n)+\sum P(m)=\sum_{x<n,\ x\ {\rm odd}}W_n(x)$.
+Indeed, in the parametrization of $B_\pm$ by $t=x$ the positive
+test is that of Lemma~\ref{sign} with $u=x/g_x$ and
+$b=(n-x)/g_x$. For $u=1$ the corresponding term of $P(n/g_x)$
+is $n/g_x-2$. For $u>1$ the test is exactly the condition on $r=u$
+in $P(n/g_x)$, and $\lfloor(n/g_x-1)/u\rfloor=\lfloor n/x\rfloor$
+since $x\nmid n$. Conversely every summation index $m,r$ used in
+$P(m)$ yields $x=(n/m)r$ with $g_x=n/m$.
+
+The remaining signed difference need not be nonnegative. For example,
+at $n=314$ the counts are $B_+=73$, $\sum P(m)=560$,
+$N_{++}^{\circ}=52$ and $N_{--}^{\circ}=92$, giving $A(314)=593$.
+
+The next result shows why a fixed linear allowance for this difference
+would be insufficient even at arbitrarily large moduli.
+
+\section{Large fluctuations in the remaining count}
+Write $W(n)=\sum_{x<n,\ x\ {\rm odd}}W_n(x)$ and
+$C(n)=N_{++}^{\circ}(n)-N_{--}^{\circ}(n)=A(n)-W(n)$.
+\begin{theorem}\label{omega}
+Using the residue-class estimate of Ray~\cite[\S11]{ray}, one has
+\[
+ C(n)=\Omega_{\pm}\bigl(n(\log\log n)^2\bigr).
+\]
+More precisely, for every $0<c<\frac{16e^\gamma}{\pi^4}
+(2-12/\pi^2)$ and every sufficiently large $X$, both
+$C(n)>cn(\log\log n)^2$ and $C(n)<-cn(\log\log n)^2$ occur in
+$X<n\le2X$.
+\end{theorem}
+
+\begin{proof}
+The point is that, on the residue classes used to obtain large
+fluctuations of $A(n)$, the mean shift of $W(n)/n$ is smaller
+by a factor of $\log\log X$. For odd $a\ge3$ put
+\[
+ f_a(d)=\begin{cases}(-1)^{1+\overline d_a},&(a,d)=1,\\
+ 0,&(a,d)>1,\end{cases}\qquad f_1=0.
+\]
+Here and below $\overline d_a$ is the least positive inverse modulo $a$.
+The explicit formula yields
+\[
+ \frac{W(n)}n=\tfrac12\log n+
+ \sum_{\substack{x<n\\x\ {\rm odd}}}
+ \frac{f_{x/g_x}(n/g_x)}{x}+O(1).
+\]
+Indeed the discrepancy from $n(1+f_{x/g_x}(n/g_x))/x$ in each
+$W_n(x)$ is bounded by three.
+
+Take $1\le q\le X^{0.35}$ and $(c',q)=1$. We claim that
+\begin{equation}\label{mean}
+ \frac qX\sum_{\substack{X<n\le2X\\ n\equiv c'\pmod q}}
+ \left(\frac{W(n)}n-\tfrac12\log n\right)
+ \ll \sum_{d\mid q}\frac1d .
+\end{equation}
+For clarity we establish the needed bound for incomplete sums of
+$f_a$. Let $\delta=(a,q)$, and let $d$ run along $M$ consecutive
+terms of a progression $d_0+q\mathbb Z$ with $(d_0,q)=1$.
+The mean over one period is bounded by
+$\delta\tau(a/\delta)/a$, where $\tau$ counts positive divisors.
+Indeed inversion permutes the units in the prescribed class onto
+those in the inverse class modulo $\delta$. By inclusion-exclusion,
+the sum of alternating signs over the latter units is a sum over
+squarefree divisors $b\mid a$ prime to $\delta$ of alternating sums
+along progressions of odd step $b\delta$, each bounded by one.
+There are at most $\tau(a/\delta)$ such divisors, and the period
+has length $a/\delta$.
+
+For $a\ge3$ put $e_a(z)=\exp(2\pi i z/a)$ and define
+$w(t)=(-1)^{1+t}$ on $1\le t<a$, with $w(0)=0$.
+Its normalized Fourier coefficients satisfy $\widehat w(0)=0$ and
+$|\widehat w(h)|\ll 1/|a-2h|$ for $0<h<a$, by summing a geometric
+progression. Expanding $w$ in $f_a$ and using the Weil--Estermann
+bound~\cite[Corollary 11.12]{ik} for complete Kloosterman sums gives
+\[
+ \left|\sum_{d\bmod a} f_a(d)e_a(kd)\right|
+ \ll\sqrt a\,\tau(a)
+ \sum_{h=1}^{a-1}\frac{(a,h)^{1/2}}{|a-2h|}
+ \ll \sqrt a\,\tau(a)^2\log(2a).
+\]
+For the last inequality, bound $(a,h)^{1/2}$ by
+$\sum_{b\mid (a,h)}\sqrt b$ and sum first over $b\mid h$.
+Fourier inversion along the progression gives an error from the
+nonconstant frequencies of size $O_\varepsilon(a^{1/2+\varepsilon})$,
+since the unnormalized geometric sums for $a\nmid kq$ have absolute
+values summing to $O(a\log(2a))$ over $k\bmod a$.
+Indeed the nonzero residues $kq\bmod a$ run over the positive
+multiples of $\delta$ below $a$, each $\delta$ times. The constant
+frequencies give $M$ times the period mean.
+
+Now set $x=ga$, $n=gd$. The inner progression is determined by
+$\max(X/g,a)<d\le2X/g$, $d\equiv c'\overline g\pmod q$,
+and only $(g,q)=1$ occur. The restriction $(d,a)=1$ is built into
+$f_a$. Its length is at most $X/(qg)+1$, so after multiplication
+by $q/X$ the total from the period means is at most
+\[
+ \sum_{g\le2X}\left(\frac1{g^2}+\frac{q}{Xg}\right)
+ \sum_{a\le2X}\frac{(a,q)\tau(a/(a,q))}{a^2}
+ \ll \sum_{\delta\mid q}\frac1\delta,
+\]
+by writing $a=\delta b$ and using $\sum_b\tau(b)/b^2<\infty$.
+The remaining terms contribute
+\[
+ \ll_\varepsilon \frac qX\sum_{ga\le2X}\frac{a^{1/2+\varepsilon}}{ga}
+ \ll_\varepsilon qX^{-1/2+\varepsilon}.
+\]
+This proves \eqref{mean}.
+
+Choose $q$ to be the product of the odd primes up to
+$y=(\log X)/4$. Then $q\le X^{0.35}$ by the elementary bound
+$\prod_{p\le y}p\le4^y$, and $\sum_{d\mid q}1/d=O(\log y)$ by
+Mertens' theorem. Ray's estimate~\cite[\S11, mean value on a residue
+class and proof of large values of both signs]{ray} gives for
+$c'=\pm1$
+\[
+ \frac{q}{X}\sum_{\substack{X<n\le2X\\ n\equiv c'\pmod q}}
+ c'\left(\frac{A(n)}n-\tfrac12\log n\right)
+ \ge \left(\frac{16e^\gamma}{\pi^4}
+ \left(2-\frac{12}{\pi^2}\right)+o(1)\right)(\log y)^2.
+\]
+Subtracting the corresponding signed mean for $W(n)$ leaves the same
+lower bound to leading order. The number of terms is $X/q+O(1)$
+and $\log\log n\sim\log y$ uniformly in the interval.
+This proves the assertion.
+\end{proof}
+
+In particular there is no fixed $K$ with
+$N_{--}^{\circ}(n)-N_{++}^{\circ}(n)\le Kn$ for every $n$.
+The comparison required for the original question is
+$N_{--}^{\circ}(n)-N_{++}^{\circ}(n)<W(n)$.
+
+\begin{thebibliography}{9}
+\bibitem{ik}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications, vol. 53, 2004.
+\bibitem{bb}
+B. C. Berndt, R. N. Bhat, J. L. Meyer, L. Xie and A. Zaharescu,
+\emph{An Arithmetic Sum Associated with the Classical Theta Function},
+Results Math. \textbf{81} (2026), 25.
+\href{https://arxiv.org/abs/2501.03234}{arXiv:2501.03234}.
+\bibitem{lag}
+A. L\"ageler, \emph{Continued fractions and Hardy sums}, Abh. Math. Semin. Univ. Hambg. \textbf{94} (2024), 107--128.
+\href{https://doi.org/10.1007/s12188-024-00283-3}{DOI 10.1007/s12188-024-00283-3}.
+\bibitem{ray}
+S. Ray, \emph{The theta-function sum $S(k)$ at composite $k$},
+seventh version, 24 December 2026.
+\href{https://github.com/surjray/theta-sum-composite/tree/6cedfb03474c490581d64ef045579bec2bf425b7}{Note and computations}.
+\end{thebibliography}
+\end{document}
