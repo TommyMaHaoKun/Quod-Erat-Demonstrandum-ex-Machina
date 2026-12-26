@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,booktabs}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sgn}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Frob}{\operatorname{Frob}}
+\title{Simultaneous Legendre symbols in Bertrand's interval}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Simultaneous Legendre symbols in Bertrand's interval}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $n\ge48$ and every pair of signs $a,b$, there is a prime
+$n<p<2n$ with $(-n/p)=a$ and $(2n/p)=b$, subject only to $b=1$ when
+$2n$ is a square. The threshold $48$ is sharp. We determine all missing
+pairs down to $n=6$, settling two conjectures of Zhi-Wei Sun. For
+$n\ge2^{20}$ we obtain at least $n/(16\log n)$ primes per admissible
+pair using an explicit Chebotarev estimate and the external Lean proof
+of the generalized Riemann hypothesis for Dirichlet $L$-functions.
+\end{abstract}
+
+\section{The two signs}
+
+For $n\ge6$ and $a,b\in\{-1,1\}$, let
+\[
+ N_n(a,b)=\#\left\{p\text{ prime}\ \middle|\ n<p<2n,\quad
+   \sgn{-n}{p}=a,\quad \sgn{2n}{p}=b\right\}.
+\]
+Call $(a,b)$ admissible at $n$ if $b=1$ or $2n$ is not a square.
+Indeed, $p>n$ implies $p\nmid 2n$ for every prime in the interval,
+so both symbols are signs and a square has positive symbol.
+
+\begin{theorem}\label{thm:pair}
+If $n\ge48$, then $N_n(a,b)>0$ for every admissible pair. If
+$n\ge2^{20}$, then every admissible pair satisfies
+\[
+ N_n(a,b)\ \ge\ \frac{n}{16\log n}.
+\]
+For $6\le n<48$ the following table lists exactly the admissible pairs
+with $N_n(a,b)=0$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$(a,b)$ & Exceptional $n$ \\
+\midrule
+$(-1,-1)$ & $6,7,13,15,19,20,21,33$ \\
+$(-1,+1)$ & $6,9,10,14,47$ \\
+$(+1,-1)$ & $7,11,13$ \\
+$(+1,+1)$ & $11,17,19,20,24,35$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The failure of $(-1,+1)$ at $47$ forces the threshold. At $n=48$ the
+first four primes $53,59,61,67$ already realize $(-1,+1),(-1,-1)$,
+$(+1,-1),(+1,+1)$ in that order.
+
+\begin{corollary}[Sun's conjectures \cite{sun}]\label{cor:sun}
+For every $n>6$ there is a prime $n<p<2n$ with $(-n/p)=-1$.
+For every $n>5$ there is a prime in the same interval with $(2n/p)=1$.
+\end{corollary}
+
+\begin{proof}
+The pair $(-1,+1)$ is always admissible. Its four exceptions above
+$6$ all admit $(-1,-1)$, since $2n$ is nonsquare there. All five
+exceptions admit $(+1,+1)$.
+\end{proof}
+
+\clearpage
+\section{One Frobenius element for each admissible pair}
+
+Put $K=\Q(\sqrt{-n},\sqrt{2n})$, $d=[K:\Q]$, and let $\Delta$ be
+the absolute discriminant of $K$. If $2n$ is nonsquare, the first
+quadratic field is imaginary and the second real. They are distinct,
+so $d=4$ and the two signs of the square roots can be chosen
+independently by elements of $\operatorname{Gal}(K/\Q)$. The product of
+the two square roots divided by $n$ is a square root of $-2$.
+The algebraic integers
+\[
+ 1,\quad \sqrt{-n},\quad \sqrt{2n},\quad \sqrt{-2}
+\]
+have diagonal trace pairing with entries $4,-4n,8n,-8$. They span
+a full sublattice of the ring of integers. Its discriminant is the
+field discriminant times the square of its index. Hence
+$\Delta\mid1024n^2$. If $2n$ is a square, then $n=2u^2$ for an
+integer $u$, and $K=\Q(\sqrt{-2})$ with $d=2$ and $\Delta=8$.
+The first sign remains free and the second is fixed at $+1$.
+
+In both cases each admissible pair selects one automorphism, forming a
+singleton conjugacy class $C$. Every prime $p$ in $(n,2n)$ is unramified
+since $p\nmid 2n$. For $t=-n$ or $2n$, reduction modulo any prime
+above $p$ gives
+\[
+ \Frob_p(\sqrt t)\equiv (\sqrt t)^p
+   = t^{(p-1)/2}\sqrt t\equiv \sgn{t}{p}\sqrt t.
+\]
+The two possible images are distinct modulo that prime. Thus the
+Frobenius signs are precisely the requested symbols. With $\pi_C(x)$
+counting unramified primes up to $x$ with Frobenius in $C$, we have
+\begin{equation}\label{eq:interval}
+ N_n(a,b)=\pi_C(2n)-\pi_C(n),
+\end{equation}
+because $2n$ is composite.
+
+\paragraph{Zero theorem used.}
+We use the Dirichlet $L$-function zero theorem of Alp\"oge and Claude,
+in the shorter Lean development \cite{grh}. Specifically, every
+Dirichlet character $\chi$ of every positive modulus satisfies
+\[
+ 0<\Re s<1,\quad L(s,\chi)=0\quad\Longrightarrow\quad\Re s=1/2.
+\]
+The external development also proves the Riemann hypothesis for $\zeta$.
+Sutherland \cite{mit} independently verified both editions of
+the pinned development, checking their statements and axiom lists and
+replaying the proofs with multiple kernels. We cite this external
+theorem without rebuilding the development locally.
+
+For completeness, the zero theorem applies to $\zeta_K$. Away from
+the primes dividing $2n$, the nontrivial characters of the Galois
+group are given by the quadratic symbols with numerators $-n,2n,-2$
+when $d=4$, and $-2$ when $d=2$. Each is a Dirichlet character there
+by quadratic reciprocity. Together with the trivial character their
+Euler factors multiply to $(1-p^{-fs})^{-d/f}$, where $f$ is the order
+of $\Frob_p$. Indeed, for $f=1$ all character values are $1$, and for
+$f=2$ exactly half are $-1$. This is the local factor of $\zeta_K$.
+At the excluded primes the finite product of local corrections is
+holomorphic and nonzero for $\Re s>0$. Continuing the identity from
+$\Re s>1$ proves the required zero statement for $\zeta_K$. The same
+argument works for every intermediate field.
+
+\clearpage
+\section{Explicit lower bound}
+
+Greni\'e and Molteni \cite[Corollary 1.2, second inequality]{gm}
+give, for every $x\ge2$ under the zero hypothesis just verified,
+\[
+ \left|d\pi_C(x)-\int_2^x\frac{du}{\log u}\right|
+ \le \sqrt x\left[
+   \left(\frac{1}{2\pi}+\frac{3}{\log x}\right)\log\Delta
+   +d\left(\frac{\log x}{8\pi}+\frac{1}{4\pi}+\frac{6}{\log x}\right)
+ \right].
+\]
+Here the base field is $\Q$ and $|C|=1$. Write $E_n(x)$ for the
+right side with $\Delta$ replaced by $1024n^2$ and $d$ by $4$.
+Applying the estimate at both endpoints of \eqref{eq:interval} yields
+\begin{equation}\label{eq:count}
+ 4N_n(a,b)\ \ge\ dN_n(a,b)\
+ \ge\ \frac{n}{\log(2n)}-E_n(n)-E_n(2n).
+\end{equation}
+
+Let $n\ge2^{20}$ and $L=\log n$. Then $L>13$, $\log(2n)\le21L/20$,
+and $\log(1024n^2)\le5L/2$. For $n\le x\le2n$, using $\pi>3$ gives
+\begin{align*}
+ \frac{E_n(x)}{\sqrt{x}\,L}
+ &\le \left(\frac16+\frac3{13}\right)\frac52
+    +4\left(\frac{21}{20\cdot24}+\frac1{12\cdot13}+\frac6{13^2}\right)\\
+ &=\frac{9033}{6760}<\frac75.
+\end{align*}
+Since $1+\sqrt2<5/2$, equation \eqref{eq:count} implies
+\[
+ 4N_n(a,b)\ge\frac{20n}{21L}-\frac72\sqrt n\,L.
+\]
+The function $(\log t)^2/\sqrt t$ decreases for $t\ge e^4$.
+At $t=2^{20}$ its value is less than $14^2/1024=49/256$.
+Consequently
+\[
+ 4N_n(a,b)\ge
+ \left(\frac{20}{21}-\frac72\cdot\frac{49}{256}\right)\frac nL
+ =\frac{3037}{10752}\frac nL>\frac{n}{4L},
+\]
+as claimed.
+
+\clearpage
+\section{Finite check}
+
+We check every integer $6\le n<2^{20}$ using the accompanying
+\texttt{reproducibility/verify.py}. For each $n$, start at the first
+prime strictly above $n$ and scan in order while $p<2n$. Record the
+first witness for each pair. Stop once all admissible pairs occur,
+or upon exhausting the interval. The latter case gives every missing
+pair. The number of required pairs is two when the integer square root
+of $2n$ squares back to $2n$, and four otherwise.
+
+Two computations use integer arithmetic throughout. The first generates
+primes below $2^{21}$ with the sieve of Eratosthenes and obtains $a$ from
+$(-n)^{(p-1)/2}\bmod p$. It then uses
+\[
+ ab=\sgn{-2n^2}{p}=\sgn{-2}{p}
+ =\begin{cases}
+ 1 & p\equiv1,3\pmod8,\\
+ -1 & p\equiv5,7\pmod8.
+ \end{cases}
+\]
+The second generates primes by a linear sieve and computes each symbol
+separately by binary Jacobi reciprocity. Both computations give the
+table of Theorem~\ref{thm:pair} and no further missing admissible pairs.
+An independent third check, \texttt{reproducibility/gauss.py}, enumerates
+odd primes by trial division and evaluates each symbol by Gauss's lemma.
+For $p\nmid t$, the number of residues $jt\bmod p$ above $p/2$,
+with $1\le j\le(p-1)/2$, has the same parity as
+\[
+ \sum_{j=1}^{(p-1)/2}\left\lfloor\frac{2jt}{p}\right\rfloor,
+\]
+since subtracting $2\lfloor jt/p\rfloor$ from a summand gives the
+corresponding indicator. The program evaluates this floor sum modulo
+two by the Euclidean algorithm.
+
+All three computations return the table above and the same digest of
+all first witnesses. The longest scan examines $62$ primes. This completes
+the finite part of the proof and hence Theorem~\ref{thm:pair}.
+
+\paragraph{Formal scope.}
+The accompanying Lean reduction proves Sun's two assertions for
+$6\le n<48$ in their respective domains. It derives the quantitative
+bound for $n\ge2^{20}$ from \eqref{eq:count}, then combines it with
+the finite simultaneous test for $48\le n<2^{20}$. The analytic input
+and the latter finite test are its two explicit hypotheses.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{sun} Z.-W. Sun.
+\href{https://mathoverflow.net/questions/332147}{Primes $p\in(n,2n)$ with
+$(-n/p)=-1$}, MathOverflow question 332147, May 2019.
+\bibitem{gm} L. Greni\'e and G. Molteni.
+\href{https://doi.org/10.1016/j.jnt.2018.12.005}{An explicit Chebotarev
+density theorem under GRH}, \emph{Journal of Number Theory} (2019).
+See \href{https://arxiv.org/abs/1709.07609v3}{arXiv:1709.07609v3},
+Corollary 1.2.
+\bibitem{grh} L. Alp\"oge and Claude.
+\href{https://alpo.ge/remark.pdf}{Announcement on the Riemann hypothesis}
+(2026). The shorter Lean development by L. Sernau and collaborators
+gives the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean}{statements}
+and theorems
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean}{\texttt{LFunction\_eq\_zero\_re}
+and \texttt{riemannHypothesis}} at commit
+\texttt{72fead102f663d5c7a407964a13dc0cf9d977207}.
+\bibitem{mit} A. Sutherland.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification files for the shorter
+Lean proof of RH and of GRH for Dirichlet $L$-functions}.
+MIT, updated 24 December 2026.
+\end{thebibliography}
+\end{document}

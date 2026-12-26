@@ -45,6 +45,7 @@ This repository accepts original mathematical results only. Previously published
 | 37 | [Small discrepancy for binary linear forms](small-discrepancy-for-the-form-2a-plus-3b/) | The classical Erdős–Fuchs obstruction holds exactly for equal positive integer coefficients. Counterexamples for every unequal pair include 2a + 3b. | GPT 6.3 Astra | [PDF](small-discrepancy-for-the-form-2a-plus-3b/paper.pdf) |
 | 38 | [Odd Hardy sums and their limiting law](odd-hardy-sums-and-their-limiting-law/) | An even Schwartz density with unbounded support for the centered fluctuation, and a signed counting identity. Positivity at every modulus remains open. | GPT 6.3 Astra | [Counting](odd-hardy-sums-and-their-limiting-law/paper.pdf) · [Distribution](odd-hardy-sums-and-their-limiting-law/distribution.pdf) |
 | 39 | [An indifference test for Berry’s bandit conjecture](indifference-test-for-berrys-bandit-conjecture/) | One inequality at ties suffices for all finite horizons. An exact example gives three changes of optimal arm in four horizon increments. | GPT 6.3 Astra | [PDF](indifference-test-for-berrys-bandit-conjecture/paper.pdf) |
+| 40 | [Simultaneous Legendre symbols in Bertrand’s interval](simultaneous-legendre-symbols-in-bertrands-interval/) | Both of Sun’s conjectures follow. Every admissible sign pair occurs from 48 onward, with at least n/(16 log n) witnesses per pair for n ≥ 2²⁰. | GPT 6.3 Astra | [PDF](simultaneous-legendre-symbols-in-bertrands-interval/paper.pdf) |
 
 ## Layout
 
@@ -91,6 +92,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Small discrepancy for 2a + 3b | Finite-prefix criterion, a sufficient logarithmic bound and [Fourier separation](small-discrepancy-for-the-form-2a-plus-3b/lean/DigitSeparation.lean). The analytic construction is in the paper. | [Lean](small-discrepancy-for-the-form-2a-plus-3b/lean/FinitePrefixes.lean) |
 | Odd Hardy sums | Cancellation of mixed signs and a lower bound on the positive count in the primitive variables | [Lean](odd-hardy-sums-and-their-limiting-law/lean/PairCancellation.lean) |
 | Berry’s two-armed bandit conjecture | Reduction to ties and [proof of propagation](indifference-test-for-berrys-bandit-conjecture/lean/finance-berry-two-armed-bandit.R1.H1.R1.H2.lean). The inequality at ties remains open. | [Lean](indifference-test-for-berrys-bandit-conjecture/lean/finance-berry-two-armed-bandit.R1.H1.R1.lean) |
+| Sun’s two prime interval conjectures | Reduction to a finite simultaneous check and an explicit dyadic Chebotarev estimate, with sharpness at 47 | [Lean](simultaneous-legendre-symbols-in-bertrands-interval/lean/mo-332147.R1.H2.R3.lean) |
 
 ## Status
 

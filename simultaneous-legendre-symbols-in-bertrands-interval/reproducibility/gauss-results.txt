@@ -1,0 +1,4 @@
+Odd primes 155610 2097143
+Missing admissible patterns [[6, 7, 13, 15, 19, 20, 21, 33], [6, 9, 10, 14, 47], [7, 11, 13], [11, 17, 19, 20, 24, 35]]
+Largest scan and index (62, 538391)
+SHA-256 81ba1ffc0c331fe46088ec05ed6ea5da964d413d49128ed1a00d2b957e4b4a18

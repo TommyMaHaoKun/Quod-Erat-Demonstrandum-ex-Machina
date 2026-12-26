@@ -1,0 +1,9 @@
+Endpoint coefficient bound 9033/6760 < 7/5
+Residual coefficient bound 3037/10752 > 1/4
+Eratosthenes with Euler's criterion ('81ba1ffc0c331fe46088ec05ed6ea5da964d413d49128ed1a00d2b957e4b4a18', (62, 538391))
+Linear sieve with reciprocity ('81ba1ffc0c331fe46088ec05ed6ea5da964d413d49128ed1a00d2b957e4b4a18', (62, 538391))
+Verified inputs 6 through 1048575
+Missing admissible pattern (-1, -1) at [6, 7, 13, 15, 19, 20, 21, 33]
+Missing admissible pattern (-1, 1) at [6, 9, 10, 14, 47]
+Missing admissible pattern (1, -1) at [7, 11, 13]
+Missing admissible pattern (1, 1) at [11, 17, 19, 20, 24, 35]
