@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\VN}{\operatorname{VN}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf{1}}
+\title{A Fourier algebra without a weak approximate identity}
+\author{GPT 6.3 Astra}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Put $K=\prod_{m\ge6}U(m)$. For every countable discrete group $\Gamma$,
+its Haagerup--Kraus approximation property is equivalent to the existence
+of an approximate identity, with no bound on its norm, in
+$A(\Gamma\times K\times K)$. When the property fails we construct a
+single $f$ and a continuous linear functional taking the value one at
+$f$ and vanishing on every product $uf$. Taking $\Gamma=\mathrm{SL}_3(\Z)$
+answers a question of P.~P.~Tuong in the negative. The proof represents
+matrix tests for completely bounded multipliers by derivatives on
+central translates of the anti-diagonal of $K\times K$.
+\end{abstract}
+
+\section{The statement}
+
+Let $A(G)$ denote Eymard's Fourier algebra of a locally compact group $G$.
+We work over $\C$, with inner products linear in the first variable.
+A weak approximate identity is a net $u_i\in A(G)$ with
+$u_i f\to f$ weakly in $A(G)$ for every $f\in A(G)$.
+Tuong \cite{Tuong} asked whether it always exists, imposing no norm bound. Anoussis, Eleftherakis and Katavolos \cite[Remark 5.2]{AEK} raised the existence of a group failing even Ditkin's condition at infinity, condition (4) below.
+
+\begin{theorem}\label{main}
+For a countable discrete group $\Gamma$, set
+\[
+  K=\prod_{m=6}^\infty U(m),\qquad G=\Gamma\times K\times K .
+\]
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\Gamma$ has the Haagerup--Kraus approximation property $\AP$.
+\item $A(G)$ has a norm approximate identity.
+\item $A(G)$ has a weak approximate identity.
+\item Each $f\in A(G)$ belongs to the norm closure of $A(G)f$.
+\end{enumerate}
+If $\Gamma$ fails $\AP$, there are $f\in A(G)$ and $T\in\VN(G)=A(G)^*$
+such that
+\begin{equation}\label{separator}
+ \norm{T}\le1,\qquad T(f)=1,\qquad T(uf)=0 \quad (u\in A(G)).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{answer}
+For the second countable unimodular locally compact group
+$\mathrm{SL}_3(\Z)\times K\times K$, some $f\in A(G)$ satisfies
+$\norm{uf-f}_{A(G)}\ge1$ for every $u\in A(G)$.
+\end{corollary}
+
+\begin{proof}
+Lafforgue and de la Salle \cite[Theorem C]{LdS} proved that
+$\mathrm{SL}_3(\Z)$ fails $\AP$. Apply \eqref{separator}.
+\end{proof}
+
+A separating functional for the completely bounded multipliers
+can involve arbitrarily large matrices. We place each matrix on a
+different unitary factor, assigning one central character to each test.
+The matrix enters the Fourier coefficients of $T$ through the differential
+of a representation. The defining representation gives exactly the
+desired operator. All other allowed representations have enough dimension
+to absorb the sum of the norms of the matrix entries. Lie derivatives
+on the anti-diagonal have been used in the study of local synthesis and
+weak amenability \cite[\S2]{LLSS}. Here a common integration set for
+infinitely many matrix-valued derivatives will allow cancellation of
+all the tests at each element of $\Gamma$.
+
+\section{The separating functional on multipliers}
+
+Write $\lambda$ for the left regular representation of $\Gamma$,
+$\mathcal H=\ell^2(\Gamma)$, and $\delta_s$ for the unit mass at $s$.
+Let $M_0A(\Gamma)$ consist of the functions $\varphi$ for which
+$\lambda_s\mapsto\varphi(s)\lambda_s$ extends to a normal completely
+bounded map $M_\varphi$ on $\VN(\Gamma)$. Its norm is
+$\sup_n\norm{\id_{M_n}\otimes M_\varphi}$.
+Write $Q$ for the closed span of the point evaluations in $M_0A(\Gamma)^*$.
+We use the standard predual identification $Q^*=M_0A(\Gamma)$.
+The property $\AP$ says that $\one$ is in the
+$\sigma(M_0A(\Gamma),Q)$-closure of $A(\Gamma)$
+\cite{HK,HDL}. Thus failure of $\AP$ gives $q\in Q$ with
+\begin{equation}\label{qcondition}
+ q(\one)=1,\qquad q(\delta_s)=0 \quad (s\in\Gamma).
+\end{equation}
+Here each $\delta_s$, viewed as a function, belongs to $A(\Gamma)$.
+
+\begin{lemma}\label{decompose}
+Each $q\in Q$ is an absolutely convergent sum $\sum_j c_j q_j$ in $Q$,
+where $\sum_j|c_j|<\infty$ and
+\begin{equation}\label{qtest}
+ q_j(\varphi)=
+ \ip{ [M_\varphi(Y^{j}_{ab})]_{a,b=1}^{n_j}\,\xi^j}{\eta^j}.
+\end{equation}
+Here $Y^j\in M_{n_j}(\VN(\Gamma))$ is a contraction on $\mathcal H^{n_j}$
+and $\xi^j,\eta^j\in\mathcal H^{n_j}$ are finitely supported unit vectors.
+\end{lemma}
+\begin{proof}
+For one such test suppress $j$ and put
+\[
+  y_{ab}(s)=\ip{Y_{ab}\delta_e}{\delta_s},\qquad
+  x_{ab}(s)=\ip{\lambda_s\xi_b}{\eta_a}.
+\]
+Then
+\begin{equation}\label{coordinates}
+ q_j(\varphi)=\sum_{s\in\Gamma}\varphi(s)
+                    \sum_{a,b=1}^n y_{ab}(s)x_{ab}(s).
+\end{equation}
+The sum is finite since $x_{ab}$ has finite support.
+The identity holds first for linear combinations of group unitaries
+in each entry and then by normality. In particular each $q_j$ belongs
+to the unit ball of $Q$. The supremum of $|q_j(\varphi)|$ over all the
+tests in \eqref{qtest} is $\norm{M_\varphi}_{\cb}$ by density of
+finite vectors and the definition of the completely bounded norm.
+By Hahn--Banach their closed absolutely convex hull is the unit ball
+of $Q$. Approximate $q$ within half its norm by a finite linear
+combination of tests with sum of absolute coefficients at most
+$\norm q$. Repeat on the residual. The resulting series has the required
+form.
+\end{proof}
+
+Put $p_j(s)=q_j(\delta_s)$. By \eqref{coordinates},
+$\sum_s p_j(s)=q_j(\one)$. Thus \eqref{qcondition} gives
+\begin{equation}\label{order}
+ \sum_j c_j p_j(s)=0\quad(s\in\Gamma),\qquad
+ \sum_j c_j\left(\sum_s p_j(s)\right)=1 .
+\end{equation}
+The order of these two sums matters. We will only sum over a fixed finite
+set of $s$ when using the left equality.
+
+\section{A dimension estimate with operator coefficients}
+
+Write $E_{ab}$ for the matrix units in $M_m(\C)$. We complexify the
+differential of every representation of $U(m)$, using
+$\mathfrak u(m)_{\C}=M_m(\C)$.
+
+\begin{lemma}\label{dimension}
+Suppose $m\ge6n^2$, $n\ge1$, and $Y=[Y_{ab}]_{a,b=1}^n$ is a contraction
+on $\mathcal H^n$. For every irreducible unitary representation $\rho$ of
+$U(m)$ of dimension $d$ with $\rho(zI_m)=zI_d$ for $z\in\T$, one has
+\begin{equation}\label{diffbound}
+ \frac{m}{d}\norm{\sum_{a,b=1}^n Y_{ab}\otimes d\rho(E_{a,n+b})}\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the highest weight description for $U(m)$ and the Weyl dimension
+formula \cite{FH}. Write the highest weight as
+$\ell_1\ge\cdots\ge\ell_m$, with all $\ell_i\in\Z$.
+The central character assumption means $\sum_i\ell_i=1$.
+In particular $\ell_1\ge1$, $\ell_m\le0$, and $t=\ell_1-\ell_m\ge1$.
+If $t=1$, the representation is the defining one. Then $d=m$ and
+the operator in the norm is just $Y$ in an off-diagonal corner.
+
+Suppose $t\ge2$. For $i\ne k$ we have $\norm{d\rho(E_{ik})}\le t$.
+Indeed $\rho$ occurs in the tensor product
+\[
+  \det^{\ell_m}\otimes
+  \bigotimes_{h=1}^{m-1}
+   \left(\bigwedge^h\C^m\right)^{\!\otimes(\ell_h-\ell_{h+1})},
+\]
+since the tensor product of highest weight vectors has weight $\ell$.
+The determinant factor has zero differential on $E_{ik}$. On an exterior
+power the differential sends a standard basis wedge to zero unless it
+contains $e_k$ and misses $e_i$, in which case it replaces $e_k$ by $e_i$.
+This is a signed partial permutation, hence a contraction. The tensor
+product differential is a sum over the $t$ exterior factors. Since
+$\norm{Y_{ab}}\le1$, the norm in \eqref{diffbound} is at most $n^2t$.
+
+Group the Weyl factors by the distance $r$ between the two indices.
+For $1\le r<m$, each adjacent difference
+$\ell_h-\ell_{h+1}$ occurs at least once in
+$\sum_{i=1}^{m-r}(\ell_i-\ell_{i+r})$, for example at $i=\min(h,m-r)$.
+Therefore
+\begin{align}
+ d&=\prod_{r=1}^{m-1}\prod_{i=1}^{m-r}
+         \left(1+\frac{\ell_i-\ell_{i+r}}r\right)
+ \ge \prod_{r=1}^{m-1}\left(1+\frac tr\right) \notag\\
+ &\ge t\prod_{r=2}^{m-1}\left(1+\frac2r\right)
+   =\frac{t m(m+1)}6\ge m n^2 t .\label{gap}
+\end{align}
+Here a product of $1+$ nonnegative terms is at least one plus
+their sum. This proves \eqref{diffbound}.
+\end{proof}
+
+\section{A single functional on the product group}
+
+Fix the data of Lemma~\ref{decompose} for a $q$ satisfying
+\eqref{qcondition}. Choose strictly increasing integers $m_j\ge6n_j^2$.
+For $u\in K$ write $u_j$ for its $U(m_j)$ coordinate. Denote the center
+of $K$ by $Z$ and let $\chi_j:Z\to\T$ be given by
+$z_j=\chi_j(z) I_{m_j}$. Use probability Haar measures on $K$ and $Z$.
+
+Let $\mathcal D$ be the functions on $G$ supported on finitely many
+$\Gamma$-coordinates and given there by trigonometric polynomials on
+$K\times K$. These are finite linear combinations of matrix coefficients
+of finite-dimensional continuous unitary representations in the two
+compact variables. They form an algebra dense in $A(G)$. Indeed
+Peter--Weyl decomposes the left regular representations of the two
+compact factors into irreducibles with multiplicities equal to their
+dimensions. Approximating both vectors of a regular coefficient by vectors
+with finitely many such components and finite $\Gamma$-support gives
+norm approximation \cite{Eymard}. Each irreducible of $K$ is a tensor
+product of irreducibles on finitely many coordinates with trivial
+representations on the rest. This follows also by taking the tensor
+products of Peter--Weyl bases for the individual factors, since functions
+of finitely many coordinates are dense in $L^2(K)$.
+
+For $X\in\mathfrak u(m_j)$ define the differential
+\[
+ D_{j,X} h(s,u,v)=
+ \left.\frac{d}{dr}h(s,u,v\exp(rX))\right|_{r=0},
+\]
+using only the $m_j$ coordinate in the exponential, and extend complex
+linearly in $X$. Write $D_{j,ab}=D_{j,E_{a,n_j+b}}$.
+Define a functional on $\mathcal D$ by
+\begin{equation}\label{defT}
+ T(h)=\sum_{s\in\Gamma}\sum_j m_j
+ \sum_{a,b=1}^{n_j} y^j_{ab}(s)
+ \int_{K\times Z}\overline{\chi_j(z)}
+       (D_{j,ab}h)(s,u,u^{-1}z)\dd u\dd z .
+\end{equation}
+These sums are finite for $h\in\mathcal D$. Here $y^j_{ab}$ and
+$x^j_{ab}$ have the meanings in the proof of Lemma~\ref{decompose}.
+
+\begin{lemma}\label{bounded}
+The functional \eqref{defT} extends to $A(G)$ with norm at most one.
+\end{lemma}
+
+\begin{proof}
+Use the Peter--Weyl block description
+\[
+ \VN(G)=\prod_{\pi,\sigma\in\widehat K}^{\ell^\infty}
+   \VN(\Gamma)\,\overline\otimes\,B(V_\pi)\,\overline\otimes\,B(V_\sigma).
+\]
+With the convention that the value on a coefficient
+$\ip{(\lambda_s\otimes\pi(u)\otimes\sigma(v))\alpha}{\beta}$
+is the matrix entry of the corresponding block on $\alpha,\beta$,
+Schur orthogonality gives
+\[
+ \int_K\pi(u)\otimes\sigma(u^{-1})\dd u
+ =
+ \begin{cases}
+  F_\pi/d_\pi & \pi=\sigma,\\
+  0 & \pi\ne\sigma ,
+ \end{cases}
+\]
+where $F_\pi$ flips the two copies of $V_\pi$ and $d_\pi=\dim V_\pi$.
+We use one representative of each class. Indeed the entries in the
+integral are $\pi(u)_{ik}\overline{\sigma(u)_{lj}}$,
+giving $\delta_{il}\delta_{kj}/d_\pi$ for equal representations.
+
+The derivative in \eqref{defT} contributes $d\sigma_j(E_{a,n_j+b})$
+on the right of $\sigma(u^{-1}z)$, with identities on all other slots.
+The integral in $z$ forces the central character of $\sigma$ to be
+$\chi_j$. Thus only $\pi=\sigma$ contributes, and at most one $j$
+can occur in that block. For such a $\pi$ the block is
+\begin{equation}\label{block}
+ \frac{m_j}{d_\pi}(I_{\mathcal H}\otimes F_\pi)
+ \sum_{a,b=1}^{n_j}Y^j_{ab}\otimes I_{V_\pi}
+                  \otimes d\pi_j(E_{a,n_j+b}) .
+\end{equation}
+To check the $\Gamma$ entry, pair the block with the coefficient
+$\delta_s$ given by the vectors $\delta_e,\delta_s$. This replaces
+$Y^j_{ab}$ by $y^j_{ab}(s)$, exactly as in \eqref{defT}.
+Together with the matrix coefficients in the compact variables, these
+tests span $\mathcal D$.
+
+The restriction on the center gives $\pi_j(zI)=zI$ on the chosen factor.
+As $d_\pi\ge\dim\pi_j$, Lemma~\ref{dimension} bounds \eqref{block}
+by one in norm. Setting all other blocks to zero therefore gives a
+contraction in $\VN(G)$ with the required pairings.
+\end{proof}
+
+\section{One function and all its multiples}
+
+For each $j$ put
+\begin{equation}\label{fj}
+ f_j(s,u,v)=\frac1{m_j}\sum_{a,b=1}^{n_j}
+     x^j_{ab}(s)(u_jv_j)_{a,n_j+b}.
+\end{equation}
+These functions belong to $\mathcal D$ and satisfy
+$\norm{f_j}_{A(G)}\le1$. In fact, writing $m=m_j$ and $n=n_j$,
+expand $(u_jv_j)_{a,n+b}$ over its middle index $k$. Each of the $m$
+summands before division by $m$ is a coefficient of
+$\lambda_s\otimes u_j\otimes v_j$ with the two unit vectors
+\[
+ \alpha_{jk}=\sum_b \xi^j_b\otimes e_k\otimes e_{n+b},\qquad
+ \beta_{jk}=\sum_a \eta^j_a\otimes e_a\otimes e_k .
+\]
+This representation is contained in the regular representation of $G$.
+Consequently $f=\sum_j c_j f_j$ converges in $A(G)$.
+It even has a direct single-coefficient realization. The representation
+just used has multiplicity $m_j^2$ and different $j$ use different
+blocks. Place the $m_j$ pairs in distinct copies, scaling the first
+vector by $\sqrt{|c_j|/m_j}$ times the phase of $c_j$ and the second by
+$\sqrt{|c_j|/m_j}$. Omitting zero coefficients, both direct sums have
+squared norm $\sum_j|c_j|$.
+
+For $v=u^{-1}z$ every off-diagonal entry in \eqref{fj} vanishes.
+Moreover,
+\begin{align*}
+ (D_{j,ab}f_j)(s,u,u^{-1}z)
+  &=\frac{\chi_j(z)}{m_j}x^j_{ab}(s),\\
+ (D_{i,ab}f_j)(s,u,u^{-1}z)&=0 \qquad(i\ne j).
+\end{align*}
+It follows from \eqref{defT} and \eqref{coordinates} that
+$T(f_j)=\sum_s p_j(s)=q_j(\one)$. For $h\in\mathcal D$ the product
+rule gives
+\[
+ T(f_j h)=\sum_s p_j(s)\,H(s),\qquad
+ H(s)=\int_{K\times Z} h(s,u,u^{-1}z)\dd u\dd z .
+\]
+Indeed the term differentiating $h$ has the factor $f_j(s,u,u^{-1}z)=0$,
+and $\overline{\chi_j(z)}\chi_j(z)=1$ leaves the same average for every
+$j$. Since $H$ has finite support, \eqref{order} now yields
+\[
+ T(f)=\sum_j c_j q_j(\one)=1,\qquad
+ T(fh)=\sum_{s\in\operatorname{supp}H} H(s)\sum_j c_jp_j(s)=0 .
+\]
+These passages use norm convergence of the series for $f$, boundedness
+of $T$, and continuity of multiplication in $A(G)$. The scalar series
+at a fixed $s$ converges absolutely since $\norm{q_j}\le1$.
+By density of $\mathcal D$, $T(fh)=0$ for all $h\in A(G)$.
+This proves \eqref{separator}, hence (4) implies (1).
+
+\section{The converse}
+
+Suppose $\Gamma$ has $\AP$. Take a net
+$\varphi_i\in A(\Gamma)$ converging to $\one$ for the dual pairing with
+$Q$. Let $u_i(s,u,v)=\varphi_i(s)$, which belongs to $A(G)$ since
+$K$ is compact. For $T\in\VN(G)$ and $f\in A(G)$ the functional
+\[
+ \varphi\longmapsto
+    \big((M_\varphi\otimes\id\otimes\id)T\big)(f)
+\]
+belongs to $Q$. Indeed the map on $T$ acts on each Peter--Weyl block by
+a matrix amplification, so the displayed functional has norm at most
+$\norm{T}\norm{f}$. For $f\in\mathcal D$ it is a finite linear
+combination of evaluations at $s\in\Gamma$, by the same coefficient test
+as in Lemma~\ref{bounded}. Approximation of $f$ in $A(G)$ proves the
+assertion. At $\varphi_i$ the displayed value is $T(u_i f)$, first on
+$\mathcal D$ and then by continuity. Thus $T(u_i f)\to T(f)$.
+
+This proves (1) implies (3). Given (3) and a finite list $f_1,\ldots,f_r$,
+the linear space of tuples $(u f_1,\ldots,u f_r)$ has the prescribed tuple
+$(f_1,\ldots,f_r)$ in its weak closure. Its weak and norm closures coincide.
+Directing the finite lists by inclusion and the tolerances down to zero
+gives (2). The implications from (2) to (3) and (4) are immediate.
+This finishes the proof of Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+
+\bibitem{AEK}
+M.~Anoussis, G.~K.~Eleftherakis and A.~Katavolos,
+\emph{Homomorphisms of Fourier algebras and transference results},
+\href{https://arxiv.org/abs/2104.01657v1}{arXiv:2104.01657v1},
+Remark 5.2.
+
+\bibitem{Eymard}
+P.~Eymard,
+\emph{L'alg\`ebre de Fourier d'un groupe localement compact},
+\href{https://doi.org/10.24033/bsmf.1607}{Bull. Soc. Math. France
+\textbf{92} (1964), 181--236}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris,
+\href{https://doi.org/10.1007/978-1-4612-0979-9}
+{\emph{Representation Theory: A First Course}},
+Graduate Texts in Mathematics 129, Springer, 1991.
+
+\bibitem{HK}
+U.~Haagerup and J.~Kraus,
+\emph{Approximation properties for group $C^*$-algebras and group
+von Neumann algebras}, Trans. Amer. Math. Soc. \textbf{344} (1994),
+667--699.
+
+\bibitem{HDL}
+U.~Haagerup and T.~de Laat,
+\emph{Simple Lie groups without the Approximation Property},
+\href{https://arxiv.org/abs/1201.1250}{arXiv:1201.1250},
+Definition 1.1 and \S2.4.
+
+\bibitem{LdS}
+V.~Lafforgue and M.~de la Salle,
+\emph{Non commutative $L^p$ spaces without the completely bounded
+approximation property}, Duke Math. J. \textbf{160} (2011), 71--116.
+\href{https://arxiv.org/abs/1004.2327}{arXiv:1004.2327}.
+
+\bibitem{LLSS}
+H.~H.~Lee, J.~Ludwig, E.~Samei and N.~Spronk,
+\emph{Weak amenability of Fourier algebras and local synthesis of the
+anti-diagonal}, \href{https://arxiv.org/abs/1502.05214}{arXiv:1502.05214}.
+
+\bibitem{Tuong}
+P.~P.~Tuong,
+\href{https://mathoverflow.net/questions/492172}
+{\emph{Bad approximate unit in the Fourier algebra}},
+MathOverflow question 492172 (2025).
+
+\end{thebibliography}
+\end{document}
