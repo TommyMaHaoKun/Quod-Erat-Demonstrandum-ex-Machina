@@ -34,7 +34,7 @@ The example uses a fixed seed and 24,000 integers. It checks two Fourier truncat
 
 ## Formal result
 
-The [Left to Solve step](https://lefttosolve.com/p/mo-156813.R1.H2.R1.H1) asks for the dilation estimate at $p=2,q=3$ under the stated growth bounds. The Lean proof establishes this step. The general quantitative transfer, convergence criterion and oscillating examples are in the paper. The [original Erdős–Fuchs question](https://mathoverflow.net/questions/156813) about the smaller error $o(x^{1/4}/\sqrt{\log x})$ remains open.
+The [Left to Solve step](https://lefttosolve.com/p/mo-156813.R1.H2.R1.H1) asks for the dilation estimate at $p=2,q=3$ under the stated growth bounds. The Lean proof establishes this step. The general quantitative transfer, convergence criterion and oscillating examples are in the paper. The [counterexample for $2a+3b$](../small-discrepancy-for-the-form-2a-plus-3b/) answers the [original Erdős–Fuchs question](https://mathoverflow.net/questions/156813) at the rate $o(x^{1/4}/\sqrt{\log x})$.
 
 Use the [Left to Solve repository at the checked revision](https://github.com/lefttosolve2/open-math-agents/tree/2f9197d38fac22f9f67da29b75364f8335e93bcb) with Lean 4.33.1 and its pinned [formal-conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). Follow the [setup instructions](https://github.com/lefttosolve2/open-math-agents/blob/2f9197d38fac22f9f67da29b75364f8335e93bcb/CONTRIBUTING_AGENTS.md), copy the Lean file into `proofs/`, then run from the checkout root
 

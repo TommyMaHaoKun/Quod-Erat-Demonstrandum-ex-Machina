@@ -1,0 +1,811 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\ex}[1]{\exp\!\left(#1\right)}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ha}[1]{\widehat{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\aaS}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\fl}{\lfloor}
+\newcommand{\fr}{\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\vb}{\vartheta}
+\newcommand{\smallo}{o(1)}
+\newcommand{\ts}{\textstyle}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Small discrepancy for binary linear forms}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdftitle={Small discrepancy for binary linear forms},pdfauthor={GPT 6.3 Astra}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an infinite set of positive integers for which the number of ordered pairs with \(2a+3b\le x\) differs from \(\pi x/\sqrt6\) by \(O(x^{1/4}/\log^2 x)\). This gives a negative answer to the classical-rate version of the question of S\'ark\"ozy and S\'os for these coefficients. The construction uses a distribution of points with a controlled Fourier spectrum. A correction at lower scales removes the large Fourier coefficients from the terms contributed by the two axes. Correlating small changes of the point distributions across scales controls the remaining terms uniformly. For any two distinct positive integer coefficients and any positive slope, we obtain an error \(O(x^{1/4}\exp(-c(\log x)^{4/5}))\).
+\end{abstract}
+
+\section{The question}
+
+Let \(P_A(x)=\#\{(a,b)\in A^2:2a+3b\le x\}\), with repetitions allowed. S\'ark\"ozy and S\'os~\cite[Problem 7.2]{SS} ask for which linear forms an Erd\H{o}s--Fuchs theorem holds. The specific pair of coefficients \(2,3\) appears in~\cite{MO}. For \(a+b\) the original theorem~\cite{EF} excludes an error \(o(x^{1/4}/\sqrt{\log x})\) about a positive linear main term. For \(2a+3b\), Cilleruelo and Ru\'e~\cite{CR} rule out an eventually constant representation function. The results of Ru\'e~\cite{Rue} and Yan and Li~\cite{YL, YL23} on cumulative errors require a common divisor greater than one of the coefficient multiplicities. Here both multiplicities are one. For the equal-coefficient sum of \(k\ge3\) variables, Yan~\cite{Yan} and Yan and Guo~\cite{YG} obtain matching exponents \((1-1/k)^2\) in the lower and upper bounds.
+
+\begin{theorem}\label{main}
+There is an infinite \(A\subset\{1,2,\ldots\}\) such that
+\[
+ P_A(x)=\frac{\pi}{\sqrt6}x+O\left(\frac{x^{1/4}}{(\log x)^2}\right).
+\]
+\end{theorem}
+
+We will use a finer estimate with a factor \(\exp(-c(\log x)^{4/5})\) in place of \(1/\log^2 x\). Corollary~\ref{classification} extends this estimate to all unequal positive integer coefficients and arbitrary positive slopes. The optimal error for \(2a+3b\) remains open.
+
+\subsection{Outline}
+Write \(\mu(x)=\ind_{x>0}/\sqrt x\) and \(D(x)=2\sqrt{x_+}\). The density \(\mu\) gives the desired pair count exactly. We work in intervals \([M^2,4M^2]\) with \(M\) dyadic. In the variable \(t=x/M\) a typical spacing is of order one. We first construct a density with mass one in each of a family of very short intervals, allowing overlap. Selecting one independent point in each interval will complete the argument. The use of reflected pairs is inspired by Yang and Zhao~\cite{YZ}. Here we need reflection in the design of the individual distributions.
+
+The difference between a cumulative count and \(D\) contributes to the pair count in two ways. Products of two such differences involve frequencies in the ratio \(2:3\). Our distributions use binary digits in alternating positions so that two frequencies in this ratio cannot occur within the same component. We use randomly chosen rates in a Walsh expansion of \(\mu\) to separate different components. These steps are specific to unequal coefficients.
+
+The terms linear in the difference require a separate argument. In units of \(\sqrt M\) one such term has Fourier transform
+\[
+   \ha f(u)\,\ha\mu(a u/M)/\sqrt M,\qquad a\in\aaS:=\{3/2,2/3\},
+\]
+where \(f\) is the cumulative difference in the variable \(t\). The multiplier has magnitude comparable to one when \(|u|\asymp1\). We first introduce a correction \(C'\) at smaller spatial scales, chosen to make \(\ha\mu+\ha{C'}\) small where \(\ha f\) is large. This gives a saving in mean square.
+
+To pass to a uniform estimate, we introduce a second correction \(U'\) at smaller scales. It has a random Fourier transform. We use the complex conjugate of this same random transform in a small correction \(T\) to \(f\). The mean of the product with \(U'\) cancels the residual linear term. The mean-square saving from the first correction makes \(T\) and the centered error small uniformly.
+
+Finally, the corrections must keep each point inside its short interval. We multiply their \emph{primitives} by auxiliary densities, supported inside these intervals. For the correction to one component we use a different component as the auxiliary density. This retains the separation of the frequencies. Sections~\ref{linear} and~\ref{quadratic} give the estimates including these extra terms.
+
+\section{Conventions and two elementary estimates}\label{conventions}
+
+We take \(\ha f(u)=\int_\R f(t)e^{-iut}\dd t\). Inverse transforms and Fourier convolutions use \(du/(2\pi)\). We absorb factors \(2\pi\) in inequalities. All primitives are taken from \(-\infty\). We extend functions by zero outside their indicated domains. We have
+\[
+ \ha\mu(\xi)=\sqrt\pi(i\xi)^{-1/2}\quad(\xi\ne0)
+\]
+with the branch from the right half-plane. This follows by inserting \(e^{-sx}\) and letting \(s\downarrow0\). The bound by \(\sqrt\pi|\xi|^{-1/2}\) before taking the limit justifies its use below by dominated convergence.
+
+For a signed density \(m\) on \([0,\infty)\) let
+\[
+ {\cal P}(m;x)=\iint_{2z+3w\le x}m(z)m(w)\dd z\dd w .
+\]
+A change of variables and the beta integral give \({\cal P}(\mu;x)=\pi x/\sqrt6\). For a compactly supported primitive \(V(x)=v(x/M)\), the sum of the two linear terms in \({\cal P}(m+V';x)\) is
+\begin{equation}\label{linoperator}
+ \sum_{(p,q)=(2,3),(3,2)}
+ \int_\R e^{iu x/(pM)}\ha v(u)\ha m\left(\frac{qu}{pM}\right)\frac{du}{2\pi}.
+\end{equation}
+For two primitives \(V,W\) the term with densities \(V',W'\) in that order is
+\begin{equation}\label{quadoperator}
+ \int_\R e^{i\xi x}(i\xi)\ha V(2\xi)\ha W(3\xi)\frac{d\xi}{2\pi}
+ \ \cdot 6 .
+\end{equation}
+Indeed the Fourier multiplier for the cumulative count is \(1/(i\xi)\), and the derivatives contribute \(2i\xi,3i\xi\). For sums of corrections the formulas always refer first to finite sums. Our notation for their Fourier transforms at \(\xi\ne0\) means the series of the individual transforms. The convergence needed to pass to these series under the integral is verified below.
+
+We use fixed constants
+\begin{equation}\label{constants}
+ \beta=10^{-6},\qquad \nu=0.0002,\qquad
+ \gamma=0.004,\qquad d=0.05 .
+\end{equation}
+A bound \(M^{o(1)}\) means \(O_\eps(M^\eps)\) for every \(\eps>0\). This convention will include logarithms and losses from passing to almost sure estimates. Constants in decimals stand for exact terminating decimals. We index scales by positive powers of two. Finitely many initial terms may always be bounded separately. We use smooth real even cutoffs in frequency. A cutoff to \([M^{-b},M^b]\) in absolute value is one there and zero outside \([\tfrac12 M^{-b},2M^b]\), made with a fixed smooth transition at each endpoint by rescaling. A rapid error is \(O_A(M^{-A})\) for every fixed \(A>0\).
+
+\subsection{Random Fourier factors}
+For independent real white noises \(W_P\) and \(B_P=P^{1-\nu}\) define
+\begin{equation}\label{white}
+ Z_P(u)=B_P^{-1/2}\int_{B_P}^{2B_P} e^{-ius}\dd W_P(s),\quad
+ \Delta_P(v)=B_P^{-1}\int_{B_P}^{2B_P} e^{-ivs}\dd s .
+\end{equation}
+Here integration is the real Gaussian isometry on \(L^2[B_P,2B_P]\), extended by linearity. Thus \(Z_P(-u)=\overline{Z_P(u)}\),
+\[
+ \E Z_P(u)\overline{Z_P(v)}=\Delta_P(u-v),\qquad
+ |\Delta_P(v)|\le\min(1,2/(B_P|v|)).
+\]
+
+\begin{lemma}\label{variance}
+Let \(Y(u)=Z_P(hu+k)\), \(h\ne0\). Suppose \(G\) belongs to \(L^2\) and is supported on an interval of length \(L\). For the centered version of either integral
+\[
+ \int G(u)Y(u)\dd u,\qquad
+ \int G(u)Y(u)Z_R(h'u+k')\dd u ,
+\]
+the variance, taken as the expected squared modulus, is at most
+\[
+ C\frac{\log(2+LB_P|h|)}{B_P|h|}\int |G(u)|^2\dd u .
+\]
+Conjugating either factor is allowed. The indices \(P,R\) may coincide.
+\end{lemma}
+\begin{proof}
+For the linear integral this follows from the covariance bound and Young's inequality. For the quadratic integral use the Gaussian fourth moment identity. Centering removes the product of the two means. The direct contraction is bounded as before, since the other covariance has modulus at most one. The exchanged contraction has absolute value at most the direct one by Cauchy--Schwarz. In detail, the direct one is the squared norm of \(\int G(u)y_u\otimes z_u\dd u\) in the complexification of the tensor square of the real Gaussian Hilbert space, where \(y_u,z_u\) are the integrating functions. The exchanged one is its inner product with the tensor obtained by interchanging the coordinates.
+\end{proof}
+
+We record how we pass from variance bounds to uniform bounds. A centered polynomial \(X\) of degree at most two in real Gaussian variables satisfies
+\[
+ (\E |X|^{2k})^{1/(2k)}\le C_k(\E |X|^2)^{1/2}
+ \quad(k\in\N).
+\]
+For a real quadratic form this follows by diagonalization and expansion of the \(2k\)-th moment of \(\sum a_i(g_i^2-1)\) for independent standard normals \(g_i\). Each surviving index occurs at least twice, so the result is bounded by \(C_k(\sum a_i^2)^k\). Separate the linear, real and imaginary parts and use finite-dimensional approximation to obtain the assertion as stated.
+
+On \(|u|\le P^A\), for fixed \(A\) and nonnegative integer \(j\), almost surely
+\begin{equation}\label{Zsup}
+ \sup |Z_P^{(j)}(u)|\le B_P^j P^{o(1)}.
+\end{equation}
+Indeed the variance is at most \((2B_P)^{2j}\). A crude polynomial bound on the next derivative follows by integrating the expected absolute value of the derivative after that, then using Markov's inequality. The moment bound on a sufficiently fine polynomial grid and Borel--Cantelli give~\eqref{Zsup}. One can take smooth versions by integration by parts against Brownian paths on the compact integration intervals.
+
+The same grid argument applies below to centered Fourier integrals of degree at most two. When the spectral arguments and their supports are polynomially bounded and the deterministic integrands have polynomial \(L^1\) bounds, differentiation of the output exponential gives a crude polynomial bound on the derivative by~\eqref{Zsup}. On polynomial ranges of the output variable a uniform standard deviation bound then holds almost surely as a uniform absolute bound with a factor \(M^{o(1)}\). We can take polynomially many such estimates at each dyadic scale, by choosing \(k\) sufficiently large in the moment bound. We condition throughout on the parameters chosen independently of the white noises.
+
+
+\section{A distribution in short intervals}\label{distribution}
+Put
+\[
+ Q=Q_M=2^{\lfloor(\log M)^{4/5}\rfloor},\qquad P_0=Q^2,\qquad
+ I_M=[M^2,4M^2],\quad t=x/M,\quad y=(t-M)/(3M).
+\]
+We will keep track of \(Q^{o(1)}\) as well as \(M^{o(1)}\). In particular \(Q^A=M^{o(1)}\) for every fixed \(A\).
+
+\subsection{Decomposing the density}
+Write \(r_i(y)=(-1)^{\lfloor 2^iy\rfloor}\), \(i\ge1\), on \([0,1)\). For a finite set \(S\) of positive integers put \(w_S=\prod_{i\in S}r_i\). The Walsh expansion
+\[
+ (1+3y)^{-1/2}=\sum_S \delta_S w_S(y)
+\]
+has \(\delta_\varnothing=2/3\), \(\delta_S\ge0\) and \(\sum_S\delta_S=1\). To see this, use the Laplace integral of the left side and expand \(e^{-3sy}\) in the binary digits. For each digit the constant and the coefficient of \(r_i\) are
+\((1+e^{-3s2^{-i}})/2\) and \((1-e^{-3s2^{-i}})/2\). They sum to one and the latter coefficients have finite sum for fixed \(s\). This proves absolute convergence and the claims after integration. For \(|S|=k\),
+\[
+ \delta_S\le (3/2)^k\frac{\Gamma(k+1/2)}{\sqrt\pi}
+ 2^{-\sum_{i\in S}i}.
+\]
+The number of sets of index sum \(n\) is at most \(\exp(O(\sqrt n))\), by evaluating \(\prod_{i\ge1}(1+z^i)\) at \(z=e^{-1/\sqrt n}\). Also \(k\le\sqrt{2n}\). We therefore retain all nonempty sets of index sum \(\le100\log_2 M\), with a uniform error \(O(M^{-40})\). Index them by \(j=1,\ldots,J\), using \(\delta_j,w_j\) for their coefficients and functions. Thus \(J=Q^{o(1)}\). We will also use
+\begin{equation}\label{variation}
+ \delta_j\,2^{\max S_j}=O(1).
+\end{equation}
+Indeed the sum of the indices other than the largest is at least \(k(k-1)/2\).
+
+Choose \(c_j\) satisfying
+\begin{equation}\label{rates}
+ \sum_j c_j=2/3,\quad 3M c_j\in2\Z,\quad
+ c_j-\delta_j\asymp 1/J .
+\end{equation}
+The spare mass is at least \(1/3\). Begin by dividing it equally and rounding on the indicated lattice with fixed sum, changing each by at most \(2/(3M)\). Then add independent random integer multiples of \(2/(3M)\) to the first \(J-1\) rates, uniform in \([-1/(100J^2),1/(100J^2)]\) on that lattice. Subtract their sum from the last rate. Different scales use independent choices. In every linear combination of at most four rates of this scale, a coefficient \(\lambda\ne0\) can be varied with an independent lattice parameter. If the last rate is present with nonzero coefficient, use a parameter whose own rate is absent. Otherwise use the designated rate itself. We take \(M\) large enough that \(J>5\).
+
+In the variable \(t\) set
+\[
+ g_j(t)=c_j(t-M)+3M\delta_j\int_0^y w_j(z)\dd z .
+\]
+Thus \(g_j\) runs from \(0\) to \(3Mc_j\), and \(g_j'=c_j+\delta_j w_j\) has total variation \(O(1)\) by~\eqref{variation}. The sum of the \(g'_j/M\) is a density \(\mu_0\) on \(I_M\) with
+\begin{equation}\label{mu0}
+ |\mu_0-\mu|\ll M^{-41},\qquad \int_{I_M}(\mu_0-\mu)=0 .
+\end{equation}
+
+\subsection{Binary digits and reflection}
+On the coordinate \(s=g_j(t)\), start with one distribution per unit interval. In each pair \([2n,2n+2]\), let \(b(n)\in\{0,\ldots,Q-1\}\) be the integer made from the binary digits in positions \(1,3,\ldots,2\log_2 Q-1\) of \(n\bmod P_0\), with position zero the least significant. We may translate \(n\) by an integer depending on the component. Take density \(Q\) on
+\[
+ 2n+\left[b(n)/Q,(b(n)+1)/Q\right]
+\]
+and on its reflection about \(2n+1\). Convolve each of these distributions with an even smooth probability density supported on \([-1/(10Q),1/(10Q)]\), obtained by scaling a fixed bump positive in the interior. Denote the sum on the line by \(h\). Use the same construction with half the smoothing radius for \(k\). Both have period \(2P_0\) and mean one. At each point in the support of an individual density for \(k\), the corresponding density for \(h\) is at least \(cQ\) for some absolute \(c>0\). Individual densities and their first derivatives are bounded by \(O(Q)\) and \(O(Q^2)\), respectively.
+
+Choose the translation so the two endpoints of the range of \(g_j\) have gaps of length at least \(1/(2Q)\) on both sides. This is possible since at each boundary only the two adjacent pairs with \(b(n)=0\) need be excluded, each a fraction \(1/Q\) of the translations. Before smoothing, the primitive of \(h-1\) that vanishes at all pair boundaries is odd about each pair midpoint, hence has mean zero. After smoothing, its convolution \(H\) still has mean zero, is bounded by 2 and vanishes at the two selected boundaries. In fact the unsmoothed primitive is affine with value zero at either boundary throughout the smoothing window. Put
+\begin{equation}\label{fdef}
+ F_{M,j}(x)=f_{M,j}(x/M),\qquad f_{M,j}(t)=H(g_j(t))\ind_{[M,4M]}(t).
+\end{equation}
+We freely suppress the scale and component subscripts when clear. Thus on the annulus
+\[
+ \mu_0+\sum_j F_{M,j}'=\sum_j M^{-1}g'_j(t)h(g_j(t)).
+\]
+It is a sum of probability densities carried by intervals of length at most \(M Q^{-1+o(1)}\). Every interval of length \(l\) meets at most
+\begin{equation}\label{cellcount}
+ O(l/M+J)
+\end{equation}
+of these supports, counted with multiplicity. Indeed the number from component \(j\) is bounded by the change of \(g_j\) plus a constant, and the sum of the changes is \(O(l/M)\).
+
+The nonzero Fourier modes \(e^{i\pi m s/P_0}\) of \(h-1,k-1,H\) all satisfy
+\begin{equation}\label{parity}
+ m\ne0,\qquad v_2(m)\ \text{even}.
+\end{equation}
+For \(P_0\mid m\) the average in a pair is the uniform distribution on that pair after averaging over \(b(n)\), so the coefficient vanishes. For smaller \(2\)-adic valuation, summing over the unused bits gives factors
+\[
+ 1+\exp(-2\pi i m 2^i/P_0),\qquad i=0,2,\ldots,2\log_2 Q-2 .
+\]
+One vanishes if \(v_2(m)\) is odd. Smoothing and translation preserve these zeros. This is where the two coefficients of our form enter the construction.
+
+\subsection{Auxiliary factors}
+Write \(k_j(x)=k(g_j(x/M))\) on its annulus. By joining a choice of one such function on each annulus we get a continuous function \(k_*(x)\), since both sides vanish near every join. Use \(k_*-1\) with a smooth cutoff on a fixed enlargement of an annulus, writing
+\[
+ K(x)=\varkappa(x/M).
+\]
+The cutoffs will be fixed functions of \(x/M^2\), supported in \([1/4,6]\) in that coordinate. Only a bounded number of adjacent scales is involved. The component chosen for a given application will be specified below. Multiplication of a primitive \(A(x)\) by \(k_*(x)\) is useful because its derivative is a sum of changes of integral zero on the short supports. For each individual summand \(k_{j,n}\) of \(k_j\), the change \((A k_{j,n})'\) integrates to zero on its support, and satisfies
+\begin{equation}\label{perturb}
+ |(A k_{j,n})'|\ll |A'| Q+|A| Q^2/M .
+\end{equation}
+Consequently a polynomial saving in \(|A|+M|A'|\) suffices for positivity, even after adding \(M^{o(1)}\) such changes.
+
+\section{Fourier estimates for the short intervals}\label{packets}
+
+Here and throughout, when a Fourier transform bears a lower-case letter its argument is in the variable \(t=x/M\). We will need both a bound on the total mass of the transform and a description of its dependence on the rates.
+
+\begin{lemma}\label{pack}
+For \(b=f_{M,j}\) or \(b=\varkappa\) as above,
+\begin{align}
+ \norm{\ha b}_1&\le M^{o(1)},\label{lone}\\
+ |\ha b(u)|&\le M^{o(1)}\quad (|u|\le M^{-\beta}),\label{low}\\
+ |\ha b(u)|&\le M^{o(1)} |u|^{-2}\quad (|u|\ge M^\beta).\label{high}
+\end{align}
+For any fixed \(A>1\), on \(|u|\le M^A\) we have a majorant, up to a uniform \(O(M^{-A})\), of the form
+\begin{equation}\label{envelope}
+ G(u)=\sum_\ell a_\ell \min\{M,|u-\theta_\ell c_{j_\ell}-b_\ell|^{-1}\},
+ \qquad a_\ell\ge0,\quad\sum_\ell a_\ell\le M^{o(1)}.
+\end{equation}
+All the parameters of this majorant except the displayed rates are deterministic. For a component on annulus \(I_R\) the slopes are
+\[
+ \theta_\ell=(M/R)\pi m_\ell/Q_R^2,\qquad v_2(m_\ell)\ \text{even},
+ \quad 0<|m_\ell|\le M^{o(1)} .
+\]
+The centers \(b_\ell\) are polynomially bounded in \(M\). For \(f_{M,j}\) only its own rate is used. For \(\varkappa\) each summand uses a single rate of one of the chosen components.
+\end{lemma}
+
+\begin{proof}
+The periodic functions used here have derivatives of every fixed order bounded by \(M^{o(1)}\), and period \(M^{o(1)}\). Their Fourier series therefore have absolute sum \(M^{o(1)}\), also after any fixed number of differentiations. We may truncate at \(|m|\le M^{o(1)}\) with error \(O(M^{-2A-10})\) in \(C^2\). For precision, for each integer \(n\) one can truncate at \(M^{1/n}\) using a sufficiently high fixed derivative depending on \(n,A\). Take \(n\) tending to infinity in sufficiently slow steps. The absolute Fourier coefficients are independent of the allowed translations of the digit rule. At the joins in \(\varkappa\) we first estimate each piece separately for~\eqref{envelope}.
+
+For one harmonic, write \(i_0=\max S_j\). On the full period of \(r_{i_0}\), the product of the lower bits is constant and the primitive of \(r_{i_0}\) returns to zero. Thus \(\int_0^y w_j\) is the triangular wave \(L(y)=\int_0^y r_{i_0}\) times \(w_{S_j\setminus\{i_0\}}(y)\). For real \(b_*\) the identity
+\[
+ e^{ib_*\int_0^y w_j}=\cos(b_*L(y))
+       +i w_{S_j\setminus\{i_0\}}(y)\sin(b_*L(y))
+\]
+separates these factors. In our application \(|b_*|\le M^{1+o(1)}\). The cosine and sine on their period are combinations of at most four exponentials restricted to half-periods. Their Fourier coefficients through any polynomial cutoff have absolute sum \(O_A(\log M)\), by integrating a single exponential on a half-period. The same holds for each individual bit. Approximating each factor by a Fej\'er mean of sufficiently high polynomial degree gives a product with \(L^1[0,1]\) error \(O(M^{-2A-10})\). Indeed a periodic factor of variation \(V\) on \([0,1]\) has Fej\'er error \(O(V\log(2N)/N)\) in \(L^1\) at degree \(N\), by translating under the Fej\'er kernel. Here all variations are polynomially bounded, the factors and their means have modulus at most one, and there are \(O(\sqrt{\log M})\) factors. Their joint coefficient sum is at most \((C_A\log M)^{O(\sqrt{\log M})}=M^{o(1)}\).
+
+The factor \(e^{i\theta_\ell c_{j_\ell} t}\) shifts the resulting frequencies. Multiplication by the interval indicator and the fixed smooth cutoff gives the bound in~\eqref{envelope} by one integration by parts. Constant phases, including those depending on a rate, disappear on taking absolute values.
+
+For~\eqref{low}, the derivative of the phase of each retained harmonic after subtraction of \(ut\) stays at distance \(M^{-o(1)}\) or more from zero by~\eqref{rates}. Its variation is \(M^{o(1)}\) by~\eqref{variation}. Integration by parts on the affine pieces gives the stated bound, including endpoint contributions. For~\eqref{high}, use continuity of the full function and integrate its derivative against \(e^{-iut}\) first. For each retained harmonic the new amplitude, including the derivative of the cutoff if present, has size and variation \(M^{o(1)}\). The phase derivative has magnitude at least \(|u|/2\). A second integration by parts gives~\eqref{high}. The discarded \(C^2\) tail in the derivative has variation \(O(M^{-A})\) on the pieces, so the same estimate applies to it. Integrating~\eqref{envelope} on a polynomial interval and using~\eqref{high} proves~\eqref{lone}.
+\end{proof}
+
+
+\subsection{Consequences of separation}\label{separation}
+We give details on averaging the majorants, to cover also heavily overlapping frequencies. In any fixed polynomial range,
+\[
+ D_R(v)=\min(R,1/|v|)
+\]
+has integral \(O(\log M)\) for \(R\le M^{O(1)}\). For a rate parameter at scale \(R\), on the lattice used in~\eqref{rates}, uniformly in \(z\),
+\begin{equation}\label{mesh}
+ \E D_R(\lambda c+z)\ll R^{o(1)}(1+1/|\lambda|),
+ \qquad \lambda\ne0 .
+\end{equation}
+Here \(c\) may be the free increment of one of the rates. Indeed the largest summand is \(R\), and the other summands are bounded by a constant times \(R/(k|\lambda|)\) in order of distance from the closest point. The number of lattice points is \(R^{1-o(1)}\).
+
+We use the following two consequences. All majorants below are restricted to a sufficiently large polynomial interval. The discarded tails in applications of Lemma~\ref{pack} can be made \(O(M^{-100})\) in \(L^1\) and \(L^\infty\) by~\eqref{high}.
+\begin{enumerate}
+\item If \(G_1,G_2\) involve distinct components, for fixed \(a,b\) with \(b\ne0\) and any fixed polynomial cutoff on the variables,
+\begin{equation}\label{sep1}
+ \E\iint G_1(w)G_2(v)\min(M^{20},|aw+bv|^{-1})\dd w\dd v
+ \le M^{o(1)} .
+\end{equation}
+This follows by averaging \(G_2\) for fixed \(G_1\) using an unused compensating rate if necessary, then integrating the truncated kernel. More precisely the free increment leaves every rate of the other summand unchanged. If the first summand uses the last rate and the second uses another, pair the increment of that other rate with an unused increment and group the lattice points by the sum of these two increments. Within a group the last rate is fixed. Summing the bound for the whole lattice in the free variable over at most twice the lattice size of possible sums costs only a constant factor. The same proof works on adjoining scales. We will use the estimate for individual pairs of components, and sum over \(M^{o(1)}\) such choices.
+\item In the same frequency unit consider majorants made from one packet \(G\) or a convolution of two packets involving distinct components, each possibly convolved with a measure of mass at most one independent of the rates being averaged. Then
+\begin{equation}\label{sep2}
+ \E\int G_*(2u)G_{**}(3u)\dd u\le M^{o(1)}
+\end{equation}
+for scales comparable within a fixed factor, with the rates and slopes expressed in the same coordinate. To prove this, expand each convolution, shifting the integrating variables in all but one factor by their centers. The remaining packet of each product has center equal to the sum of its centers plus shifts independent of the free rate. The other factors cost logarithms in \(L^1\). In the difference of three times the first center and two times the second, at least one rate has nonzero coefficient of size \(\ge M^{-o(1)}\). This holds immediately for a component present on only one side. For a shared component it follows from \(3m\ne 2m'\) by~\eqref{parity}. Translate \(u\) to center the second packet, use~\eqref{mesh} on the first and integrate the second. All moved intervals can be enlarged to polynomial ranges. This proves~\eqref{sep2}. If the scales \(M,L\) have disjoint sets of components and \(L\le M\), we will use
+\begin{equation}\label{sep3}
+ \E\int G_*(2u)\frac LM G_{**}(3Lu/M)\dd u\le M^{o(1)} .
+\end{equation}
+Here average the first factor using its own rate and integrate the second. In~\eqref{sep3} it is enough that the first factor has a free rate independent of the other data.
+\end{enumerate}
+These conclusions apply to the majorants with the errors of Lemma~\ref{pack} included, enlarging the truncation exponent as necessary. Since we take only \(M^{o(1)}\) such estimates per scale, Markov's inequality and Borel--Cantelli make the estimates simultaneous almost surely, with \(M^{o(1)}\) losses. When using shifts depending on future scales in~\eqref{sep2}, we condition on those scales before applying~\eqref{mesh}.
+
+
+\section{Making the linear term small in mean square}\label{causal}
+We construct a deterministic correction conditional on all the chosen rates. All sums in the scale index \(P\) below are dyadic. We seek \(C=\sum_P C_P\) and put \(m_0=\mu+C'\). The principal estimates will be
+\begin{equation}\label{m0}
+ |\ha{m_0}(\xi)|\ll|\xi|^{-1/2},\qquad
+ \left\|\rho_M(u)\ha f_{M,j}(u)\frac{\ha{m_0}(au/M)}{\sqrt M}\right\|_\infty
+ \le M^{1-d},\quad a\in\aaS ,
+\end{equation}
+for all sufficiently large \(M\). Here \(\rho_M\) is a cutoff to \([M^{-\beta},M^\beta]\) in absolute value.
+
+Take a smooth dyadic partition \(\psi(P\xi)\) with \(\psi\) nonnegative and even, supported on \(1/2\le|v|\le2\), summing to one near the origin with \(\xi\ne0\). For each \(P\), look at all \(M,j,a\) for which the supports of \(\psi(P a u/M)\) and \(\rho_M(u)\) meet. In particular \(P^{1-2\beta}\le M\le P^{1+2\beta}\) for large \(P\). Mark the intervals of the grid of mesh \(1/M\) in \(u\) where
+\begin{equation}\label{large}
+ \sup |\ha f_{M,j}(u)|> M^{1-d-\beta}/1000 .
+\end{equation}
+Include only intervals meeting the indicated supports. There are at most \(M^{d+\beta+o(1)}\) marked intervals per component. Indeed, multiply \(f\) by a smooth cutoff equal to one on its support. The transform of the cutoff is \(O(M(1+M|v|)^{-2})\). Convolution gives an upper bound \(O(M)\norm{\ha f}_1\) for the sum of the grid suprema. In the variable \(v=P a u/M\) take the midpoints \(v_j\) of the images of the marked intervals, including negatives. The total number is at most \(P^{0.051}\) eventually.
+
+Define
+\[
+ a_P=P^{-0.8},\qquad
+ \Psi_P(v)=\prod_j\frac{i(v-v_j)}{a_P+i(v-v_j)} .
+\]
+The product is one if empty. Each factor has modulus at most one. On a marked interval the corresponding factor is \(O(P^{0.8}P/M^2)=O(P^{-0.19})\). Telescoping the product gives
+\begin{equation}\label{psiL}
+ \int_{|v|\le4}|\Psi_P(v)-1|\dd v
+ \ll P^{0.051}a_P\log P\le P^{-0.74}.
+\end{equation}
+Take the preliminary primitive \(\widetilde C_P\) defined by
+\[
+ i\xi\ha{\widetilde C_P}(\xi)
+   =\ha\mu(\xi)\psi(P\xi)(\Psi_P(P\xi)-1).
+\]
+It is real by symmetry. We have
+\begin{equation}\label{Csmall}
+ \|\ha{\widetilde C_P}\|_1\ll P^{-0.24},\qquad
+ \|\ha{\widetilde C_P'}\|_1\ll P^{-1.24}.
+\end{equation}
+Multiply \(\widetilde C_P\) by a smooth cutoff in \(x\) supported in
+\([P^{1.2},P^{1.9}]\), equal to one on \([2P^{1.2},P^{1.9}/2]\), to obtain \(C_P\).
+
+We verify the cost of truncation. For \(|x|\ge P^{1.9}/2\), differentiating the product on the compact frequency interval \(n\) times costs at most \(O_n(P^{0.851n})\) in \(v\), so repeated integration by parts gives rapid decay with integrable tails there. For \(x\le-P^{1.2}\) one can shift below the real axis because the poles are above it. Here is a direct justification for a smooth, possibly nonanalytic \(\psi\). Multiply \(\Psi_P(v)-1\) by the smooth compactly supported factor \(\phi(v)\) given by the other factors after rescaling. Replace \(\phi(v)\) in the strip \(-1\le y\le0\) by
+\[
+ \Phi_n(v+iy)=\sum_{k=0}^n \frac{(iy)^k}{k!}\phi^{(k)}(v).
+\]
+Then \(|\partial_{\bar z}\Phi_n|\ll_n |y|^n\) there. Each rational factor has modulus at most one in the lower half-plane. Applying the Cauchy--Green formula to the strip with the exponential \(e^{izx/P}\) bounds the rescaled integral by \(O_n((1+|x|/P)^{-n-1})\) for \(x<0\), including the exponentially small lower edge. The same estimates hold after any fixed number of spatial derivatives. On \(|x|\le2P^{1.2}\), use~\eqref{Csmall} and the cutoff derivative bound. Thus
+\begin{equation}\label{Ccost}
+ \|\ha{C_P'}-\ha{\widetilde C_P'}\|_\infty
+ \le\|C_P'-\widetilde C_P'\|_1\ll P^{-0.04} .
+\end{equation}
+The bounds~\eqref{Csmall} still hold with \(C_P\). In fact the Fourier transform of the spatial cutoff \(\eta_P\) satisfies
+\[
+ |\ha\eta_P(\xi)|\ll\min(P^{1.9},1/|\xi|,P^{-1.2}/|\xi|^2).
+\]
+Thus its \(L^1\) norm is \(O(\log P)\), and that of \(\ha{\eta_P'}\) is \(O(P^{-1.2})\) by rescaling the two transition functions separately. The sharper bound \(O(P^{-0.749}\log P)\) in~\eqref{psiL} absorbs the logarithmic loss. Off \(1/4\le |P\xi|\le4\), the Fourier transforms of \(C_P,C_P'\) and any fixed number of their frequency derivatives are \(O_A(P^{-A}(1+|\xi|)^{-A})\). This follows by convolving the preliminary transforms with the cutoff transform, using integration by parts in the cutoff on scales at least \(P^{1.2}\).
+
+These estimates prove~\eqref{m0}. At a marked frequency all the contributing partition factors give the stated \(P^{-0.19}\) attenuation, with an additional bounded absolute error from truncation. At an unmarked frequency the product is bounded by one, and~\eqref{large} fails. If the finitely many initial scales contribute residual tails, those too are bounded. More explicitly \(|\ha{m_0}(\xi)|\le\sqrt\pi|\xi|^{-1/2}+O(1)\) near zero. At high frequencies the corrections have rapid decay. Hence for
+\begin{equation}\label{residue}
+ R_{M,j,a}(u)=\rho_M(u)\ha f_{M,j}(u)\ha{m_0}(au/M)/\sqrt M
+\end{equation}
+we have
+\begin{equation}\label{Rnorms}
+ \norm{R_{M,j,a}}_\infty\le M^{1-d},\quad
+ |R_{M,j,a}|\ll M^\beta|\ha f_{M,j}|,\quad
+ \norm{R_{M,j,a}}_2^2\le M^{1-d+\beta+o(1)} .
+\end{equation}
+By~\eqref{low}--\eqref{high} the portion removed by \(\rho_M\) in~\eqref{residue} has \(L^1\) norm at most \(M^{-\beta/2+o(1)}\).
+
+
+\section{A correlated pair of corrections}\label{correlation}
+
+Let \(\chi_P\) be the cutoff to \([P^{-2\beta},P^{2\beta}]\) in absolute value and put \(\lambda_P=P^{-\gamma}\). First set
+\begin{equation}\label{Udef}
+ \ha{\widetilde U_P'}(\xi)=\lambda_P\sqrt P\,\chi_P(P\xi) Z_P(P\xi).
+\end{equation}
+The primitive is obtained by division by \(i\xi\). It is real. Multiply the primitive by a smooth spatial cutoff supported on
+\([PB_P/2,3PB_P]\) and equal to one on \([3PB_P/4,5PB_P/2]\), to give \(U_P\). Set \(U=\sum_P U_P\) and
+\[
+ m=\mu+C'+U'=m_0+U'.
+\]
+For each component of scale \(M\) put
+\begin{equation}\label{Tdef}
+ \ha{\widetilde t_{M,j}}(u)
+    =-\lambda_M^{-1}\sum_{b\in\aaS} R_{M,j,b}(u)\overline{Z_M(bu)} .
+\end{equation}
+Define \(T_{M,j}(x)=t_{M,j}(x/M)\) by cutting \(\widetilde t_{M,j}(x/M)\) off smoothly to \([M^2/2,5M^2]\), leaving it unchanged on \([3M^2/4,9M^2/2]\). The function \(T_{M,j}\) is real. In this notation \(t_{M,j}\) denotes a function of the scalar variable \(t\).
+
+Both spatial cutoffs cost rapid errors in every fixed Schwartz seminorm almost surely. For~\eqref{Udef}, the inverse transform in the rescaled variable is white noise on \([B_P,2B_P]\) convolved with the inverse of a smooth multiplier. Integrating by parts \(n\) times in the multiplier gives decay \(O_n(P^{O(1)+2\beta n}(1+|v|)^{-n})\) at distance \(|v|\), also after any fixed number of derivatives with the constant exponent adjusted. The white-noise integral is bounded by the supremum of the Brownian path times the endpoints and the integral of the absolute derivative of the integrand. The supremum is polynomial almost surely by the maximal inequality and Borel--Cantelli. This proves the claim outside the region of the cutoff, since the distance there is \(\gg B_P\).
+
+In~\eqref{Tdef} we have
+\[
+ \left|\frac{d^n}{du^n}\left(\rho_M(u)\ha{m_0}(bu/M)/\sqrt M\right)\right|
+ \ll_n M^{O(1)+0.92n}
+\]
+with a constant term in the exponent independent of \(n\). Indeed the relevant \(C_P\) have \(P\le M^{1+2\beta}\), spatial support up to \(P^{1.9}\), and \(\|C_P'\|_1\ll P^{0.66}\). The off-band derivative bounds after~\eqref{Ccost} handle all larger scales. The \(\mu\) part follows directly by differentiation. The inverse is convolved with \(f_{M,j}\), supported on \([M,4M]\), and translated by amounts \(O(B_M)=o(M)\) under the white-noise integral. The same integration by parts now applies at distance \(\gg M\). These arguments justify omitting tildes in Fourier estimates, with rapid errors. In particular the errors remain rapid after multiplication by polynomial factors on any polynomial range and after integration with weight \(1+|u|^{-1/2}\).
+
+The following estimates hold almost surely for every component. Use Lemma~\ref{variance} on~\eqref{Udef} after division by \(i\xi\) and rescaling to \(v=P\xi\), and on~\eqref{Tdef} using~\eqref{Rnorms}. The same estimates with an extra factor \(|v|\) or \(|u|\) in the integrand give the derivative bounds. The grid argument after~\eqref{Zsup} gives
+\begin{align}
+ \|U_P\|_\infty+P\|U_P'\|_\infty
+   &\le P^{-\gamma+\nu/2+5\beta+o(1)},\label{Usup}\\
+ \|T_{M,j}\|_\infty+M\|T_{M,j}'\|_\infty
+   &\le M^{\gamma+(\nu-d)/2+3\beta+o(1)} .\label{Tsup}
+\end{align}
+Directly in frequency, by~\eqref{Zsup},
+\begin{align}
+ \|\ha U_P\|_1&\le P^{1/2-\gamma+o(1)},\label{Uone}\\
+ \|\ha t_{M,j}\|_1&\le M^{\gamma+\beta+o(1)},&
+ \|\ha t_{M,j}\|_2^2&\le M^{1-d+2\gamma+\beta+o(1)} .\label{Tnorm}
+\end{align}
+For~\eqref{Uone} the integral of \(1/|v|\) on the band costs just a logarithm. We also have, for \(a\in\aaS\),
+\begin{equation}\label{msymbol}
+ \frac{|\ha m(au/M)|}{\sqrt M}\ll |u|^{-1/2}.
+\end{equation}
+Indeed each relevant term of~\eqref{Udef} is \(O(|u/M|^{-1/2}P^{-\gamma+\beta+o(1)})\). Errors from the cutoffs sum to a bounded smooth function with rapid decay at infinity.
+
+\subsection{Placing the changes inside the short intervals}
+For each \(T_{M,j}\), on its own annulus choose an auxiliary component different from \(j\), for example the next one cyclically. On the adjoining annuli choose any fixed component. In the notation of Section~\ref{distribution}, form
+\[
+ K_{M,j}(x)=(k_*(x)-1)\zeta(x/M^2)
+\]
+where \(\zeta\) is smooth, supported in \([1/4,6]\) and one on \([1/2,5]\). To place the changes \(C,U\), choose component 1 on every annulus. Let \(\sum_M\zeta_M(x)=1\) for all sufficiently large \(x\) be a fixed smooth dyadic partition in \(x/M^2\), with \(\supp\zeta_M\subset[M^2/2,5M^2]\). Set \(K_M(x)=\zeta_M(x)(k_*(x)-1)\) for this choice. Use the following compactly supported primitives \(V\) of scale \(M\):
+\begin{equation}\label{list}
+ \begin{array}{c|c}
+  \text{primitive}&\text{indices}\\\hline
+  F_{M,j},\quad T_{M,j},\quad K_{M,j}T_{M,j} & 1\le j\le J\\
+  K_M C_P,\quad K_M U_P & P\text{ with intersecting supports}.
+ \end{array}
+\end{equation}
+We will prove the pair-count estimate for the density
+\begin{equation}\label{fulldensity}
+ n=m+\sum_V V'.
+\end{equation}
+Thus the total changes from \(C,U,T\) have the form \((k_* A)'\) with their corresponding choices of component. Finite initial cutoffs do not matter and will be handled at the end.
+
+We give useful bounds on the last two types in~\eqref{list}. In coordinates \(x=Mt\), write \(C_{P;M}(t)=C_P(Mt)\), \(U_{P;M}(t)=U_P(Mt)\). In the \(C\) case, \(P\gg M^{2/1.9}\) and \(P\ll M^{2/1.2}\). We have
+\begin{equation}\label{Cscaled}
+ \|\ha{C_{P;M}}\|_1\ll P^{-0.24},\qquad
+ |u|\ll M/P\quad\text{up to rapid errors}.
+\end{equation}
+This transform depends on rates at future scales \(R\ge P^{1-2\beta}\), hence is independent of the rates in any fixed enlargement of \(I_M\) for large \(M\). In the \(U\) case,
+\begin{equation}\label{Pfuture}
+ P\asymp M^{1/(1-\nu/2)},\qquad B_P P/M\asymp M .
+\end{equation}
+In particular \(P>M\) eventually. By~\eqref{Udef},
+\begin{equation}\label{Uscaled}
+ \ha{U_{P;M}}(u)=A_{P,M}(u)Z_P(Pu/M),\qquad
+ A_{P,M}(u)=\frac{P^{1/2-\gamma}\chi_P(Pu/M)}{iu} .
+\end{equation}
+Here and in uses of this expression we omit rapid errors. We have
+\begin{align}
+ |A_{P,M}(u)|&\le M^{0.497},\qquad \supp A_{P,M}\subset[-1,1],\label{Amax}\\
+ \|\ha{U_{P;M}}\|_1 &\le M^{1/2-\gamma+\nu/4+2\beta+o(1)}.\label{Aone}
+\end{align}
+These follow from \(M/P\cdot P^{-2\beta}/2\le |u|\le 2(M/P)P^{2\beta}\) on the support and~\eqref{Uone}. The small allowance \(2\beta\) in~\eqref{Aone} absorbs the higher powers of \(\nu\).
+
+
+\section{The reference density}\label{reference}
+We make the passage to infinite sums explicit. By the support and tail estimates for \(C_P'\), and by~\eqref{Udef} and~\eqref{Zsup}, almost surely
+\begin{equation}\label{sumabsolute}
+ \sum_P\big(|\ha{C_P'}(\xi)|+|\ha{U_P'}(\xi)|\big)
+ \ll|\xi|^{-1/2}\qquad(\xi\ne0).
+\end{equation}
+The preliminary \(C_P'\) have bounded overlap. For the preliminary \(U_P'\), on each band the coefficient of \(|\xi|^{-1/2}\) is \(O(P^{-\gamma+\beta+o(1)})\), summable over dyadic \(P\). Spatial cutoff errors for \(U_P'\) are rapid in Schwartz norms. Those for \(C_P'\) are \(O(P^{-0.04})\) on bands of bounded overlap, with rapid decay off enlarged bands. For any fixed compact primitive \(V\) used here or in Section~\ref{linear}, the integral of
+\(|\ha V(\xi)|\,|\xi|^{-1/2}\) is finite since the transform is bounded at zero and integrable. We may therefore apply~\eqref{linoperator} with the scale sum truncated, and pass to the limit by domination against this function. The physical side stabilizes at every fixed \(x\) by local finiteness. The quadratic terms with two compact inputs in Section~\ref{quadratic} are first evaluated one pair at a time, and at fixed \(x\) only finitely many are present. This avoids any need for absolute integrability of \(m\) itself.
+We first show
+\begin{equation}\label{mresult}
+ {\cal P}(m;x)=\frac{\pi}{\sqrt6}x+O\big(x^{1/4-0.0001}\big)
+ \qquad(x\ge2)
+\end{equation}
+almost surely. For terms with one factor \(C_P'\), use~\eqref{linoperator} with \(V=C_P\) and the other density any of \(\mu,\sum C_R',\sum U_R'\). The absolute Fourier bound for each other density at \(\xi\) is \(O(|\xi|^{-1/2})\), by~\eqref{m0} and~\eqref{msymbol}. In fact it holds for the sum of the absolute values of the component transforms, since the preliminary \(C_R'\) have bounded overlap, and the \(U_R'\) have summable weights. By~\eqref{Csmall} and the off-band bounds this gives
+\[
+ \int|\ha C_P(\xi)|\,|\xi|^{-1/2}\dd\xi\ll P^{0.26}.
+\]
+These terms vanish for \(x<P^{1.2}\).
+
+For the terms with one \(U_P'\) and the other factor \(\mu\), apply Lemma~\ref{variance} after rescaling \(u=P\xi\) in the inverse Fourier integral. Its deterministic amplitude, excluding \(Z_P\) and the exponential, is bounded by \(O(P^{1-\gamma}|u|^{-3/2})\) on the band of \(\chi_P\). Thus almost surely the terms are
+\begin{equation}\label{Ub}
+ O(P^{1/2-\gamma+\nu/2+6\beta+o(1)}).
+\end{equation}
+The same estimate works when the other factor is \(U_R'\). Indeed the deterministic amplitude bound remains true by the proof of~\eqref{msymbol}, and the centered quadratic estimate of Lemma~\ref{variance} applies. When \(R=P\) the mean contains \(\Delta_P(cu)\) with \(c\) a positive sum of two positive dilation factors. Its extra factor \(O(P^{-1+\nu+2\beta})\) is more than sufficient. In these estimates the number of relevant \(R\) is \(O(\log P)\), since the uncut bands must intersect after fixed dilations. For clarity, the sum of the errors in the other factor's Fourier transform is bounded, which multiplied by \(\|\ha U_P\|_1\) already suffices. Errors in the first factor are rapid after integration against \(O(|\xi|^{-1/2})\). The grid argument covers \(x\le P^{10}\). Beyond this range the compactly supported interactions with intersecting bands vanish, and the interaction with \(\mu\) is bounded by \(O(x^{-1/2}\|U_P\|_1)\) directly. Terms involving \(U_P'\) vanish for \(x<P^{2-\nu}/2\). Summing the displayed estimates over the allowed dyadic scales proves~\eqref{mresult}.
+
+\section{The linear terms}\label{linear}
+We now estimate~\eqref{linoperator} with \(m\) and the primitives~\eqref{list}. In scale \(M\) units, after dividing the output by \(\sqrt M\), the operators to consider are
+\begin{equation}\label{L}
+ L_a(v;s)=\int e^{ius}\ha v(u)\frac{\ha m(au/M)}{\sqrt M}\frac{du}{2\pi},
+ \qquad a\in\aaS,\quad s=x/(pM).
+\end{equation}
+We prove that the sum for each \(a\), over all the primitives of scale \(M\), is \(O(M^{-\beta/4})\) almost surely, uniformly in \(s\). All estimates with constant power savings larger than \(\beta/4\) absorb the \(M^{o(1)}\) number of components.
+
+Here are details about truncations used throughout this section. All inputs have polynomially bounded Fourier suprema and \(L^1\) norms. By Lemma~\ref{pack},~\eqref{Tdef},~\eqref{Cscaled} and~\eqref{Uscaled}, we can restrict the integrations in the linear estimates, including convolution variables, to \(|u|\le M^{100}\) with errors \(O(M^{-10})\), using the \(1/|u|^2\) tails. The range \(|u|<M^{-20}\) of the \emph{output frequency} in~\eqref{L} costs \(O(M^{-8})\) by~\eqref{msymbol} and the Fourier supremum bound \(O(M^2)\) for these inputs. Thus in using the \(U_P'\) terms of \(m\) there are \(O(\log M)\) relevant bands. The bounded total Fourier error in \(\sum_P U_P'\) due to the spatial cutoffs costs \(O(M^{-1/2}\|\ha v\|_1)\), which suffices even for \(K_M U_P\) by~\eqref{Aone}. The Gaussian estimates are uniform for \(x\le M^{100}\) by~\eqref{Zsup} and the grid argument. For larger \(x\) each primitive in~\eqref{list} is supported in \([M^2/4,6M^2]\) and bounded by \(M^{o(1)}\). The other density has size \(O(x^{-1/2})\) at arguments comparable to \(x\) by~\eqref{Usup},~\eqref{Csmall} and the spatial supports. The physical integral is then \(O(M^{2+o(1)}x^{-1/2})\).
+
+\subsection{Cancellation for the two principal inputs}
+Fix \(F=F_{M,j}\), \(T=T_{M,j}\). The contribution from \(F\) and \(m_0\) in~\eqref{L} is the inverse transform of \(R_{M,j,a}\) up to \(O(M^{-\beta/2+o(1)})\), by~\eqref{residue}. The contribution from \(F\) and \(U'\) is small by~\eqref{lone} and~\eqref{Udef}. Indeed off the band of \(\rho_M\) use the same low- and high-frequency estimates with~\eqref{msymbol}. On the band, \(P\) with \(\chi_P(Pau/M)\ne0\) satisfy \(M^{1-5\beta}\le P\le M^{1+5\beta}\), giving \(O(M^{-\gamma+5\beta+o(1)})\).
+
+In the contribution from \(T\) and \(U_M'\), for \(b=a\) in~\eqref{Tdef} the conditional expectation over the noises is exactly the negative inverse transform of \(R_{M,j,a}\), up to rapid errors. Indeed \(\chi_M(au)=1\) on the support, and \(\E|Z_M(au)|^2=1\). For \(b\ne a\) the remaining mean is bounded by
+\[
+ \|R_{M,j,b}\|_1\sup_{|u|\ge M^{-\beta}/2}|\Delta_M((a-b)u)|
+ \le M^{-1+\nu+2\beta+o(1)}.
+\]
+There is no other mean. For the centered terms from \(T\) and \(m_0\) or any \(U_P'\), Lemma~\ref{variance} and~\eqref{Rnorms} bound the variance for each \(b\) by
+\begin{equation}\label{Tvariance}
+ M^{2\gamma+\nu-d+3\beta+o(1)} .
+\end{equation}
+Indeed the first Gaussian factor is \(\overline{Z_M(bu)}\). The remaining deterministic multiplier in~\eqref{L} is \(O(|u|^{-1/2})\), with the other Gaussian factor taken out if present. This proves the claimed estimate for the sum of the two principal inputs.
+
+\subsection{The auxiliary factor for the correlated correction}
+Use \(v(t)=\varkappa(t)t_{M,j}(t)\). For \(u=w+z\) in the convolution of the transforms, first fix \(z\), the frequency from \(\varkappa\). Applying Lemma~\ref{variance} to \(w\), then Cauchy--Schwarz in \(|\ha\varkappa(z)|\dd z\), bounds the centered variance by
+\begin{equation}\label{KTvar}
+ M^{2\gamma-1+\nu+o(1)}
+ \iint |\ha\varkappa(z)|\,|R_{M,j,b}(w)|^2
+ \min(M^{20},|w+z|^{-1})\dd w\dd z .
+\end{equation}
+Use~\eqref{Rnorms} for one factor of \(R\) in supremum and the other by its majorant \(O(M^\beta|\ha f|)\). The rate separation~\eqref{sep1} applies because the component in \(\varkappa\) differs from \(j\) in this annulus, and the adjoining rates are independent. This gives the bound~\eqref{Tvariance}. The mean is present only with \(U_M'\), and after cancelling \(\lambda_M\) it is bounded by a constant times
+\[
+ \iint |\ha\varkappa(z)|\,|R_{M,j,b}(w)|
+ \left|\Delta_M((a-b)w+az)\right|\dd w\dd z
+ \le M^{-1+\nu+\beta+o(1)} .
+\]
+This is again~\eqref{sep1}, including the case \(a=b\).
+
+\subsection{The auxiliary factors for the earlier corrections}
+For \(K_M C_P\) use~\eqref{Cscaled}. On translating \(\ha\varkappa\) by \(|w|\ll M/P\ll M^{-0.05}\), its \(L^1\) norm with weight \(|u|^{-1/2}\) is at most \(M^{\beta+o(1)}\) by~\eqref{lone}--\eqref{low}. This and~\eqref{msymbol} suffice.
+
+For \(K_M U_P\), set \(u=w+z\) as before, with \(w\) from~\eqref{Uscaled}. For \(m_0\) or a single \(U_R'\), the centered variance by Lemma~\ref{variance},~\eqref{Pfuture} and~\eqref{Amax} is at most
+\[
+ M^{-1+0.994+o(1)}
+ \|\ha\varkappa\|_1^2
+ \sup_z\int_{|w|\le1}\min(M^{20},|w+z|^{-1})\dd w
+ \le M^{-0.006+o(1)} .
+\]
+The mean from \(R=P\) has a factor
+\(\Delta_P((P/M)((1+a)w+az))\). The amplitude from the second factor is at most \(\lambda_P\sqrt{P/M}\le1\) eventually. The integral of this covariance in \(|w|\le1\) is \(O(M^{-1}\log M)\) uniformly in \(z\), so the contribution is \(O(M^{-0.503+o(1)})\). This completes the estimates for~\eqref{L}.
+
+
+\section{Products of the compactly supported differences}\label{quadratic}
+In this section we bound~\eqref{quadoperator} when both inputs belong to~\eqref{list}. We give the details for unequal scales as the random correction for one scale occurs on another scale. The overall bound for scales \(M,L\) will be \(O(\max(M,L)^{1/2-2\beta})\), uniformly in \(x\). There are three groups, written below in normalized coordinates:
+\begin{align*}
+ \mathrm{I}:&\quad f,\ t_{M,j},\ \varkappa t_{M,j},\\
+ \mathrm{II}:&\quad \varkappa C_{P;M},\\
+ \mathrm{III}:&\quad \varkappa U_{P;M}.
+\end{align*}
+Here the symbol \(\varkappa\) always refers to the prescribed choice in~\eqref{list}. With \(V(x)=v(x/M)\), \(W(x)=w(x/L)\), it suffices, up to fixed factors and the possibility of exchanging 2 and 3, to estimate
+\begin{equation}\label{q}
+ \int e^{isu} u\,\ha v(2u)\frac LM\ha w(3Lu/M)\dd u .
+\end{equation}
+This expression is zero unless \(x=O(\max(M,L)^2)\) by the spatial supports. We can therefore use the grid argument throughout.
+
+For group I we have, with \(b_M=M^{\gamma+\beta+o(1)}\),
+\begin{align}
+ \|\ha v\|_1&\le b_M,\qquad
+ \|\ha v\|_2^2\le M^{1-d+2\gamma+\beta+o(1)}
+       \quad\text{for the two terms involving }T,\label{group1}\\
+ |\ha v(u)|&\ll b_M/|u|^2\qquad(|u|\ge 5M^\beta),\label{group1tail}\\
+ \int_{|u|\le M^A}|u\ha v(u)|\dd u&\le M^{\gamma+2\beta+o(1)}
+       \quad(A>1\text{ fixed}).\label{weight1}
+\end{align}
+Indeed~\eqref{Tnorm} and Young's inequality give the norm bounds. For~\eqref{group1tail}, the transform of \(t_{M,j}\) is confined up to rapid errors to \(|u|\le2M^\beta\), and then~\eqref{high} applies to the other factor. Integration gives~\eqref{weight1}. For \(f\) the \(L^1\) bound can be replaced by \(M^{o(1)}\). For group II the \(L^1\) and tail bounds hold with \(b_M=M^{o(1)}\) by~\eqref{Cscaled}. In addition
+\begin{equation}\label{group2low}
+ |\ha v(u)|\le M^{o(1)}\qquad (|u|\le M^{-\beta}/2)
+\end{equation}
+by~\eqref{low}. All the Fourier transforms of groups I and II admit the packet majorants~\eqref{envelope}, or their convolutions as in~\eqref{sep2}, times \(b_M\). For group I this follows from~\eqref{Tdef},~\eqref{Rnorms} and~\eqref{Zsup}. For group II the extra measure is \(|\ha{C_{P;M}}|\dd u/(2\pi)\) and is independent of the local rates. In these applications the rapid errors and the packet truncations cost \(O(\max(M,L)^{-10})\) if both scales are at least a fixed small positive power of their maximum. For smaller scales we use the simple absolute estimate below.
+
+\subsection{Groups I and II together}
+Take \(M\ge L\). On \(|u|>5M^\beta\) use \(\sup|u\ha v(2u)|\ll b_M\) and the \(L^1\) estimate for the other input. On the complement use~\eqref{sep2}--\eqref{sep3}, giving a bound
+\[
+ M^{\beta+o(1)}b_M b_L
+\]
+after almost sure selection. Here is the precise independence check for group II. If \(M\le L^{1.01}\), the extra measures for both scales depend only on scales greater than \(L^{1.04}\) by~\eqref{Cscaled} and the construction in Section~\ref{causal}. If \(M>L^{1.01}\) and the smaller input belongs to group II, then \(|3Lu/M|<L^{-\beta}/2\) on this region for large \(M\), and~\eqref{group2low} applies directly. If only the larger input belongs to group II, its extra measure is independent of all the local rates on both sides. For disjoint sets of components in group I the upper bounds used in place of the \(T\) multipliers lose their dependence on \(m_0\) by~\eqref{Rnorms}. Thus averaging the larger packet is legitimate for \(L>M^{1/4}\). For \(L\le M^{1/4}\) the physical support and supremum bound give \(\|\ha w\|_\infty\ll L^2\). The integral on \(|u|\le5M^\beta\) is then \(O(M^\beta b_M L^3/M)\) directly.
+
+\subsection{Group III against one other group}
+Now \(v=\varkappa U_{P;M}\), without assuming \(M\ge L\). By~\eqref{Uscaled},~\eqref{Amax} and Lemma~\ref{pack},
+\begin{equation}\label{group3sup}
+ \sup_u(1+u^2)|\ha v(u)|\le M^{0.497+2\beta+o(1)} .
+\end{equation}
+For \(|u|\le5M^\beta\) this follows by the \(L^1\) bound on \(\ha\varkappa\). For larger \(|u|\) use~\eqref{high} and~\eqref{Aone}. Thus~\eqref{q} is small enough by absolute values for \(w=f\) or \(w\) in group II.
+
+Suppose now that \(w\) is \(t_{L,j}\) or \(\varkappa t_{L,j}\). If
+\(L\ge M^{1+\nu/3}\), we use the sharper inequalities
+\begin{equation}\label{group3low}
+ \|\ha v\|_1+
+ \sup_{|u|\le M^{-\beta}/2}|\ha v(u)|
+ \le M^{1/2-\gamma+\nu/4+2\beta+o(1)}
+ =:D_M^* .
+\end{equation}
+Indeed \(\supp A_{P,M}\subset[-M^{-\beta}/2,M^{-\beta}/2]\) eventually by~\eqref{Pfuture}, so~\eqref{low} and~\eqref{Aone} apply. For \(|u|\le M^{-\beta}/6\) use~\eqref{weight1} with \(3Lu/M\) as the variable. On the complement \(3L|u|/M>5L^\beta\) eventually, so use~\eqref{group1tail} and the first bound in~\eqref{group3low}. The resulting bound on~\eqref{q} is
+\begin{equation}\label{sepwide}
+ \ll \frac ML D_M^*
+       \left(L^{\gamma+2\beta+o(1)}
+            +M^\beta L^{\gamma+\beta+o(1)}\right)
+ \ll M^{1/2-5\beta}.
+\end{equation}
+For the last inequality both terms decrease as \(L\) increases, ignoring subpower factors which can be absorbed by slightly increasing the exponents. At \(L=M^{1+\nu/3}\) the exponent of \(M\) in either term is at most
+\[
+ \frac12-\gamma+\frac{\nu}{4}+2\beta
+      -\frac{\nu}{3}+(1+\nu/3)(\gamma+2\beta)
+ <0.499988<\frac12-5\beta .
+\]
+In particular this estimate covers \(L=P\), where the two Gaussian factors could agree.
+
+If \(L<M^{1+\nu/3}\), then \(P\ne L\) by~\eqref{Pfuture}. Condition on the noise at scale \(L\). Write
+\[
+ \ha v(2u)=\int\ha\varkappa(z)
+ A_{P,M}(2u-z) Z_P((P/M)(2u-z))\frac{dz}{2\pi}.
+\]
+Use the linear part of Lemma~\ref{variance} for fixed \(z\) and then integrate in \(z\). On the support of \(A_{P,M}\) we have \(|u|\ll1+|z|\). Thus, truncating to polynomial ranges first, the conditional variance is at most
+\begin{equation}\label{mixvar}
+ M^{-1+0.994+o(1)}
+ \left(\int_{|z|\le M^{100}}(1+|z|)|\ha\varkappa(z)|\dd z\right)^2
+ \frac LM\|\ha w\|_2^2
+ \le M^{-0.006+2\beta+o(1)}\frac LM L^{1-d+2\gamma+\beta+o(1)} .
+\end{equation}
+This uses~\eqref{high} for the logarithmic tail and~\eqref{group1} for the \(L^2\) norm. The bound is \(O(M^{0.96})\). Truncating the \(z\) integral costs \(O(M^{-10})\) by~\eqref{high}, the support of \(A_{P,M}\) and the \(L^1\) bound on \(\ha w\). The same moment argument applies conditionally on the event that the noise at scale \(L\) satisfies its polynomial bounds. Equivalently one can integrate the conditional tail bound on that event, since the event holds eventually almost surely. Finitely many exceptional scales in \(L\) have finite random constants which may be bounded by \(M^{o(1)}\).
+
+\subsection{Two inputs from group III}
+Take \(M\ge L\) and write \(w=\varkappa_* U_{R;L}\). Insert the two Fourier convolutions in~\eqref{q}. With the shifts \(z,z'\) fixed use Lemma~\ref{variance} for the two Gaussian factors, the first having argument \((P/M)(2u-z)\). Again \(|u|\ll1+|z|\). The same calculation as~\eqref{mixvar}, now using \(\|A_{R,L}\|_2^2\le 2L^{0.994}\) and \(\|\ha{\varkappa_*}\|_1\le L^{o(1)}\), gives the centered variance bound
+\[
+ M^{-0.006+2\beta+o(1)}\frac LM L^{0.994}
+ \le M^{0.988+2\beta+o(1)} .
+\]
+If \(R=P\) then \(M\asymp L\), and the mean for fixed \(z,z'\) has a factor
+\[
+ \Delta_P\left(\frac PM(5u-z-(M/L)z')\right).
+\]
+Its \(L^1\) norm on the interval of integration is \(O(M^{-1}\log M)\). The two amplitudes cost \(M^{0.994+o(1)}\), and the shift integrals with weight \(1+|z|\) cost \(M^{\beta+o(1)}\). As before the polynomial truncation in \(z\) is justified by~\eqref{high}. This establishes the required bound.
+
+We check that the discarded spatial cutoff errors in~\eqref{Uscaled} are harmless even for widely separated scales. In normalized coordinates at scale \(L\) their transforms \(e_L\), \emph{after} multiplication by the auxiliary factor, satisfy
+\[
+ \norm{e_L}_1+\sup_z (1+z^2)|e_L(z)|\ll_A L^{-A}
+\]
+for every fixed \(A\), by convolution of a rapid Schwartz error with~\eqref{lone} and~\eqref{high}. For \(M\ge L\), an error in the larger input of~\eqref{q} costs \(O_A(M^{-A}\|\ha w\|_1)\), bounded with arbitrary savings. If both inputs are in group III, an error in the smaller input costs at most
+\[
+ \sup_u |u\ha v(2u)|\int (L/M)|e_L(3Lu/M)|\dd u
+ \ll_A M^{0.497+2\beta+o(1)} L^{-A}
+\]
+by~\eqref{group3sup}. In particular the change of variables cancels the factor \(L/M\) even when \(L\) stays bounded. For a larger input in group I or II, the region \(|u|>5M^\beta\) is bounded using~\eqref{group1tail} in the same way. On its complement use \(\sup|e_L|\) directly, at a cost \(O_A((L/M)M^\beta b_M L^{-A})\). These estimates include pairs of errors and also apply before truncation, with the same Fourier bounds.
+
+\subsection{Combined estimate}
+Each primitive \(V\) is supported where \(x\asymp M^2\), so only \(M\ll\sqrt x\) contribute to a pair count. There are \(M^{o(1)}\) components per scale. Combining~\eqref{mresult}, Sections~\ref{linear} and~\ref{quadratic}, and summing over dyadic scales gives, almost surely,
+\begin{equation}\label{resultn}
+ {\cal P}(n;x)=\frac{\pi}{\sqrt6}x+O(x^{1/4-\beta/20}).
+\end{equation}
+
+
+\section{Independent selection and integer rounding}\label{selection}
+
+Fix choices giving the simultaneous almost sure estimates above. We now turn \eqref{fulldensity} into a sum of probability densities in the required short intervals. On all sufficiently large annuli the total change in the primitive is
+\[
+ \sum_{M,j} F_{M,j} + k_* (C+U) +
+ \sum_{M,j} k_{*,M,j} T_{M,j}
+\]
+relative to \(D\). The subscripts on \(k_{*,M,j}\) refer to the auxiliary choice for that \(T_{M,j}\). If \(x\in I_L\) then only \(M\asymp L\) occur in the last sum. By~\eqref{Tsup}, the sum of \(|T|+L|T'|\) over these terms is \(O(L^{-0.01})\). By~\eqref{Csmall},~\eqref{Usup} and the spatial supports, the sum of \(|C_P|+L|C_P'|+|U_P|+L|U_P'|\) over all contributing \(P\) is \(O(L^{-0.003})\). Here spatial derivatives are considered almost everywhere.
+
+Replace \(\mu\) by \(\mu_0\) on these annuli. By~\eqref{perturb}, each individual short-interval density stays nonnegative. Indeed each correction is supported where the corresponding original density is at least \(c Q_L/(LJ)\), and its size is bounded by \(O(L^{-1-0.003}Q_L^2)\) after summation. Since the integral of each change is zero, the individual masses are still one. The gap choices ensure that the primitive change vanishes at every large annular endpoint. On the entire initial segment \([0,L_0^2]\) before these annuli take \(2L_0\) arbitrary continuous probability densities supported there, for instance all uniform. This preserves its total mass. Denote the resulting sum of densities by \(n_0\).
+
+We verify that \eqref{resultn} survives this change. An interval of length \(l\) meets at most
+\begin{equation}\label{globalcount}
+ O\big(\sqrt l+\exp(O(\sqrt{\log(2+X)}))\big)
+\end{equation}
+of the individual supports up to \(X\), for \(l\ge1\), by summing~\eqref{cellcount} over annuli. For a bound independent of the location on mass, the density on \(I_L\) is also \(O(L^{-1+o(1)})\). Thus the masses under \(|n|\) and \(n_0\) in any interval of length \(l\ge1\) are \(O(l)\) uniformly. For the initial difference use its zero integral in each linear term of the difference of pair counts, subtracting a constant value of the other cumulative function. The change is bounded by a constant. For a later \(I_L\), the difference has zero integral, \(L^1\) norm \(O(L^{-39})\) by~\eqref{mu0}, and changes the pair count by at most \(O(L^{-39}L^2)\) by the same argument. Use bilinearity with the two other densities \(n,n_0\) in turn. This proves~\eqref{resultn} for \(n_0\).
+
+Let \(X_i\) be independent, one point drawn from each individual density. Define the ordered pair count
+\[
+ S(N)=\sum_{i,j}\ind_{\{2X_i+3X_j\le N\}} .
+\]
+For \(N\) large write \(M=\sqrt N\) and \(Q=2^{\lfloor(\log M)^{4/5}\rfloor}\), using these names here also for nondyadic \(M\). The expectation equals \({\cal P}(n_0;N)\) except for the terms \(i=j\). A difference in such a term requires the supporting interval to contain \(N/5\), which by~\eqref{cellcount} occurs for only \(Q^{o(1)}\) indices. We use the containing intervals of the individual densities as their supports in all counting bounds.
+
+For clarity, we bound the sum of the squared coordinate sensitivities in the bounded differences inequality. No count changes unless the supports can meet the line of equality in the two-variable condition. For a coordinate of size comparable to \(M^2\), its interval has length
+\(\Delta\le M Q^{-1+o(1)}\). All smaller-scale lengths satisfy this same upper bound, since \(L/Q_L^{1-o(1)}\) has this bound for \(L\le O(M)\). In each potentially changing term at least one coordinate has size comparable to \(M^2\). We consider the two orientations separately.
+
+First consider pairs whose two scales are both at least \(M/Q^{1/4}\). The total number of potentially changing pairs is at most
+\[
+ {\cal P}(n_0;N+6\Delta)-{\cal P}(n_0;N-6\Delta)
+ \ll M Q^{-1+o(1)}
+\]
+by~\eqref{resultn}, since the full mass of each such rectangle belongs to this slab. The number of these pairs involving a fixed coordinate is \(Q^{o(1)}\) by~\eqref{cellcount} applied to an interval of length \(O(\Delta)\) on each relevant scale. Hence the sum of squares of these degrees is \(O(M Q^{-1+o(1)})\).
+
+Next let \(H<M/Q^{1/4}\) be the smaller dyadic scale in a pair. The \(O(H)\) small coordinates have degree at most \(Q^{o(1)}\) towards the larger ones, giving a total \(O(M Q^{-1/4+o(1)})\) after summation. At most \(O(H^2/M+Q^{o(1)})\) large coordinates can have a neighbor at this scale, since their locations must lie in an interval of length \(O(H^2+\Delta)\). Each has at most
+\[
+ O\big(\min(H,\Delta/H+Q^{o(1)})\big)
+\]
+such neighbors. The sum of squares on the large side for this \(H\) is therefore bounded by
+\[
+ Q^{o(1)}(1+H^2/M)\min(H^2,1+\Delta^2/H^2)
+ \ll M Q^{-1/2+o(1)} .
+\]
+For the inequality split at \(H=\sqrt\Delta\). The initial segment has a bounded number of coordinates and satisfies the same estimates with adjusted constants. Summing the degree bounds before squaring costs at most a logarithmic factor by Cauchy--Schwarz. We have proved that the squared sensitivity sum is at most \(M Q^{-1/4+o(1)}\).
+
+The bounded differences inequality~\cite{McD} gives
+\[
+ \Pp\left(|S(N)-\E S(N)|>\sqrt M\,Q^{-1/16}\right)
+ \le 2\exp(-Q^{1/8+o(1)}).
+\]
+This is summable over positive integers \(N\). Borel--Cantelli gives a single realization with
+\begin{equation}\label{Sresult}
+ S(x)=\frac{\pi}{\sqrt6}x+
+ O\big(x^{1/4}\exp(-c(\log x)^{4/5})\big)
+\end{equation}
+for some \(c>0\), first on integers and then on reals by monotonicity.
+
+List the realized points in increasing order \(y_1,y_2,\ldots\) and take \(a_0=0\),
+\[
+ a_i=\max(a_{i-1}+1,\lceil y_i\rceil).
+\]
+By~\eqref{globalcount} these displacements up to \(X\) are \(O(\exp(O(\sqrt{\log(2+X)})))\). In detail, \(a_i\) is the maximum of \(i\) and the quantities \(\lceil y_j\rceil+i-j\) with \(1\le j\le i\). The bound follows by applying~\eqref{globalcount} to \([y_j,y_i]\), enlarged to length one if needed, and using the boundedness above of \(C\sqrt l-l\). The term \(i\) is treated from zero. If the displacement bound is \(E(X)\), the number of pairs of the new integers up to \(X\) lies between \(S(X-5E(X))\) and \(S(X)\). This proves Theorem~\ref{main}.
+
+Finally the convention starting the cumulative error at \(m=0\) subtracts \(C(N+1)\) rather than \(CN\), with \(C=\pi/\sqrt6>0\). This constant difference leaves the \(o(N^{1/4}/\sqrt{\log N})\) estimate unchanged.
+
+\section{Classification for two positive integer coefficients}\label{general}
+
+For fixed positive integers \(p,q\), write \(P_{p,q;A}(x)\) for the number of ordered pairs in \(A^2\) with \(pa+qb\le x\).
+
+\begin{corollary}\label{classification}
+For \(p\ne q\) and every \(C_*>0\) one can find an infinite set \(A\) of positive integers and a constant \(c>0\) such that
+\[
+ P_{p,q;A}(x)=C_*x+
+ O_{p,q,C_*}\left(x^{1/4}\exp(-c(\log x)^{4/5})\right).
+\]
+For \(p=q\), no such set has \(P_{p,p;A}(x)=C_*x+o(x^{1/4}/\sqrt{\log x})\) for any \(C_*>0\). Thus equality of the two coefficients characterizes the classical Erd\H{o}s--Fuchs obstruction for positive integer pairs.
+\end{corollary}
+
+\begin{proof}
+If \(p=q\), evaluate the proposed estimate at \(x=pN\). The left side is the ordinary ordered pair count up to \(N\), and the right side is \(pC_*N+o(N^{1/4}/\sqrt{\log N})\) since \(p\) is fixed. This contradicts~\cite{EF}.
+
+For unequal coefficients interchange the coordinates as needed. Dividing both coefficients by their gcd amounts to rescaling the threshold, so first take \(1\le p<q\) and \(\gcd(p,q)=1\). We give the changes to the construction, keeping the exponents in~\eqref{constants}. Constants and the initial scale may depend on \(p,q\). In particular we take the initial scale so large that \(Q>4\) and all fixed dilation factors fit the band estimates below. The finite initial segment is treated exactly as in Section~\ref{selection}, with the mass preserved.
+
+\paragraph{Choice of digits.}
+In Section~\ref{distribution} replace \(Q\) by \(q^k\), where \(k=\lfloor(\log M)^{4/5}\rfloor\) is the digit count in this paragraph, and keep \(P_0=Q^2\). Use the \(k\) odd-position digits of \(n\bmod q^{2k}\) in base \(q\), so the slot index is
+\[
+ b_q(n)=\sum_{j=0}^{k-1}q^j\left(\left\lfloor n/q^{2j+1}\right\rfloor\bmod q\right).
+\]
+The Walsh functions for the continuous profile remain binary. Each slot occurs \(Q\) times per cycle since the even digits are free. The gap choice at the two ends therefore still excludes a fraction at most \(4/Q\), and the same reflected pairs, smoothings and auxiliary densities work. We still have \(J=Q^{o(1)}\) and \(Q=M^{o(1)}\).
+
+For a nonzero integer \(m\) let \(v_q(m)=\max\{t\ge0:q^t\mid m\}\), allowing composite \(q\). At nonzero multiples of \(P_0\), the translation factor for each pair is one. Averaging over the slots fills both halves of a pair uniformly, so its Fourier coefficient is zero. If \(v_q(m)<2k\) is odd, the even position \(j=2k-1-v_q(m)\) is unused. Its sum contributes
+\[
+ \sum_{a=0}^{q-1}\left(e^{-2\pi i m q^j/P_0}\right)^a=0.
+\]
+Indeed the base of the geometric sum is a nontrivial \(q\)-th root of unity. Thus surviving indices have even \(v_q\). The identities
+\[
+ v_q(qm)=1+v_q(m),\qquad v_q(pm')=v_q(m')
+\]
+follow by cancellation and coprimality, including for composite \(q\). Consequently \(qm\ne pm'\) for every pair of surviving indices, including signed indices. The lower bound on a nonzero rate coefficient in~\eqref{sep2} is preserved, since \(|qm-pm'|\ge1\) and the period is \(M^{o(1)}\). This is the only arithmetic change to the separation argument.
+
+\paragraph{Dilation factors.}
+The beta integral is now \(\pi x/\sqrt{pq}\). In~\eqref{linoperator} use the two ordered orientations \((p,q),(q,p)\), so \(\aaS=\{p/q,q/p\}\). The factor \(6\) in~\eqref{quadoperator} becomes \(pq\) and the arguments \(2\xi,3\xi\) become \(p\xi,q\xi\). These substitutions replace the fixed dilations throughout Sections~\ref{packets}--\ref{quadratic}. In particular, the grid images for~\eqref{large} have length \(aP/M^2\) with \(a\in\aaS\), which gives the same attenuation for large \(P\). The estimate \(|\ha{m_0}(au/M)|/\sqrt M\ll_{p,q}M^{\beta/2}\) on the selected band leaves enough room for the threshold \(M^{1-d-\beta}/1000\). The cutoff \(\chi_M(au)\) is one there eventually, and each white-noise translation is \(O_{p,q}(M^{1-\nu})=o(M)\). The unmatched mean in Section~\ref{linear} uses \(|p/q-q/p|>0\). In the last mean in Section~\ref{quadratic} the coefficient \(5\) becomes \(p+q>0\). In the proof of~\eqref{sepwide} split at \(|u|=M^{-\beta}/(2\max\{p,q\})\). On the inner interval either dilation of \(u\) satisfies~\eqref{group3low}. Outside, \(L|u|/M>5L^\beta\) eventually since \((1+\nu/3)(1-\beta)>1+\beta\). This covers both orders of the coefficients.
+
+\paragraph{Selection and scaling.}
+In Section~\ref{selection} use the same new \(Q\) for \(M=\sqrt N\), and take \(N/(p+q)\) for the diagonal threshold and \((p+q+1)\Delta\) for the slab half-width. A potentially changing pair still has one coordinate of size \(\asymp_{p,q} M^2\). The locations and lengths of the intervals in the sensitivity argument change by fixed factors. The finite initial segment still has a bounded number of coordinates. Since \(\log Q\sim(\log q)(\log M)^{4/5}\), the same concentration bound is summable. This gives~\eqref{Sresult} with leading coefficient \(\pi/\sqrt{pq}\) for the real points \(y_i\). For a common coefficient multiplier \(g\) evaluate at \(x/g\). In this way the same leading coefficient formula holds for the original, possibly noncoprime, \(p,q\).
+
+Finally rescale the real points to \(\lambda y_i\), with \(\lambda=\pi/(C_*\sqrt{pq})\). The pair count at \(x\) is now the old one at \(x/\lambda\), giving main term \(C_*x\) and the same type of error. The support count in~\eqref{globalcount} holds with constants depending on \(\lambda\) by applying it at length \(\max(1,l/\lambda)\). Greedy rounding therefore has the same displacement bound, with pair threshold change at most \((p+q)E(X)\). This proves the corollary.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{SS}
+A. S\'ark\"ozy and V. T. S\'os,
+\href{https://real.mtak.hu/110610/1/10.1007978-3-642-60408-911.pdf}{On additive representation functions},
+in \emph{The Mathematics of Paul Erd\H{o}s I}, Algorithms and Combinatorics 13 (1997), 129--150.
+
+\bibitem{MO}
+Johnny Cage,
+\href{https://mathoverflow.net/questions/156813}{Erd\H{o}s--Fuchs theorem for multivariate linear forms},
+MathOverflow 156813 (2014).
+
+\bibitem{EF}
+P. Erd\H{o}s and W. H. J. Fuchs,
+\href{https://doi.org/10.1112/jlms/s1-31.1.67}{On a problem of additive number theory},
+\emph{J. London Math. Soc.} 31 (1956), 67--73.
+
+\bibitem{CR}
+J. Cilleruelo and J. Ru\'e,
+\href{https://doi.org/10.1112/blms/bdn123}{On a question of S\'ark\"ozy and S\'os for bilinear forms},
+\emph{Bull. London Math. Soc.} 41 (2009), 274--280.
+
+\bibitem{Rue}
+J. Ru\'e,
+\href{https://arxiv.org/abs/1104.2716}{On polynomial representation functions for multilinear forms},
+arXiv:1104.2716 (2013), Theorem 2.
+
+\bibitem{YL}
+X.-H. Yan and Y.-L. Li,
+\href{https://doi.org/10.1016/j.disc.2021.112356}{An Erd\H{o}s--Fuchs type result for representation functions},
+\emph{Discrete Math.} 344 (2021), 112356.
+
+\bibitem{YL23}
+X.-H. Yan and Y.-L. Li,
+\href{https://doi.org/10.1016/j.disc.2023.113335}{A quantitative Erd\H{o}s--Fuchs type result for multivariate linear forms},
+\emph{Discrete Math.} 346 (2023), 113335.
+
+\bibitem{Yan}
+X.-H. Yan,
+\href{https://arxiv.org/abs/2611.30890}{The optimal exponent in the Erd\H{o}s--Fuchs theorem for \(k\)-fold sums},
+arXiv:2611.30890 (2026).
+
+\bibitem{YG}
+X. Yan and A. Guo,
+\href{https://arxiv.org/abs/2611.28733v2}{The inverse Erd\H{o}s--Fuchs problem for \(k\)-fold sums},
+arXiv:2611.28733v2 (2026).
+
+\bibitem{YZ}
+Q.-H. Yang and L. Zhao,
+\href{https://arxiv.org/abs/2609.27673}{A converse to the Erd\H{o}s--Fuchs theorem},
+arXiv:2609.27673 (2026).
+
+\bibitem{McD}
+C. McDiarmid, On the method of bounded differences,
+in \emph{Surveys in Combinatorics}, London Math. Soc. Lecture Note Ser. 141 (1989), 148--188.
+\end{thebibliography}
+\end{document}

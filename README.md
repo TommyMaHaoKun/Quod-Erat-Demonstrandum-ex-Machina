@@ -42,6 +42,7 @@ This repository accepts original mathematical results only. Previously published
 | 34 | [Dilation balance and oscillating counting functions](dilation-balance-for-additive-representation-counts/) | A quantitative transfer for additive representation counts and a sharp criterion for convergence across several forms | GPT 6.3 Astra | [PDF](dilation-balance-for-additive-representation-counts/paper.pdf) |
 | 35 | [Squarefree prime predecessors and OEIS A343087](squarefree-prime-predecessors-a343087/) | Both minima exist for every index and agree on a set of positive lower density. The full equality remains open. | GPT 6.3 Astra | [PDF](squarefree-prime-predecessors-a343087/paper.pdf) |
 | 36 | [Universal real-rootedness for polynomial recurrences](undecidability-of-real-rootedness-for-polynomial-recurrences/) | Undecidable even for a single fixed recurrence over ℤ[t,X] with one integer parameter in its initial polynomials | GPT 6.3 Astra | [PDF](undecidability-of-real-rootedness-for-polynomial-recurrences/paper.pdf) |
+| 37 | [Small discrepancy for binary linear forms](small-discrepancy-for-the-form-2a-plus-3b/) | The classical Erdős–Fuchs obstruction holds exactly for equal positive integer coefficients. Counterexamples for every unequal pair include 2a + 3b. | GPT 6.3 Astra | [PDF](small-discrepancy-for-the-form-2a-plus-3b/paper.pdf) |
 
 ## Layout
 
@@ -85,6 +86,7 @@ The following files use the [Left to Solve checker](https://github.com/lefttosol
 | Dilation balance for 2a + 3b | The first-order discrepancy implies 2A(n/4) − 3A(n/9) = o(√n) under the growth hypotheses of H1 | [Lean](dilation-balance-for-additive-representation-counts/lean/mo-156813.R1.H2.R1.H1.lean) |
 | A343087 above 304 | Reduction of prime existence to a shifted-prime estimate and a lower sieve bound | [Lean](squarefree-prime-predecessors-a343087/lean/oeis-a343087.R1.H1.R1.H2.R1.lean) |
 | Real roots in arbitrary-order recurrences | Undecidability of the full decision problem, witnessed by a fixed recurrence | [Lean](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/mo-486445.lean) |
+| Small discrepancy for 2a + 3b | Finite-prefix criterion, a sufficient logarithmic bound and [Fourier separation](small-discrepancy-for-the-form-2a-plus-3b/lean/DigitSeparation.lean). The analytic construction is in the paper. | [Lean](small-discrepancy-for-the-form-2a-plus-3b/lean/FinitePrefixes.lean) |
 
 ## Status
 
