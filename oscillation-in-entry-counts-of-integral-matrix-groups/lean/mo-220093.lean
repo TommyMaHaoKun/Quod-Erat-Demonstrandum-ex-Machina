@@ -4,10 +4,11 @@ import OMAStatements.S_mo_220093
 # Oscillation in integral matrix counts
 GPT 6.3 Astra
 
-A conditional negative solution to MathOverflow 220093. See paper.tex for
-the mathematical proof of SparseCentralPowers. All steps from this central
-power statement to the negation of the imported declaration are formalized
-here. The stronger accumulation-interval theorem is in the paper.
+A conditional negative solution to MathOverflow 220093. The external input
+is the center-preserving embedding theorem of Osin and Ould Houcine applied
+to a concrete recursively presented group. This file proves the required
+central power estimates and derives the negation of the imported declaration.
+The stronger accumulation-interval theorem is in the paper.
 
 The imported module supplies IntegerMatrices, matrixCount, and the type of
 the question. No theorem asserting convergence is used as evidence.
@@ -896,8 +897,358 @@ theorem conditional_disproof (h : SparseCentralPowers) :
       intro i j
       rw [Matrix.one_apply]
       have hpos : 1 ≤ (2 : ℤ)^(N^2) := one_le_pow₀ (by norm_num)
-      split <;> norm_num <;> omega
+      split <;> norm_num
+      omega
 
 end Astra220093
 
-#print axioms Astra220093.conditional_disproof
+/-! The sparse cyclic subgroup before the center-preserving embedding. -/
+namespace Astra220093.TapeModel
+
+inductive Glyph
+| a | b | t | z
+deriving DecidableEq
+
+open Glyph
+
+instance : Fintype Glyph := ⟨{a,b,t,z}, by intro g; cases g <;> simp⟩
+
+def scaleAt (j : ℕ) := 2^(8^j)
+
+def radius (j : ℕ) := 2^((scaleAt j)^2)
+
+theorem scaleNext (j : ℕ) : scaleAt (j+1) = scaleAt j ^ 8 := by
+  unfold scaleAt
+  rw [pow_succ 8 j, pow_mul]
+
+theorem scaleMono : StrictMono scaleAt := by
+  intro i j h
+  exact Nat.pow_lt_pow_right (by decide : 1 < 2)
+    (Nat.pow_lt_pow_right (by decide : 1 < 8) h)
+
+open Classical in
+noncomputable def f (s : ℤ) : ℤ :=
+  if ∃ j, s = (scaleAt j : ℤ) then (((2^(s.natAbs^2))^2 : ℕ) : ℤ) else 0
+
+theorem f_at (j : ℕ) : f (scaleAt j) = ((radius j ^ 2 : ℕ) : ℤ) := by
+  unfold f
+  rw [if_pos (by exact ⟨j,rfl⟩)]
+  simp [radius]
+
+theorem f_cap {j M : ℕ} (h : 2*M < scaleAt j ^ 8) (s : ℤ) (hs : |s| ≤ 2*(M : ℤ)) :
+    |f s| ≤ ((radius j ^ 2 : ℕ) : ℤ) := by
+  by_cases hx : ∃ k, s = (scaleAt k : ℤ)
+  · obtain ⟨k, rfl⟩ := hx
+    rw [f_at, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((radius k ^ 2 : ℕ) : ℤ))]
+    rw [abs_of_nonneg (by positivity)] at hs
+    have hks : scaleAt k ≤ 2*M := by exact_mod_cast hs
+    have hj : scaleAt k < scaleAt (j+1) := by rw [scaleNext]; exact hks.trans_lt h
+    have hk : k ≤ j := Nat.le_of_lt_succ (scaleMono.lt_iff_lt.mp hj)
+    have hr : radius k ≤ radius j := Nat.pow_le_pow_right (by decide : 0 < 2)
+      (Nat.pow_le_pow_left (scaleMono.monotone hk) 2)
+    exact_mod_cast Nat.pow_le_pow_left hr 2
+  · rw [f, if_neg hx, abs_zero]
+    positivity
+
+abbrev Tape := ℤ × ℤ × (ℤ → ℤ)
+
+noncomputable def pulse (g : Glyph) (s : ℤ) (x : Tape) : Tape :=
+  match g with
+  | a => (x.1, x.2.1, fun i => x.2.2 i + s * f (x.1 - i))
+  | b => (x.1, x.2.1 - s * x.2.2 x.1, x.2.2)
+  | t => (x.1 - s, x.2)
+  | z => (x.1, x.2.1 + s, x.2.2)
+
+noncomputable def action (g : Glyph) : Equiv.Perm Tape where
+  toFun := pulse g 1
+  invFun := pulse g (-1)
+  left_inv := by
+    intro x
+    cases g <;> simp [pulse]
+  right_inv := by
+    intro x
+    cases g <;> simp [pulse]
+
+abbrev Words := FreeGroup Glyph
+
+noncomputable def run : Words →* Equiv.Perm Tape := FreeGroup.lift action
+
+theorem apply_inverse (e : Equiv.Perm Tape) (x : Tape) : e (e⁻¹ x) = x :=
+  e.apply_symm_apply x
+
+theorem posShift (m : ℕ) (x : Tape) : (action t ^ m) x = (x.1 - m, x.2) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, ih]
+    change (x.1 - (m : ℤ) - 1, x.2) = _
+    simp [sub_sub]
+
+theorem negShift (m : ℕ) (x : Tape) : (action t ^ m)⁻¹ x = (x.1 + m, x.2) := by
+  apply (action t ^ m).injective
+  rw [apply_inverse, posShift]
+  simp
+
+theorem z_nat (m : ℕ) (x : Tape) :
+    (action z ^ m) x = (x.1, x.2.1 + m, x.2.2) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, ih]
+    change (x.1, x.2.1 + (m : ℤ) + 1, x.2.2) = _
+    simp [add_assoc]
+
+theorem z_int (m : ℤ) (x : Tape) :
+    (action z ^ m) x = (x.1, x.2.1 + m, x.2.2) := by
+  cases m with
+  | ofNat n => simpa using z_nat n x
+  | negSucc n =>
+    rw [show Int.negSucc n = -((n+1 : ℕ) : ℤ) by omega, zpow_neg, zpow_natCast]
+    apply (action z ^ (n+1)).injective
+    rw [apply_inverse, z_nat]
+    simp only [add_assoc, neg_add_cancel, add_zero, Prod.mk.eta]
+
+abbrev symbol := FreeGroup.of (α := Glyph)
+
+def shifted (N : ℕ) : Words := symbol t ^ N * symbol a * (symbol t ^ N)⁻¹
+
+def spike (N : ℕ) : Words := shifted N * symbol b * (shifted N)⁻¹ * (symbol b)⁻¹
+
+theorem shifted_action (N : ℕ) (x : Tape) :
+    run (shifted N) x =
+      (x.1, x.2.1, fun i => x.2.2 i + f (x.1 + N - i)) := by
+  unfold run shifted symbol
+  rw [map_mul, map_mul, map_inv, map_pow, FreeGroup.lift_apply_of,
+    FreeGroup.lift_apply_of, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, negShift]
+  change (action t ^ N) (pulse a 1 (x.1+N,x.2)) = _
+  rw [posShift]
+  simp [pulse]
+
+theorem shifted_inverse (N : ℕ) (x : Tape) :
+    (run (shifted N))⁻¹ x =
+      (x.1, x.2.1, fun i => x.2.2 i - f (x.1 + N - i)) := by
+  apply (run (shifted N)).injective
+  rw [apply_inverse, shifted_action]
+  simp
+
+theorem spike_action (N : ℕ) (x : Tape) :
+    run (spike N) x = (x.1, x.2.1 + f N, x.2.2) := by
+  have hb : run (symbol b) = action b := FreeGroup.lift_apply_of
+  unfold spike
+  rw [map_mul, map_mul, map_mul, map_inv, map_inv, hb, Equiv.Perm.mul_apply,
+    Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, shifted_action, shifted_inverse]
+  have hb1 : ∀ y : Tape, (action b) y = (y.1, y.2.1 - y.2.2 y.1, y.2.2) := by
+    intro y
+    change pulse b 1 y = _
+    simp [pulse]
+  have hb2 : ∀ y : Tape, (action b)⁻¹ y = (y.1, y.2.1 + y.2.2 y.1, y.2.2) := by
+    intro y
+    change pulse b (-1) y = _
+    simp [pulse]
+  rw [hb2, hb1]
+  simp
+  ring
+
+def relations : Set Words :=
+  {w | (∃ s : Glyph, w = (symbol s * symbol z) * (symbol z * symbol s)⁻¹) ∨
+        ∃ j : ℕ, w = spike (scaleAt j) * (symbol z ^ (radius j ^ 2))⁻¹}
+
+abbrev Model := PresentedGroup relations
+
+def proj : Words →* Model := PresentedGroup.mk relations
+
+theorem model_spike (j : ℕ) :
+    proj (spike (scaleAt j)) = proj (symbol z) ^ (radius j ^ 2) := by
+  rw [← map_pow]
+  apply PresentedGroup.mk_eq_mk_of_mul_inv_mem
+  exact Or.inr ⟨j, rfl⟩
+
+theorem valid : ∀ w ∈ relations, FreeGroup.lift action w = 1 := by
+  rintro _ (⟨s,rfl⟩ | ⟨j,rfl⟩)
+  · rw [map_mul, map_inv, mul_inv_eq_one, map_mul, map_mul]
+    unfold symbol
+    simp only [FreeGroup.lift_apply_of]
+    ext x : 1
+    change pulse s 1 (pulse z 1 x) = pulse z 1 (pulse s 1 x)
+    cases s <;> simp [pulse]
+    ring
+  · rw [map_mul, map_inv, mul_inv_eq_one, map_pow]
+    change run (spike (scaleAt j)) = (FreeGroup.lift action (FreeGroup.of z)) ^ (radius j ^ 2)
+    rw [FreeGroup.lift_apply_of]
+    ext x : 1
+    rw [spike_action, z_nat, f_at]
+
+noncomputable def observe : Model →* Equiv.Perm Tape :=
+  PresentedGroup.toGroup valid
+
+theorem observe_apply (x : Words) : observe (proj x) = run x := rfl
+
+theorem observe_z (k : ℤ) (x : Tape) :
+    observe (proj (symbol z) ^ k) x = (x.1, x.2.1 + k, x.2.2) := by
+  rw [map_zpow, observe_apply]
+  change ((FreeGroup.lift action (FreeGroup.of z)) ^ k) x = _
+  rw [FreeGroup.lift_apply_of, z_int]
+
+theorem infinite_order : Function.Injective (fun k : ℤ => proj (symbol z) ^ k) := by
+  intro k l he
+  have h := congrArg (fun y => (observe y (0 : Tape)).2.1) he
+  simpa only [observe_z, Prod.fst_zero, Prod.snd_zero, zero_add] using h
+
+theorem z_central : proj (symbol z) ∈ Subgroup.center Model := by
+  rw [Subgroup.mem_center_iff]
+  intro x
+  apply Subgroup.mem_centralizer_singleton_iff.mp
+  apply PresentedGroup.generated_by
+  intro g
+  rw [Subgroup.mem_centralizer_singleton_iff]
+  change proj (symbol g) * proj (symbol z) = proj (symbol z) * proj (symbol g)
+  rw [← map_mul, ← map_mul]
+  apply PresentedGroup.mk_eq_mk_of_mul_inv_mem
+  exact Or.inl ⟨g, rfl⟩
+
+def safe (M K l : ℤ) (x : Tape) : Prop :=
+  |x.1| ≤ l ∧ (∀ i : ℤ, |i| ≤ M → |x.2.2 i| ≤ l*K) ∧ |x.2.1| ≤ l + l^2*K
+
+theorem safe_step {M K l : ℤ} {x : Tape} {s : ℤ} (hs : |s| = 1)
+    (hl : 0 ≤ l) (hm : l ≤ M) (hk : 0 ≤ K)
+    (hf : ∀ i : ℤ, |i| ≤ 2*M → |f i| ≤ K)
+    (h : safe M K l x) (g : Glyph) : safe M K (l+1) (pulse g s x) := by
+  obtain ⟨hx, hb, hc⟩ := h
+  have h1 : |x.1| ≤ l+1 := by omega
+  have h2 : ∀ i : ℤ, |i| ≤ M → |x.2.2 i| ≤ (l+1)*K :=
+    fun i hi => (hb i hi).trans (by nlinarith)
+  have h3 : |x.2.1| ≤ (l+1) + (l+1)^2*K := by nlinarith
+  cases g with
+  | a =>
+    refine ⟨h1, ?_, h3⟩
+    intro i hi
+    change |x.2.2 i + s*f (x.1-i)| ≤ _
+    apply (abs_add_le _ _).trans
+    rw [abs_mul, hs, one_mul]
+    have hdiff : |x.1-i| ≤ 2*M := (abs_sub _ _).trans (by omega)
+    nlinarith [hb i hi, hf _ hdiff]
+  | b =>
+    refine ⟨h1, h2, ?_⟩
+    change |x.2.1 - s*x.2.2 x.1| ≤ _
+    apply (abs_sub _ _).trans
+    rw [abs_mul, hs, one_mul]
+    nlinarith [hb x.1 (hx.trans hm)]
+  | t =>
+    refine ⟨?_, h2, h3⟩
+    change |x.1 - s| ≤ _
+    exact (abs_sub _ _).trans (by omega)
+  | z =>
+    refine ⟨h1, h2, ?_⟩
+    change |x.2.1 + s| ≤ _
+    exact (abs_add_le _ _).trans (by nlinarith)
+
+theorem safe_word {M K : ℤ} (hk : 0 ≤ K)
+    (hf : ∀ i : ℤ, |i| ≤ 2*M → |f i| ≤ K)
+    (w : List (Glyph × Bool)) (hw : (w.length : ℤ) ≤ M) :
+    safe M K w.length (run (FreeGroup.mk w) 0) := by
+  induction w with
+  | nil =>
+    change safe M K 0 ((run 1) 0)
+    rw [map_one]
+    simp [safe]
+  | cons g w ih =>
+    have hm : (w.length : ℤ) ≤ M := by
+      simp only [List.length_cons, Nat.cast_add, Nat.cast_one] at hw
+      omega
+    have hold := ih hm
+    unfold run
+    rw [FreeGroup.lift_mk, List.map_cons, List.prod_cons, Equiv.Perm.mul_apply,
+      List.length_cons, Nat.cast_add, Nat.cast_one]
+    have he : List.prod (w.map (fun x => cond x.2 (action x.1) (action x.1)⁻¹)) =
+        run (FreeGroup.mk w) := rfl
+    rw [he]
+    rcases g with ⟨g,b'⟩
+    cases b'
+    · exact safe_step (s := -1) (by norm_num) (by positivity) hm hk hf hold g
+    · exact safe_step (s := 1) (by norm_num) (by positivity) hm hk hf hold g
+
+theorem power_bound {j M : ℕ} (hgap : 2*M < scaleAt j ^ 8) (w : Words) (e : ℤ)
+    (hw : w.toWord.length ≤ M) (he : proj w = proj (symbol z)^e) :
+    |e| ≤ ((M + M^2*radius j^2 : ℕ) : ℤ) := by
+  have h := safe_word (by positivity) (f_cap hgap) w.toWord (by exact_mod_cast hw)
+  rw [FreeGroup.mk_toWord, ← observe_apply, he, observe_z] at h
+  have h' := h.2.2
+  change |0+e| ≤ _ at h'
+  rw [zero_add] at h'
+  refine h'.trans ?_
+  push_cast
+  gcongr
+
+theorem spike_length (N : ℕ) : (spike N).toWord.length ≤ 4*N+4 := by
+  let u := symbol t ^ N
+  have hu : u.norm = N := by
+    unfold u FreeGroup.norm symbol
+    rw [FreeGroup.toWord_of_pow, List.length_replicate]
+  have h1 := FreeGroup.norm_mul_le u (symbol a)
+  have h2 := FreeGroup.norm_mul_le (u*symbol a) u⁻¹
+  rw [FreeGroup.norm_inv_eq] at h2
+  have hs : (shifted N).norm ≤ 2*N+1 := by
+    change (u*symbol a*u⁻¹).norm ≤ _
+    have ha : (symbol a).norm = 1 := FreeGroup.norm_of _
+    omega
+  have h3 := FreeGroup.norm_mul_le (shifted N) (symbol b)
+  have h4 := FreeGroup.norm_mul_le (shifted N*symbol b) (shifted N)⁻¹
+  have h5 := FreeGroup.norm_mul_le (shifted N*symbol b*(shifted N)⁻¹) (symbol b)⁻¹
+  rw [FreeGroup.norm_inv_eq] at h4 h5
+  have hb : (symbol b).norm = 1 := FreeGroup.norm_of _
+  change (shifted N*symbol b*(shifted N)⁻¹*(symbol b)⁻¹).norm ≤ _
+  omega
+
+end Astra220093.TapeModel
+
+namespace Astra220093
+
+open TapeModel TapeModel.Glyph
+
+/-- Theorem 3.2(a)–(c) of Osin and Ould Houcine specialized to our recursive
+presentation. The two word-length inequalities are expressed in terms of
+lifts to the free groups on the chosen generating sets. -/
+def CenterPreservingEmbedding : Prop :=
+  ∃ (Q : Type) (_ : Group Q) (r : ℕ) (π : FreeGroup (Fin r) →* Q) (ι : Model →* Q),
+    Function.Surjective π ∧ π.ker.IsFinitelyNormallyGenerated ∧
+    Function.Injective ι ∧
+    (∀ x ∈ Subgroup.center Model, ι x ∈ Subgroup.center Q) ∧
+    (∀ x : Words, ∃ w, π w = ι (proj x) ∧ w.toWord.length ≤ x.toWord.length) ∧
+    (∀ w y, π w = ι y → ∃ x, proj x = y ∧ x.toWord.length ≤ w.toWord.length ^ 2)
+
+theorem sparse_of_embedding (h : CenterPreservingEmbedding) : SparseCentralPowers := by
+  obtain ⟨Q, inst, r, π, ι, hπ, hk, hi, hz, hf, hb⟩ := h
+  let Z := proj (symbol z)
+  refine ⟨Q, inst, r, π, ι Z, hπ, hk, Subgroup.mem_center_iff.mp (hz Z z_central), ?_, ?_⟩
+  · intro k l he
+    change ι Z ^ k = ι Z ^ l at he
+    apply infinite_order
+    apply hi
+    rw [map_zpow, map_zpow]
+    exact he
+  · intro j
+    refine ⟨scaleAt j, scaleMono.id_le j, ?_, ?_⟩
+    · obtain ⟨w, hw, hlen⟩ := hf (spike (scaleAt j))⁻¹
+      refine ⟨w, ?_, ?_⟩
+      · rw [hw, map_inv, map_inv, model_spike, map_pow, zpow_neg]
+        change (ι Z ^ (radius j ^ 2))⁻¹ = (ι Z ^ ((radius j : ℤ) ^ 2))⁻¹
+        rw [← Nat.cast_pow, zpow_natCast]
+      · refine hlen.trans ?_
+        change ((spike (scaleAt j))⁻¹).norm ≤ _
+        rw [FreeGroup.norm_inv_eq]
+        exact spike_length _
+    · intro w k L _ hw hgap he
+      rw [← map_zpow] at he
+      obtain ⟨x, hx, hlen⟩ := hb _ _ he
+      have hbound := power_bound (M := L^2) hgap x k
+        (hlen.trans (Nat.pow_le_pow_left hw 2)) hx
+      rw [← pow_mul, show 2*2 = (4 : ℕ) by decide] at hbound
+      exact hbound
+
+theorem disproof_of_embedding (h : CenterPreservingEmbedding) :
+    ¬ (type_of% @OMA.S_mo_220093.main) :=
+  conditional_disproof (sparse_of_embedding h)
+
+end Astra220093
+
+#print axioms Astra220093.disproof_of_embedding

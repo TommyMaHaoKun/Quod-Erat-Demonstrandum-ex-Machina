@@ -114,7 +114,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Complete mixability on consecutive integers | Triple partitions of a specified twelve-value profile exist exactly at even multiples. | [Lean](a-parity-obstruction-on-consecutive-integers/lean/ConsecutiveSupport.lean) |
 | Weak approximate identities in Fourier algebras | Separation and the conditional disproof from block data. A [second file](a-fourier-algebra-without-a-weak-approximate-identity/lean/WeylProduct.lean) proves the Weyl product bound. | [Lean](a-fourier-algebra-without-a-weak-approximate-identity/lean/Separation.lean) |
 | An odd prime cube in a primitive weird number | The complete existence theorem, including primality and divisor-sum certificates for the 314-digit example | [Lean](primitive-weird-numbers-with-odd-prime-powers/lean/mo-506281.lean) |
-| Growth of integral matrix groups by entry height | Nonconvergence from a central distortion lemma proved in the paper | [Lean](oscillation-in-entry-counts-of-integral-matrix-groups/lean/mo-220093.lean) |
+| Growth of integral matrix groups by entry height | Nonconvergence in dimension nine from an instance of the Osin–Ould Houcine embedding theorem, including the central distortion estimates | [Lean](oscillation-in-entry-counts-of-integral-matrix-groups/lean/mo-220093.lean) |
 
 ## Status
 
