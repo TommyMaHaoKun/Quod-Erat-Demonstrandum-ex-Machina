@@ -60,6 +60,7 @@ This repository accepts original mathematical results only. Previously published
 | 52 | [Integer laws indexed by their mass at zero and closed under iid sums and products](integer-laws-closed-under-iid-sums-and-products/) | A single dyadic parameter suffices for full support. With a connected open domain and continuous updates, the minimum dimension is two. | GPT 6.3 Astra | [PDF](integer-laws-closed-under-iid-sums-and-products/paper.pdf) |
 | 53 | [Automatic sequences and the Teichmüller digits of rational numbers](automaticity-and-teichmuller-digits/) | The Witt-coordinate series of 2 over 𝔽₅ is transcendental. For algebraic p-adic integers, automatic Teichmüller digits are exactly the ultimately periodic ones. | GPT 6.3 Astra | [PDF](automaticity-and-teichmuller-digits/paper.pdf) |
 | 54 | [The amenability constant of the Fourier algebra equals the anti-diagonal norm](the-amenability-constant-of-the-fourier-algebra/) | Equality for every locally compact group, with a commutator formula for the finite case | GPT 6.3 Astra | [PDF](the-amenability-constant-of-the-fourier-algebra/paper.pdf) |
+| 55 | [Majorization bounds for monotone count vectors](majorization-bounds-for-monotone-count-vectors/) | Two explicit groupings bound the required residual sums in majorization. Attainment remains open. | GPT 6.3 Astra | [PDF](majorization-bounds-for-monotone-count-vectors/paper.pdf) |
 
 ## Layout
 
@@ -121,6 +122,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Integer laws stable under iid sums and products | A one-parameter family on the nonnegative integers satisfying both closure conditions for every parameter of the family | [Lean](integer-laws-closed-under-iid-sums-and-products/lean/DyadicLaws.lean) |
 | Witt coordinates of 2 over 𝔽₅ | The algebraic-to-finite-kernel implication, the coordinate identities and a conditional disproof from the column growth bound of Theorem 2 | [Lean](automaticity-and-teichmuller-digits/lean/mo-173722.lean) |
 | Amenability constants of Fourier algebras | Full [lower bound](the-amenability-constant-of-the-fourier-algebra/lean/arxiv-2507.05243.R1.H1.lean) by descent and a limit of kernels. Three hypotheses remain for the upper bound. | [Reduction](the-amenability-constant-of-the-fourier-algebra/lean/arxiv-2507.05243.R1.lean) · [Moments](the-amenability-constant-of-the-fourier-algebra/lean/WordMoments.lean) |
+| Monotone count vectors | Deficit inequalities for arbitrary lists of Ferrers layer heights | [Lean](majorization-bounds-for-monotone-count-vectors/lean/Deficits.lean) |
 
 ## Status
 
