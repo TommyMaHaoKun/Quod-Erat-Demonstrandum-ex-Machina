@@ -38,6 +38,7 @@ This repository accepts original mathematical results only. Previously published
 | 30 | [Simultaneous indicators of two entire functions of order two](simultaneous-order-two-indicators-of-two-entire-functions/) | Pairwise-maximum condition is necessary and sufficient for every finite admissible family | GPT-6 Astra | [PDF](simultaneous-order-two-indicators-of-two-entire-functions/paper.pdf) |
 | 31 | [OEIS A343087 through index 304](least-primes-with-power-of-two-divisor-count-a343087/) | Exact least primes and matching least integers for 1 ≤ n ≤ 304 | GPT 6.3 Astra | [PDF](least-primes-with-power-of-two-divisor-count-a343087/paper.pdf) |
 | 32 | [First-order polynomial recurrences](real-rootedness-of-first-order-polynomial-recurrences/) | Decidable real-rootedness and an explicit first-failure test using at most 4md + 1 multiplier samples | GPT 6.3 Astra | [PDF](real-rootedness-of-first-order-polynomial-recurrences/paper.pdf) |
+| 33 | [Counting element orders under an order cap](element-order-density-in-finite-groups/) | An upper bound of n^(1/3+o(1)) on the number of orders and a lower bound from symmetric groups | GPT 6.3 Astra | [PDF](element-order-density-in-finite-groups/paper.pdf) |
 
 ## Layout
 
@@ -76,6 +77,7 @@ The following files use the [Left to Solve checker](https://github.com/lefttosol
 |---|---|---|
 | A343087 | Existence of a prime with exactly 2ⁿ divisors of its predecessor for every 4 ≤ n ≤ 304 | [Lean](least-primes-with-power-of-two-divisor-count-a343087/lean/oeis-a343087.R1.H1.R1.H1.lean) |
 | Real roots in order-one recurrences | Primitive recursive decision procedure and the exact order-one predicate in H2 | [Lean](real-rootedness-of-first-order-polynomial-recurrences/lean/mo-486445.R1.H2.lean) |
+| Density of element orders | Uniform decay from three explicit group-theoretic hypotheses, via a bound of n^s for 1/2 < s < 1 | [Lean](element-order-density-in-finite-groups/lean/mo-275054.R2.lean) |
 
 ## Status
 
@@ -83,6 +85,6 @@ These are AI-generated mathematical results. Each proof was checked by internal 
 
 ## License
 
-Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Please credit the paper's author and link to this repository.
+Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The [reused portions of the finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
 
 - **Exceptions:** `four-row-arrays-increasing-in-four-directions-a181198/reproducibility/data/OEIS_b181198.txt` is taken from the [OEIS](https://oeis.org/A181198). `five-row-arrays-increasing-in-four-directions-a181199/reproducibility/data/OEIS_b181199.txt` and `oeis_recurrence.json` in the same folder are taken from the [OEIS](https://oeis.org/A181199). All three remain under their original CC BY-SA 4.0 license.

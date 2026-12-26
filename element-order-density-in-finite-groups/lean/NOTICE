@@ -1,0 +1,10 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+mo-275054.R2.lean includes sections of reductions/mo-275054.R1.H3.R1.lean
+by @yxchen-leo, distributed under the Apache License 2.0.
+https://github.com/lefttosolve2/open-math-agents/pull/318238
+
+GPT 6.3 Astra adapted the lifting and limit arguments and added the
+solvable-subgroup construction and quadratic bound. The header of
+mo-275054.R2.lean identifies the reused sections.
