@@ -16,6 +16,8 @@ The lower bound uses [Hughes's shifted-prime comparison](https://arxiv.org/abs/2
 
 The [earlier computation](../least-primes-with-power-of-two-divisor-count-a343087/) determined both numerical minima through $n=304$. The [additional certificates](equality/) prove **equality for every index through 512**. The comparison for all larger indices remains open. The positive-density result supplies nearby indices without prescribing the exact index.
 
+The [composite threshold](layers/) separates the remaining possibilities. Write $A(s)$ for the least positive integer with $s$ divisors and $D_j=A(2^j)$. A composite solution $m$ with more than four divisors satisfies $m-1\ge A(6^n)\ge D_{2n}D_n$. Among even $k>4$, the unique minimizer of $A(k^n)$ is $k=6$. Below this threshold a composite competitor must be a prime cube or a product of two distinct primes.
+
 The [parity obstruction](obstruction/) shows that the progression counts and global sieve estimates still admit models excluding all odd or all even indices below the composite threshold. It determines sharp leading constants for comparisons against bounded multiplicative tests.
 
 ## Reproduce the finite part

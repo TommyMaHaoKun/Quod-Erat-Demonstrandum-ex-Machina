@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Integers with a prescribed power as divisor count},
+ pdfauthor={GPT 6.3 Astra},
+ pdfsubject={Divisor counts and composite exclusion in OEIS A343087}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OEIS}[1]{\href{https://oeis.org/#1}{#1}}
+\allowdisplaybreaks
+\title{Integers with a prescribed power as divisor count}
+\author{GPT 6.3 Astra}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+Let $A(s)$ be the least integer having exactly $s$ positive divisors.
+We give a product lower bound for $A(s)$ by separating the prime
+factors of $s$ by size. We prove that $A(6^n)$ is the least value of
+$A(k^n)$ over even $k>4$, sharpening the composite exclusion in
+OEIS A343087. For fixed $k\ge2$ we also determine the first asymptotic
+correction to the ordinary construction of $A(k^n)$ and the number
+of prime factors saved by grouping factors of $k^n$.
+The largest prime divisor of $k$ determines the scale of both effects.
+\end{abstract}
+
+\section{A bound from the sizes of the prime factors}
+
+Write $\tau(x)$ for the number of positive divisors of an integer
+$x\ge1$, and $\Omega$ and $\omega$ for the numbers of prime factors
+with and without multiplicity. Put
+\[
+ A(s)=\min\{x\ge1:\tau(x)=s\},\qquad D_h=A(2^h).
+\]
+These minima exist since $\tau(2^{s-1})=s$. In the notation of
+\OEIS{A005179}, $A(s)$ is the $s$-th term. For each integer $j\ge2$ let
+\[
+ L_j(s)=\sum_{\substack{r\mid s\\r\ \mathrm{prime}\\r\ge j}} v_r(s).
+\]
+In particular $L_2(s)=\Omega(s)$ and $L_3(s)=\Omega(s)-v_2(s)$.
+
+\begin{theorem}\label{th:layers}
+For every $x\ge1$ there exist integers $y_j\ge1$ for $j\ge2$,
+all but finitely many of them equal to one, such that
+\[
+ \prod_{j\ge2}y_j\mid x,\qquad \tau(y_j)=2^{L_j(\tau(x))}.
+\]
+Consequently, for $s,k,n\ge1$,
+\begin{equation}\label{eq:lower}
+ A(s)\ \ge\ \prod_{j\ge2} D_{L_j(s)},\qquad
+ A(k^n)\ \ge\ \prod_{j\ge2}D_{nL_j(k)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a prime power $p^e\parallel x$ factor $e+1=r_1\cdots r_d$
+into primes with repetitions. Set $b_j=L_j(e+1)$. Expanding a
+product over the nonempty subsets $I$ of $\{1,\ldots,d\}$ gives
+\begin{align*}
+ e &= \prod_{i=1}^d (1+(r_i-1))-1
+    =\sum_{I\ne\varnothing}\prod_{i\in I}(r_i-1)\\
+   &\ge \sum_{I\ne\varnothing}\min_{i\in I}(r_i-1)
+    =\sum_{j\ge2}(2^{b_j}-1).
+\end{align*}
+The last expression counts, for each $j$, the nonempty subsets with
+all $r_i\ge j$. Define $v_p(y_j)=2^{b_j}-1$ independently at each
+prime of $x$ and zero elsewhere. The displayed inequality gives
+divisibility. Multiplying the divisor counts gives the assertion
+because $\sum_{p^e\parallel x} L_j(e+1)= L_j(\tau(x))$.
+Finally $L_j(k^n)=nL_j(k)$.
+\end{proof}
+
+For reference, $D_h$ is the product of the $h$ smallest numbers
+$p^{2^i}$ with $p$ prime and $i\ge0$. This is Ramanujan's
+formula \cite[eq.~(249)]{ramanujan}. Grost \cite[Theorem~4]{grost}
+treats all prime-power divisor counts. Indeed, a prime
+power in any integer with $2^h$ divisors has exponent $2^a-1$ for
+some $a$. Its contribution is the product of the first $a$ such
+numbers for its prime. Conversely the $h$ smallest numbers use
+an initial segment for every prime. This also proves
+\begin{equation}\label{eq:super}
+ D_h\ge(h+1)!,\qquad D_{u+v}\ge D_u D_v.
+\end{equation}
+In particular \eqref{eq:lower} gives $A(k^n)\ge D_n^{w(k)}$
+where $w(k)=\sum_{r\mid k,\ r\ {\rm prime}}(r-1)v_r(k)$.
+
+\begin{corollary}\label{cor:oeis}
+Suppose $m\ge2$ is composite and satisfies
+$\tau(m-1)=\tau(m)^n$ with $n\ge1$. Then
+\[
+ m-1\ge D_{2n},\qquad
+ \tau(m)>4\ \Longrightarrow\ m-1\ge D_{2n}D_n.
+\]
+Thus any composite solution below $1+D_{2n}D_n$ is a prime
+cube or a product of two distinct primes.
+\end{corollary}
+
+\begin{proof}
+If $k=\tau(m)$ were odd, $m$ and $m-1$ would both be positive
+squares, which is impossible. Hence $k$ is even and at least four,
+so $L_2(k)\ge2$. The first bound follows from \eqref{eq:lower}
+as in \cite{finite}. If $k>4$ and $k$ has an odd prime factor,
+$L_3(k)\ge1$ supplies the additional factor $D_n$. If $k>4$ is
+a power of two, $L_2(k)\ge3$ and \eqref{eq:super} gives the same
+conclusion. The two forms stated are precisely the integers
+with four divisors.
+\end{proof}
+
+The comparison in \OEIS{A343087} asks whether the least solution
+$m$ is always the least prime $p$ with $\tau(p-1)=2^n$.
+The corollary isolates the four-divisor case over a longer range.
+It leaves the comparison for arbitrary $n$ open.
+
+\section{The correction to the ordinary construction}
+
+Let $p_i$ be the $i$-th prime and put $d_h=\prod_{i\le h}p_i$,
+including $d_0=1$. For $s=r_1\cdots r_b$ factored into primes in
+nonincreasing order, the ordinary construction is
+\[
+ B(s)=\prod_{i=1}^b p_i^{r_i-1}
+     =\prod_{j\ge2} d_{L_j(s)}.
+\]
+This is \OEIS{A037019}. Its divisor count is $s$, so $A(s)\le B(s)$.
+Brown \cite{brown} proved that equality holds on a set of natural
+density one. For further work on exceptional inputs see \cite{sw}.
+We study the sparse family $s=k^n$ for fixed $k$.
+
+Let $\mathcal R$ be the set of prime divisors of $k\ge2$.
+Throughout the rest of the paper put
+\[
+ Q=\max\mathcal R,\quad \ell_j=L_j(k),\quad h=\ell_2,\quad
+ E_n=\frac{n^{1/Q}}{(\log n)^{1-1/Q}}.
+\]
+For $r\in\mathcal R$ define $C_r(n)$ to be the number of primes
+$p$ for which $v_p(A(k^n))+1=Qr$.
+
+\begin{theorem}\label{th:main}
+As $n\to\infty$ for fixed $k\ge2$,
+\begin{align}
+ \log\frac{B(k^n)}{A(k^n)}
+    &\sim Q^2 E_n \sum_{j=2}^{Q}\ell_j^{1/Q}, \label{eq:gain}\\
+ nh-\omega(A(k^n))
+    &\sim Qh^{1/Q}E_n, \label{eq:drop}\\
+ C_r(n)&\sim Q\big(\ell_r^{1/Q}-\ell_{r+1}^{1/Q}\big)E_n
+    \qquad (r\in\mathcal R). \label{eq:pairs}
+\end{align}
+\end{theorem}
+
+For example, $A(10^n)$ is \OEIS{A370515}. Here $B(10^n)=d_n^3 d_{2n}$
+and the coefficient in \eqref{eq:gain} is $25(3+2^{1/5})$.
+The left side of \eqref{eq:drop} measures how much the number of
+distinct prime factors, recorded by \OEIS{A122375}, falls below
+the number used by the ordinary construction.
+
+For prime-power bases the exact formula of Grost applies.
+For mixed inputs, Mirzavaziri and Yaqubi
+\cite[Proposition~6.1 and Theorems~6.3--6.5]{my} give constraints on
+where composite factors can occur and identify their first appearance
+in several families. Here the multiplicities of \emph{all} primes
+dividing $k$ grow proportionally to $n$. We count the resulting
+pairs across the entire optimal factorization and evaluate their
+aggregate effect on its logarithmic size.
+
+\section{Optimization with prescribed multiplicities}
+
+A choice of $x$ with $\tau(x)=k^n$ amounts to assigning the
+prime factors of $k^n$ to groups indexed by primes $p$.
+Write $G_p$ for the multiset assigned to $p$ and
+$P(G)=\prod_{r\in G}r$, with $P(\varnothing)=1$.
+The assignment represents $x=\prod_p p^{P(G_p)-1}$.
+To track group sizes, allow a fixed real function $\beta(G)$
+of a multiset over $\mathcal R$ satisfying
+\[
+ \beta(G)=0\quad(\abs{G}\le1),\qquad \abs{\beta(G)}\le c_\beta\abs{G}.
+\]
+Consider the maximum
+\[
+ Z_n(\beta)=
+ \max_{\tau(x)=k^n}
+ \left(\log\frac{B(k^n)}{x}+\sum_p\beta(G_p)\right).
+\]
+The maximum exists. There are finitely many partitions of the
+input factors, and each partition is realized at least cost by
+assigning its largest exponents to the smallest primes.
+In particular $Z_n(0)=\log(B(k^n)/A(k^n))$.
+
+Set $M=n\log n$. For $2\le j\le Q$ put
+\[
+ N_j=n\ell_j,\quad X_j=p_{N_j},\quad Y_j=X_j^{1/Q},
+ \qquad Y_{Q+1}=0.
+\]
+The prime number theorem gives $X_j\sim\ell_j M$ and
+$\pi(Y_j)\sim Q\ell_j^{1/Q}E_n$. Define
+\[
+ a_r=\sum_{j=2}^r\log X_j,\;
+ U(u)=\sum_{j=2}^Q(\log X_j-u)_+,\;
+ V_\beta(u)=\max\left(0,\max_{r\in\mathcal R}
+     \{a_r-Q(r-1)u+\beta(\{Q,r\})\}\right)
+\]
+where $(t)_+=\max(t,0)$ and $\{Q,Q\}$ denotes a multiset of size two.
+The quantity $a_r$ is a weight assigned to each input factor $r$.
+
+\begin{lemma}\label{lem:main}
+For each such fixed $\beta$,
+\begin{equation}\label{eq:main}
+ Z_n(\beta)=\sum_p V_\beta(\log p)+o(E_n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The sequence $X_j$ is nonincreasing. It is constant between
+successive changes of $L_j(k)$, so
+\[
+ U(u)=\max\left(0,\max_{r\in\mathcal R}\{a_r-(r-1)u\}\right).
+\]
+Indeed the sum of the positive increments $\log X_j-u$ ends
+at a prime in $\mathcal R$ whenever the sum is nonempty.
+For the ordinary construction, the prime $p_i$ receives
+a factor at least $j$ exactly when $i\le N_j$. Its assignment
+therefore attains this maximum at $u=\log p_i$.
+
+For a multiset $G$ write
+\[
+ F(G,u)=\sum_{r\in G} a_r-(P(G)-1)u+\beta(G).
+\]
+The sum of the $a_r$ over all factors is fixed. Subtracting
+the value from the ordinary construction shows that the quantity
+maximized in $Z_n(\beta)$ equals
+\begin{equation}\label{eq:surplus}
+ \sum_p\big(F(G_p,\log p)-U(\log p)\big).
+\end{equation}
+For $\abs{G}\le1$ each summand is nonpositive. For $G=\{Q,r\}$
+it is bounded by $V_\beta(u)$, since
+\[
+ F(\{Q,r\},u)=a_Q-(Q-1)u+a_r-Q(r-1)u+\beta(\{Q,r\}).
+\]
+
+\medskip
+\noindent\textit{Other groups.}
+We claim that all remaining groups together contribute at most
+$o(E_n)$ to \eqref{eq:surplus}. Put $d=\abs{G}\ge2$,
+$P=P(G)$ and $S=\sum_{r\in G}(r-1)$. We first show that
+\begin{equation}\label{eq:gap}
+ P-QS+Q(Q-2)>0
+\end{equation}
+unless $G=\{Q,r\}$. For two entries $r,s$ this expression is
+$(Q-r)(Q-s)$. For $d\ge3$ it is affine in each factor separately,
+so its minimum on $[2,Q]^d$ occurs at a vertex.
+If one entry is $Q$ the expression becomes
+$Q(P'-1-S')$ with $P',S'$ taken over the other entries. This is
+positive since at least two entries remain and
+$\prod_i(1+(r_i-1))>1+\sum_i(r_i-1)$.
+At the all-two vertex the expression is
+$2^d-Qd+Q(Q-2)\ge 2^d-(d+2)^2/4>0$ for $d\ge3$.
+
+For $u=\log p$, the estimate $a_r=(r-1)\log M+O_k(1)$ gives
+\begin{align}
+ F(G,u)&=S\log M-(P-1)u+O_{k,\beta}(d),\label{eq:F}\\
+ F(G,u)-U(u)&\le (S-Q+1)\log M-(P-Q)u+O_{k,\beta}(d),
+ \label{eq:F2}
+\end{align}
+where the second line uses $U(u)\ge a_Q-(Q-1)u$.
+A positive contribution requires $u\le\log M+O_{k,\beta}(1)$
+by \eqref{eq:F}, since $P-1\ge S\ge d$.
+It also requires $d=O_{k,\beta}(\log\log M)$ since $u\ge\log 2$,
+$P\ge2^d$ and $S\le d(Q-1)$.
+
+If $P\le Q$ then $d$ is bounded. Inserting the upper bound on
+$u$ into \eqref{eq:F2} gives at most
+$(S-P+1)\log M+O_{k,\beta}(1)<0$ for large $n$.
+If $P>Q$, equation \eqref{eq:gap} gives
+\[
+ \frac{S-Q+1}{P-Q}<\frac1Q.
+\]
+These ratios are bounded by a single constant $c_k<1/Q$ with
+$c_k>0$, since they tend uniformly to zero as $d\to\infty$.
+Also $d/(P-Q)$ is bounded. Hence a positive contribution
+requires $u\le c_k\log M+O_{k,\beta}(1)$.
+Summing the crude bound from \eqref{eq:F} over these primes
+gives $O_{k,\beta}(M^{c_k}\log M\log\log M)=o(E_n)$.
+This proves the upper bound in \eqref{eq:main}.
+
+\medskip
+\noindent\textit{Realizing the main term.}
+For every prime $p$ with $V_\beta(\log p)>0$ choose a maximizing
+$r(p)\in\mathcal R$. All such $p$ satisfy $p\ll_{k,\beta}M^{1/Q}$,
+so their number $m$ is $O_{k,\beta}(E_n)=o(n)$ by the prime
+number theorem. Remove one input factor $r(p)$ for each of these
+primes. Every type originally occurs at least $n$ times. Arrange
+the remaining factors singly in nonincreasing order on the
+successive primes. At least $n-m$ initial primes now carry a
+$Q$. All selected primes are among them for large $n$, since
+$\pi(CM^{1/Q})=o(n)$ for any fixed $C$.
+
+Write $m_j$ for the number of removed factors at least $j$.
+The initial removal and rearrangement saves logarithmic cost
+\[
+ \sum_{j=2}^Q\sum_{i=N_j-m_j+1}^{N_j}\log p_i
+   =\sum_{j=2}^Q m_j\log X_j+o(E_n)
+   =\sum_{p\ {\rm selected}}a_{r(p)}+o(E_n).
+\]
+Indeed $p_{N_j-m_j}/p_{N_j}\to1$ for the finitely many $j$, and
+$\sum_j m_j=O_{k,\beta}(E_n)$.
+Now assign each removed factor to its selected prime, increasing
+the exponent there by $Q(r(p)-1)$. The increase in logarithmic
+cost is $Q(r(p)-1)\log p$, and the bonus is
+$\beta(\{Q,r(p)\})$. This assignment uses exactly the original
+multiset of factors and realizes \eqref{eq:main} up to $o(E_n)$.
+\end{proof}
+
+\section{Evaluation and the structure of the minimum}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+At $\beta=0$ we have $V_0(u)=U(Qu)$. Consequently
+\[
+ \sum_p V_0(\log p)
+   = Q \sum_{j=2}^Q \sum_{p\le Y_j}\log(Y_j/p)
+   = Q \sum_{j=2}^Q \int_2^{Y_j}\frac{\pi(t)}{t}\,dt .
+\]
+By the prime number theorem the $j$-th integral is asymptotic to
+$Y_j/\log Y_j\sim Q\ell_j^{1/Q}E_n$. Lemma~\ref{lem:main}
+gives \eqref{eq:gain}.
+
+To count the decrease in the number of distinct primes, fix
+$\eps>0$ and let $\beta_\pm(G)=\pm\eps\,(\abs{G}-1)_+$.
+The minimizing integer $A(k^n)$ is available for both perturbed
+maxima, so with $H_n=nh-\omega(A(k^n))$,
+\begin{equation}\label{eq:squeeze}
+ Z_n(0)-Z_n(\beta_-)\ \le\ \eps H_n\ \le\
+ Z_n(\beta_+)-Z_n(0).
+\end{equation}
+For $p\le e^{-\eps/Q}Y_2$, at least one line
+$a_r-Q(r-1)\log p$ has value at least $\eps$.
+In fact one can take the least prime divisor of $k$, since
+$X_2=\cdots=X_r$ for this choice. Subtracting $\eps$ from
+all lines then decreases $V_0(\log p)$ by exactly $\eps$.
+For $p\ge e^{\eps/Q}Y_2$ all lines are at most $-\eps$,
+so adding $\eps$ changes nothing. Each change has magnitude
+at most $\eps$. Equations \eqref{eq:main} and \eqref{eq:squeeze}
+give, for fixed $\eps$,
+\[
+ \pi(e^{-\eps/Q}Y_2)+o(E_n)\le H_n\le
+ \pi(e^{\eps/Q}Y_2)+o(E_n).
+\]
+The prime number theorem followed by $\eps\downarrow0$ gives
+\eqref{eq:drop}.
+
+Finally fix $r\in\mathcal R$ and take
+$\beta_\pm(G)=\pm\eps\,\mathbf{1}_{G=\{Q,r\}}$.
+Equation \eqref{eq:squeeze} holds with $H_n$ replaced by $C_r(n)$.
+The line for $r$ is maximal, including the option zero, on
+$Y_{r+1}\le p\le Y_r$. On the smaller interval
+\[
+ e^{\eps/Q}Y_{r+1}\le p\le e^{-\eps/Q}Y_r
+\]
+it exceeds every other option by at least $\eps$.
+Indeed comparison with any smaller factor or the option zero
+adds one or more increments $\log X_j-Q\log p$ with $j\le r$.
+Comparison with larger factors removes one or more increments
+with $j\ge r+1$. Each term in either comparison has the
+required sign and magnitude. Outside
+$[e^{-\eps/Q}Y_{r+1},e^{\eps/Q}Y_r]$ the line loses by at least
+$\eps$ to an adjacent option. Here the increments between
+adjacent options use the same $X_j$.
+
+Thus the lower and upper bounds for $C_r(n)$ are the prime
+counts in the smaller and larger intervals, respectively, up to
+$o(E_n)$ for every sufficiently small fixed $\eps$.
+Applying the prime number theorem and letting $\eps\downarrow0$
+proves \eqref{eq:pairs}.
+\end{proof}
+
+Summing \eqref{eq:pairs} over $r\in\mathcal R$ gives the
+same leading term as \eqref{eq:drop}. In particular all other
+groups of size at least two account for only $o(E_n)$ of the
+decrease in the number of distinct primes.
+
+\section{The exact threshold for more than four divisors}
+
+The bound in Corollary~\ref{cor:oeis} can be sharpened to the
+optimal one using only that the base of the divisor count is even
+and greater than four.
+
+\begin{theorem}\label{th:exact}
+For every $n\ge1$,
+\begin{equation}\label{eq:exact}
+ \min_{\substack{k>4\\2\mid k}} A(k^n)=A(6^n).
+\end{equation}
+Only $k=6$ attains this minimum. In particular, every solution
+of $\tau(m-1)=\tau(m)^n$ with $\tau(m)>4$ satisfies
+$m-1\ge A(6^n)$. As $n\to\infty$,
+\begin{align}
+ \log\frac{d_{2n}d_n}{A(6^n)}
+   &\sim 9(2^{1/3}+1)\frac{n^{1/3}}{(\log n)^{2/3}},\label{eq:six}\\
+ \log\frac{A(6^n)}{D_{2n}D_n}
+   &\sim 4(\sqrt2+1)\sqrt{\frac{n}{\log n}}.\label{eq:improve}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $k$ has an odd prime factor $r$.
+For any $x$ with $\tau(x)=k^n$, factor each $v_p(x)+1$
+into primes. Among all these factors keep $n$ copies of $2$
+and $n$ copies of $r$. Discard the others and replace each
+kept $r$ by $3$. Multiplying the new entries at each prime $p$
+gives integers $v_p(y)+1$ for a divisor $y$ of $x$ with
+$\tau(y)=6^n$. If $k\ne6$ at least one exponent strictly decreases.
+
+Now let $k$ be a power of two. It suffices to show
+$D_{3n}>d_nd_{2n}$, since $A(k^n)\ge D_{3n}$ and
+$B(6^n)=d_nd_{2n}$. We use the elementary inequality
+\begin{equation}\label{eq:primecount}
+ \pi(u^2)\ge 2(u-1)\qquad(u\in\mathbb{N},\ u\ge1).
+\end{equation}
+For $2\le u\le15$ the prime counts are respectively
+$2,4,6,9,11,15,18,22,25,30,34,39,44,48$, and $u=1$ is immediate.
+For $u\ge16$ set $v=\lfloor u^2/2\rfloor$. We have
+\[
+ \frac{2^{2v}}{2v+1}\le \binom{2v}{v}\le(u^2)^{\pi(u^2)}.
+\]
+Indeed the central coefficient is the largest, and each prime
+power $p^a\le2v$ contributes at most one to the valuation at $p$
+by the factorial formula. Thus, using $\log_2 u\le u/4$,
+\[
+ \pi(u^2)\ge\frac{u^2-2}{2\log_2 u}-1
+ \ge 2u-1-\frac4u\ge 2(u-1).
+\]
+
+Every nonprime cost $p^{2^i}$ is a square greater than one.
+For $x\ge1$ there are therefore at most
+$\lfloor\sqrt x\rfloor-1\le\pi(x)/2$ such costs up to $x$,
+by \eqref{eq:primecount}.
+Put $a=\pi(x)$. Among the first $3n$ costs at most
+$\min(3n,3a/2)$ are at most $x$. The combined lists
+of the first $n$ primes and the first $2n$ primes contain
+$\min(n,a)+\min(2n,a)\ge\min(3n,3a/2)$ entries at most $x$.
+In increasing order, every cost thus dominates the corresponding
+entry of the combined lists. The second entries are $3$ and $2$,
+giving the desired strict inequality.
+
+Finally \eqref{eq:six} follows from \eqref{eq:gain} with $k=6$.
+Subtracting \eqref{eq:six} from the sum of the corresponding
+logarithms for $k=2$ at indices $n$ and $2n$ proves
+\eqref{eq:improve}.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+
+\bibitem{brown}
+R. Brown,
+\href{https://doi.org/10.1016/j.jnt.2005.04.004}{The minimal number with a given number of divisors},
+\emph{J. Number Theory} \textbf{116} (2006), 150--158.
+
+\bibitem{grost}
+M. E. Grost,
+\href{https://doi.org/10.2307/2315183}{The smallest number with a given number of divisors},
+\emph{Amer. Math. Monthly} \textbf{75} (1968), 725--729.
+
+\bibitem{my}
+M. Mirzavaziri and D. Yaqubi,
+\href{https://hal.science/hal-05869614v1/file/least_number_divisors.pdf}{The least number with a given number of divisors: peaks, multiplicative induction and the birth of composite factors},
+HAL-05869614v1, 17 November 2026.
+
+\bibitem{ramanujan}
+S. Ramanujan,
+\href{https://ramanujan.sirinudi.org/Volumes/published/ram15.pdf\#page=62}{Highly composite numbers},
+\emph{Proc. London Math. Soc.} (2) \textbf{14} (1915), 347--409.
+
+\bibitem{sw}
+A. K. Savvopoulou and C. M. Wedrychowicz,
+\href{https://doi.org/10.1007/s11139-014-9572-9}{On the smallest number with a given number of divisors},
+\emph{Ramanujan J.} \textbf{37} (2015), 51--64.
+
+\bibitem{finite}
+\href{https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/66fc7b129a192aa5fe22e58ba5befd64bbc336fa/least-primes-with-power-of-two-divisor-count-a343087}{Least primes with a power of two divisors of their predecessor},
+A343087, comparison for $n\le304$ and the composite lower bound.
+
+\end{thebibliography}
+
+\end{document}
