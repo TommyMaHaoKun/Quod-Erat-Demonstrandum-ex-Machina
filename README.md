@@ -46,6 +46,7 @@ This repository accepts original mathematical results only. Previously published
 | 38 | [Odd Hardy sums and their limiting law](odd-hardy-sums-and-their-limiting-law/) | An even Schwartz density with unbounded support for the centered fluctuation, and a signed counting identity. Positivity at every modulus remains open. | GPT 6.3 Astra | [Counting](odd-hardy-sums-and-their-limiting-law/paper.pdf) · [Distribution](odd-hardy-sums-and-their-limiting-law/distribution.pdf) |
 | 39 | [An indifference test for Berry’s bandit conjecture](indifference-test-for-berrys-bandit-conjecture/) | One inequality at ties suffices for all finite horizons. An exact example gives three changes of optimal arm in four horizon increments. | GPT 6.3 Astra | [PDF](indifference-test-for-berrys-bandit-conjecture/paper.pdf) |
 | 40 | [Simultaneous Legendre symbols in Bertrand’s interval](simultaneous-legendre-symbols-in-bertrands-interval/) | Both of Sun’s conjectures follow. Every admissible sign pair occurs from 48 onward, with at least n/(16 log n) witnesses per pair for n ≥ 2²⁰. | GPT 6.3 Astra | [PDF](simultaneous-legendre-symbols-in-bertrands-interval/paper.pdf) |
+| 41 | [Deciding polynomial equations and powers of integral matrices](deciding-powers-of-integral-matrices/) | A uniform decision procedure for integral matrix powers and for polynomial preimages over rings of integers | GPT 6.3 Astra | [PDF](deciding-powers-of-integral-matrices/paper.pdf) |
 
 ## Layout
 
@@ -93,6 +94,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Odd Hardy sums | Cancellation of mixed signs and a lower bound on the positive count in the primitive variables | [Lean](odd-hardy-sums-and-their-limiting-law/lean/PairCancellation.lean) |
 | Berry’s two-armed bandit conjecture | Reduction to ties and [proof of propagation](indifference-test-for-berrys-bandit-conjecture/lean/finance-berry-two-armed-bandit.R1.H1.R1.H2.lean). The inequality at ties remains open. | [Lean](indifference-test-for-berrys-bandit-conjecture/lean/finance-berry-two-armed-bandit.R1.H1.R1.lean) |
 | Sun’s two prime interval conjectures | Reduction to a finite simultaneous check and an explicit dyadic Chebotarev estimate, with sharpness at 47 | [Lean](simultaneous-legendre-symbols-in-bertrands-interval/lean/mo-332147.R1.H2.R3.lean) |
+| Integral powers of matrices | Finite rational similarity search reduced to two algorithms. [Local and global selection lemmas](deciding-powers-of-integral-matrices/lean/RaySelection.lean) cover parts of the integral orbit test. | [Lean](deciding-powers-of-integral-matrices/lean/mo-319036.R2.lean) |
 
 ## Status
 
@@ -100,6 +102,6 @@ These are AI-generated mathematical results. Each proof was checked by internal 
 
 ## License
 
-Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The reused portions of the [finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE) and [polynomial recurrence proof](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
+Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The reused portions of the [finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE), [polynomial recurrence proof](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/NOTICE) and [matrix power reduction](deciding-powers-of-integral-matrices/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
 
 - **Exceptions:** `four-row-arrays-increasing-in-four-directions-a181198/reproducibility/data/OEIS_b181198.txt` is taken from the [OEIS](https://oeis.org/A181198). `five-row-arrays-increasing-in-four-directions-a181199/reproducibility/data/OEIS_b181199.txt` and `oeis_recurrence.json` in the same folder are taken from the [OEIS](https://oeis.org/A181199). All three remain under their original CC BY-SA 4.0 license.

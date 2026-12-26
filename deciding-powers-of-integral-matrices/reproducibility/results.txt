@@ -1,0 +1,6 @@
+det(M) = 174152643856 = 646^4
+B5^2 = 25 M
+B7^2 = 49 M
+Nonzero square residues modulo 17: [1, 2, 4, 8, 9, 13, 15, 16]
+Polynomial identities and all residue checks passed.
+CRT tests passed for moduli 1 through 1000 and three prime-power products.

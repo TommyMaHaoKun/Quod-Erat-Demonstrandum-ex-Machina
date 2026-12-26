@@ -1,0 +1,12 @@
+The Lean files in this directory are distributed under Apache License 2.0.
+
+The prime exponent bound and bounded decision procedure of mo-319036.R2.lean
+reuse code by @UlteriorAI from mo-319036.R1 with a change of namespace.
+https://github.com/lefttosolve2/open-math-agents/pull/112032
+
+The coefficient argument, finite search over matrix entries and primitive
+recursive arithmetic use work by @marksbuild. The coefficient estimate is
+extended to monic integral factors of the characteristic polynomial and
+the search allows a computable predicate in the new coordinates.
+https://github.com/lefttosolve2/open-math-agents/blob/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9/reductions/mo-319036.R1.H1.R1.lean
+https://github.com/lefttosolve2/open-math-agents/blob/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9/reductions/mo-319036.R1.H2.R1.lean
