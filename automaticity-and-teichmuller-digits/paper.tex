@@ -1,0 +1,525 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+
+\setlength{\emergencystretch}{2em}
+\title{Automatic sequences and the Teichm\"uller digits of rational numbers}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Automatic sequences and the Teichmuller digits of rational numbers}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The power series over \(\F_5\) formed by the Witt coordinates of \(2\)
+is transcendental over \(\F_5(z)\). More generally, the Teichm\"uller
+digits of a rational \(p\)-adic integer are automatic in some base
+if and only if the digits themselves are rational. For an algebraic
+\(p\)-adic integer, automaticity is equivalent to ultimate periodicity.
+We derive a
+quantitative obstruction to automaticity by applying the \(p\)-adic
+Subspace Theorem to several shifts of one truncated identity. The
+obstruction concerns the rational rank of the columns of a rectangular
+array of consecutive digits.
+\end{abstract}
+
+\section{Statement}
+Write \([a]\in\Z_p\) for the unique root of \(X^p=X\) that reduces to
+\(a\in\F_p\). For \(\xi\in\Z_p\), write
+\[
+ \xi=\sum_{n\ge0}[a_n]p^n,\qquad f_\xi(z)=\sum_{n\ge0}a_n z^n\in\F_p[[z]].
+\]
+Successive reduction modulo \(p\), subtraction of the chosen lift, and
+division by \(p\) give existence and uniqueness.
+
+\begin{theorem}\label{main}
+For every prime \(p\) and every \(\xi\in\Q\cap\Z_p\), the following are equivalent.
+\begin{enumerate}
+ \item \(f_\xi\) is algebraic over \(\F_p(z)\).
+ \item The sequence \((a_n)\) is automatic in some integer base \(b\ge2\).
+ \item Every \([a_n]\) belongs to \(\Q\).
+ \item The sequence \((a_n)\) is ultimately periodic.
+\end{enumerate}
+\end{theorem}
+
+For \(p=5\) and \(\xi=2\) the first lift is the root \(\zeta\) of
+\(X^2=-1\) with \(\zeta\equiv2\pmod5\). Thus (3) fails. This answers
+the automaticity question of Gro-Tsen \cite{MO} in the negative,
+even if one allows a different base for the automaton. Section~\ref{witt}
+verifies the identification with the Witt coordinates, and
+Section~\ref{complex} gives consequences for the complex series and a
+criterion concerning the conjugated \(5\)-adic value.
+
+For a base \(b\ge2\), the \(b\)-kernel of a sequence \(a\) is
+\[
+ \left\{(a_{b^k n+r})_{n\ge0}: k\ge0,\ 0\le r<b^k\right\}.
+\]
+Every \(b\)-automatic sequence has finite \(b\)-kernel. Indeed, for an
+automaton reading the digits of \(n\) from the most significant end,
+appending a fixed \(k\)-digit suffix changes the output map on its
+finite state set. There are only finitely many such maps. An initial
+value at \(n=0\) has only finitely many choices as well.
+
+\section{A rank obstruction from two embeddings}
+
+Fix a number field \(K\) and a finite subset \(\A\subset K\).
+Let \(d_0,d_1,\dots\) belong to \(\A\), and let \(\beta\in K\).
+For an embedding \(\iota:K\to\C_p\), define
+\[
+ S_\iota=\sum_{n\ge0}\iota(d_n)p^n .
+\]
+This converges since \(\A\) is finite. Our normalization is \(|p|_p=p^{-1}\).
+
+\begin{theorem}\label{rank}
+Suppose that for two embeddings \(\iota,\sigma:K\to\C_p\) we have
+\[
+ S_\iota=\iota(\beta),\qquad S_\sigma\ne\sigma(\beta).
+\]
+For every fixed integer \(m\ge1\) and all sufficiently large \(N\),
+the \(N\) augmented columns
+\begin{equation}\label{columns}
+  v_r=\big(1,(d_{uN+r})_{0\le u<m}\big)^{\mathsf T}
+           \in K^{m+1},\qquad 0\le r<N,
+\end{equation}
+span a space of dimension at least \(m+1\) over \(\Q\).
+\end{theorem}
+
+Deleting the initial 1 from each column gives vectors of rational rank
+at least \(m\) and at least \(m+1\) distinct values. For \(N=b^k\),
+these shortened columns are initial segments of members of the
+\(b\)-kernel. Thus a finite \(b\)-kernel forces the
+identity \(S_\iota=\iota(\beta)\) to hold either at all embeddings or at none.
+
+\begin{proof}
+Suppose the dimension is at most \(m\) for infinitely many \(N\).
+Write \(s=m-1\), \(B=p^N\).
+Since \(\{1\}\times\A^{s+1}\) is finite, we may pass to an infinite set of \(N\)
+on which the set of columns in \eqref{columns} is fixed.
+Take a rational basis \(w_1,\ldots,w_t\) of their span from these columns,
+where \(1\le t\le m\), and write \(w_j=(1,w_{j,0},\ldots,w_{j,s})^{\mathsf T}\).
+There is a fixed positive integer \(D\) such that
+\[
+ Dv_r=\sum_{j=1}^t c_{jr}w_j,\qquad c_{jr}\in\Z,\quad |c_{jr}|\ll 1.
+\]
+Here the coordinates depend only on the column, so both the denominator
+and the bound are uniform in \(N\). Set
+\[
+ P_j=\sum_{0\le r<N}c_{jr}p^r\in\Z,\qquad
+ W_j(T)=\sum_{u=0}^{s}w_{j,u}T^u\in K[T].
+\]
+We have \(|P_j|\ll B\) in the usual absolute value. By the added first
+coordinate, \(\sum_j c_{jr}=D\), so
+\begin{equation}\label{affine}
+                  \sum_j P_j=D\frac{B-1}{p-1}.
+\end{equation}
+Grouping the first
+\((s+1)N\) terms by columns gives an exact identity in \(K\),
+\[
+ \sum_j P_j W_j(B)-D\beta
+    =D\left(\sum_{n<(s+1)N}d_n p^n-\beta\right).
+\]
+After applying \(\iota\), the right side has \(p\)-adic absolute value
+\(O(B^{-s-1})\) by the tail bound.
+
+Pass to an infinite subset and keep some of the \(P_j\), denoting them
+by \(y_1,\ldots,y_h\), so that
+\begin{equation}\label{ind}
+  1,\ B,\ y_1,\ldots,y_h
+  \quad\text{are linearly independent over \(\Q\) on every infinite subset.}
+\end{equation}
+Indeed, whenever a nonzero rational relation holds on an infinite subset,
+restrict to that subset and eliminate a \(P_j\) with nonzero coefficient.
+The pair \(1,B\) alone has no such relation, so the procedure terminates.
+At least one elimination is possible by \eqref{affine}. Hence
+\(h\le t-1\le m-1\). Put \(y_0=1\). For fixed rational coefficients we have
+\[
+ P_j=b_j B+\sum_{i=0}^h a_{ji}y_i.
+\]
+Substitution gives polynomials
+\[
+ G_i(T)=\sum_j a_{ji}W_j(T)
+ +\ind_{i=0}\left(T\sum_j b_j W_j(T)-D\beta\right)
+\]
+of degree at most \(s+1\), with
+\begin{equation}\label{tail}
+ \left|\sum_{i=0}^h y_i\,\iota(G_i)(B)\right|_p\ll B^{-s-1}.
+\end{equation}
+Here \(\iota\) acts on polynomial coefficients.
+
+At least one constant coefficient \(G_{i_*}(0)\) is nonzero. Otherwise,
+using just the first digit row of the columns would give
+\[
+ D\left(\sum_{r<N}d_r p^r-\beta\right)
+    = \sum_j P_j W_j(0)-D\beta
+    = B\sum_j b_jW_j(0)
+\]
+in \(K\). Applying \(\sigma\) to these finite identities and then
+letting \(N\) tend to infinity gives \(S_\sigma=\sigma(\beta)\),
+a contradiction. This step only applies \(\sigma\) to algebraic numbers.
+
+We use Schlickewei's \(p\)-adic Subspace Theorem \cite{Sch},
+in the form of \cite[Theorem 2.3]{Bilu}. For a fixed collection of
+independent linear forms at each of the two places \(\infty,p\),
+with algebraic coefficients in \(d\) variables and \(d\) forms per place,
+the integer vectors \(x\ne0\) satisfying
+\[
+ \prod_{v\in\{\infty,p\}}\prod_{i=1}^d |L_{v,i}(x)|_v
+ \le \|x\|_\infty^{-\eps}
+\]
+lie in finitely many proper rational linear subspaces, for each fixed \(\eps>0\).
+The \(p\)-adic absolute value on the coefficients is specified by \(\iota\).
+
+We use more shifts than the number of blocks, to exploit the
+accuracy of the same finite relation at each shift. Put \(R=m^2\).
+Our vector has coordinates
+\[
+ x_{i,u}=y_i B^u,\qquad 0\le i\le h,\quad 0\le u\le R.
+\]
+Take the coordinate forms at infinity. At \(p\), write
+\(G_i(T)=\sum_l g_{i,l}T^l\). Keep the coordinate forms for \(i\ne i_*\)
+and replace the forms in the \(i_*\)-row by
+\[
+  L_u(x)=\sum_{i=0}^h\sum_{l=0}^{R-u}
+                      g_{i,l}x_{i,u+l},\qquad 0\le u\le R .
+\]
+Independence follows from the triangular block on the replaced
+coordinates, with nonzero diagonal \(g_{i_*,0}\).
+Multiplying \eqref{tail} by \(B^u\) inside the absolute value and
+omitting powers of \(B\) of degree at least \(R+1\) gives
+\[
+ |\iota(L_u)(x)|_p\ll B^{-\min(m+u,R+1)}.
+\]
+Indeed the shifted sum is \(O(B^{-m-u})\) in \(p\)-adic absolute
+value and the omitted part is \(O(B^{-R-1})\) since the \(y_i\)
+are integers. Every coordinate satisfies
+\[
+ |x_{i,u}|_\infty\ll B^{u+\ind_{i>0}},\qquad |x_{i,u}|_p\le B^{-u}.
+\]
+Each replacement improves the latter bound by a factor
+\(B^{-\min(m,R+1-u)}\) up to a fixed constant. Since
+\[
+ \sum_{u=0}^R\min(m,R+1-u)=(R+1)m-\frac{m(m-1)}2,
+\]
+the product in the Subspace Theorem satisfies
+\[
+ \prod_{v,i}|L_{v,i}(x)|_v \ll B^{(h-m)(R+1)+m(m-1)/2}
+ \le B^{-(R+1)/2},
+\]
+using \(h\le m-1\) and \(R=m^2\).
+Also \(1\le\|x\|_\infty\ll B^{R+1}\). Taking \(\eps=1/4\) yields a
+nonzero rational relation valid for infinitely many of our \(N\).
+
+Clear denominators to obtain integers \(e_{i,u}\), not all zero, with
+\[
+  \sum_{u=0}^{a} B^u\left(e_{0,u}+\sum_{i=1}^h e_{i,u}y_i\right)=0,
+\]
+where \(a\) is the highest index with some \(e_{i,a}\ne0\).
+Dividing by \(B^a\) and using \(|y_i|\ll B\), we see that
+\(e_{0,a}+\sum_{i\ge1}e_{i,a}y_i\) is a bounded integer. It is constant
+on a further infinite subset. By \eqref{ind}, \(e_{i,a}=0\) for \(i\ge1\).
+Thus \(e_{0,a}\ne0\), which is already impossible if \(a=0\).
+For \(a>0\) divide the same relation by \(B^{a-1}\). Now
+\[
+ e_{0,a}B+ e_{0,a-1}+\sum_{i=1}^h e_{i,a-1}y_i
+\]
+is a bounded integer. Constancy on another infinite subset contradicts
+\eqref{ind} because \(e_{0,a}\ne0\). This proves the theorem.
+\end{proof}
+
+\section{From algebraicity to rational digits}
+
+For completeness we include the direction of Christol's theorem
+\cite{CKMFR} that is needed here.
+
+\begin{lemma}\label{christol}
+If \(f=\sum_{n\ge0}a_n z^n\in\F_p[[z]]\) is algebraic over
+\(\F_p(z)\), then \((a_n)\) has finite \(p\)-kernel.
+\end{lemma}
+\begin{proof}
+Suppose \(f\ne0\). By finite dimensionality of \(\F_p(z,f)\) over
+\(\F_p(z)\), the powers \(f,f^p,f^{p^2},\ldots\) satisfy a nontrivial
+relation
+\[
+ \sum_{j=0}^d A_j(z)f^{p^j}=0,\qquad A_j\in\F_p[z].
+\]
+Choose the least possible \(d\). For \(0\le r<p\) let
+\(C_r(\sum b_n z^n)=\sum b_{pn+r}z^n\) on power series. Thus
+\(C_r(HG^p)=C_r(H)G\). If \(A_0=0\), apply a \(C_r\) with
+\(C_r(A_d)\ne0\) to obtain a shorter relation, a contradiction. Hence
+\(A_0\ne0\), and \(d\ge1\).
+
+Let \(M\) bound the degrees of the \(A_j\). Consider all \(h\in\F_p[[z]]\)
+satisfying
+\[
+  A_0 h=\sum_{j=0}^{d-1}P_j f^{p^j},\qquad
+  P_j\in\F_p[z],\quad \deg P_j\le M.
+\]
+This set is finite since there are finitely many right hand sides and
+multiplication by \(A_0\) is injective. It contains \(f\).
+Multiply the displayed identity by \(A_0^{p-1}\) and substitute
+\(A_0 f=-\sum_{j=1}^d A_j f^{p^j}\) in its \(j=0\) term. The result is
+\[
+ A_0^p h=\sum_{j=1}^d Q_j f^{p^j},\qquad \deg Q_j\le pM.
+\]
+Applying \(C_r\) exhibits \(C_r(h)\) as another member of the set, since
+each \(C_r(Q_j)\) has degree at most \(M\). All members of the
+\(p\)-kernel occur as coefficient sequences of iterated sections of
+\(f\), proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Either (1) or (2) implies that the \(b\)-kernel is finite for some
+base \(b\), by Lemma~\ref{christol} or the automaton argument in Section~1.
+Take \(K=\Q(\mu_{p-1})\subset\Q_p\), with \(\mu_{p-1}\)
+the group of \((p-1)\)-st roots of unity. Use \(d_n=[a_n]\), the
+inclusion as \(\iota\), and \(\beta=\xi\).
+Lifting the finite alphabet preserves finiteness of the kernel.
+By Theorem~\ref{rank}, every automorphism \(\sigma\) of \(K/\Q\)
+therefore gives
+\[
+ \xi=\sum_{n\ge0}\sigma([a_n])p^n
+\quad\text{in }\Q_p .
+\]
+Each transformed digit is again a Teichm\"uller representative.
+Uniqueness gives \(\sigma([a_n])=[a_n]\) for all \(n\). Since
+\(K/\Q\) is Galois, this proves (3).
+
+Under (3) every digit lies in \(\{0,1,-1\}\). Set \(x_0=\xi\) and
+\(x_{n+1}=(x_n-[a_n])/p\), so \(a_n\) is determined by \(x_n\bmod p\).
+If \(D\) is the denominator of \(\xi\), then \(p\nmid D\), and
+\(x_n\in D^{-1}\Z\cap\Z_p\) for all \(n\), since \(D(x_n-[a_n])\)
+is an integer divisible by \(p\) at each step. In the usual absolute
+value \(|x_n|\le\max(1,|\xi|)\) follows by induction. The orbit is
+finite and the update deterministic, proving (4).
+
+An ultimately periodic sequence has a rational generating series. In
+any base a finite automaton can keep the exact index until it reaches the
+preperiod and track its residue modulo the period thereafter. This
+proves (1) and (2).
+\end{proof}
+
+For a rational number with negative \(p\)-adic valuation we may first
+multiply by a power of \(p\). This shifts all digit indices by the
+same amount. Passing to an unramified extension also preserves the
+expansion, as its Teichm\"uller representatives include those of
+\(\F_p\).
+
+\begin{proposition}\label{algebraic}
+Let \(\A\subset\C_p\) be a finite set of elements integral over \(\Z\) whose
+residues in \(\overline{\F}_p\) are distinct. Suppose \(d_n\in\A\)
+and \(\xi=\sum_{n\ge0}d_np^n\) is algebraic over \(\Q\).
+Then \((d_n)\) is automatic in some integer base if and only if it is
+ultimately periodic. In that case \(\xi\in\Q(\A)\).
+\end{proposition}
+
+\begin{proof}
+Suppose the sequence is automatic and take \(K=\Q(\A,\xi)\).
+By Theorem~\ref{rank}, for every embedding \(\sigma:K\to\C_p\) we have
+\[
+ \sigma(\xi)=\sum_{n\ge0}\sigma(d_n)p^n .
+\]
+Choose a positive integer \(D\) such that \(D\xi\) is an algebraic integer.
+The carries
+\[
+ x_n=p^{-n}\left(\xi-\sum_{j<n}d_jp^j\right)\in K
+\]
+satisfy \(|\sigma(x_n)|_p\le1\) at every such embedding by the tail sum.
+Thus \(Dx_n\) is an algebraic integer. Indeed \(p^nDx_n\) is integral,
+so the monic minimal polynomial of \(Dx_n\) has coefficients in
+\(\Z[1/p]\). The bound on all its \(p\)-adic conjugates makes the
+coefficients \(p\)-integral as well.
+
+For a complex embedding \(\tau\) we have
+\[
+ |\tau(Dx_n)|\le D\left(|\tau(\xi)|
+           +\frac{1}{p-1}\max_{d\in\A}|\tau(d)|\right).
+\]
+Consequently the monic integral minimal polynomials have bounded
+degrees and coefficients, so only finitely many \(x_n\) occur.
+The residue of \(x_n\) determines \(d_n\), and then
+\(x_{n+1}=(x_n-d_n)/p\). The orbit is ultimately periodic.
+Conversely an ultimately periodic sequence is automatic in every
+integer base, and the geometric series gives \(\xi\in\Q(\A)\).
+\end{proof}
+
+In particular the proposition applies to Teichm\"uller digits
+whenever \(\xi\in\Z_p\) is algebraic over \(\Q\). It also applies
+to algebraic \(\xi\) in the ring of integers of an unramified extension
+of degree \(f\), with digits from \(\{0\}\cup\mu_{p^f-1}\).
+
+\section{Witt coordinates}\label{witt}
+
+For any integer \(b\), the coordinates of \(b\cdot1\) in the ring
+\(W_p(\F_p)\) of \(p\)-typical Witt vectors are precisely the residues
+\(a_j\) of its Teichm\"uller digits. Here is a direct check from the
+ghost maps \cite[p.~3]{CL}. Write \(x_j\in\Z_p\) for the coordinates of
+\(b\cdot1\) in \(W_p(\Z_p)\), so its image in \(W_p(\F_p)\) has
+coordinates \(u_j=x_j\bmod p\). The ghost components are unital ring
+homomorphisms, hence for every \(n\ge0\)
+\[
+ b=\sum_{j=0}^{n}p^j x_j^{p^{n-j}}.
+\]
+In \(\Z_p\), if \(x\equiv y\bmod p^k\) for \(k\ge1\), the binomial
+formula gives \(x^p\equiv y^p\bmod p^{k+1}\). Iterating with
+\(y=[u_j]\), which is fixed by raising to the \(p\)-th power, gives
+\[
+ b\equiv\sum_{j=0}^n p^j[u_j]\pmod{p^{n+1}} .
+\]
+Thus \(u_j=a_j\) by uniqueness. In particular the coordinates of
+\(2\) in \(W_5(\F_5)\) give the transcendental series of Section~1.
+
+\section{Complex and conjugate series}\label{complex}
+
+Keep \(p=5\), \(\xi=2\) and the above \(\zeta\). Write
+\[
+ [a_n]=r_n+\zeta s_n,\quad d_n=r_n+\ii s_n,\quad
+ F(z)=\sum_{n\ge0}d_nz^n,\qquad d_n\in\{0,\pm1,\pm\ii\},
+\]
+where \(r_n,s_n\in\Z\) and \(\ii^2=-1\) in \(\C\).
+Since the alphabet map is injective, Theorem~\ref{main} excludes
+ultimate periodicity of \((d_n)\). By Breuer and Simon
+\cite[Theorem 5.1]{BS}, the unit circle is a strong natural boundary.
+For every open arc \(I\) in it,
+\[
+  \sup_{0<r<1}\int_{\{\theta\in[0,2\pi):\exp(\ii\theta)\in I\}}
+              |F(r\exp(\ii\theta))|\,\dd\theta=\infty .
+\]
+In particular \(F\) continues through no point of the circle and
+satisfies no nontrivial linear differential equation over \(\C(z)\).
+Indeed an ordinary point of such an equation on the circle would give
+local holomorphic continuation.
+
+\begin{proposition}\label{ode}
+For every \(j\ge0\), the functions \(F^{(j)}\) and \(F^{(j+1)}\) are
+algebraically independent over \(\C(z)\). In particular \(F\) satisfies
+no first-order algebraic differential equation.
+\end{proposition}
+
+\begin{proof}
+The strong natural boundary implies that \(F\) is unbounded in every
+neighborhood of every point of the circle, from inside the disk.
+Otherwise a smaller arc would have bounded integrals, since any
+remaining radii lie in a compact subdisk. The same unboundedness
+holds for \(g=F^{(j)}\), since a local bound would give one for \(F\)
+by repeated integration on line segments in the intersection of two disks.
+
+Suppose \(P(z,g,g')=0\) for some nonzero \(P\in\C[z,Y,V]\).
+Let \(A(z,Y)\) be its leading coefficient in \(V\).
+Choose an open arc on which \(A(z_0,Y)\) is a nonzero polynomial for
+every \(z_0\) in the arc. Only finitely many points can be exceptional.
+
+Fix such a \(z_0\). If \(|g|\) does not tend to infinity at \(z_0\),
+take points \(u_n\to z_0\) with \(|g(u_n)|\) bounded and points
+\(v_n\to z_0\) with \(|g(v_n)|\to\infty\), all in the unit disk.
+Choose \(R\) larger than that bound and the moduli of all roots of
+\(A(z_0,Y)\).
+For \(z\) sufficiently near \(z_0\) and \(R\le |Y|\le R+1\),
+compactness bounds \(|A(z,Y)|\) away from zero and bounds all other
+coefficients from above. Hence all roots \(V\) of \(P(z,Y,V)\)
+are uniformly bounded by some constant \(C\). For degree zero
+there are no roots at all. In particular \(|g'(z)|\le C\) when
+\(R\le|g(z)|\le R+1\) near \(z_0\).
+
+For all large \(n\), the segment from \(u_n\) to \(v_n\) has a
+subsegment on which \(|g|\) goes from \(R\) to \(R+1\) while
+remaining in that interval. Integration gives
+\(1\le C|v_n-u_n|\), a contradiction. Thus \(|g|\) tends to
+infinity at every point of the arc. Near an interior point, \(1/g\)
+is holomorphic inside the disk and extends continuously by zero
+to the arc. Schwarz reflection and the identity theorem would
+make \(1/g\) identically zero there, which is impossible.
+\end{proof}
+
+The existence of a nonlinear algebraic differential equation of
+order at least two remains open.
+
+\begin{proposition}
+For every \(b\in\Z[\ii]\) with \(|b|\ge3\), one has
+\(F(1/b)\notin\Q(\ii)\).
+\end{proposition}
+\begin{proof}
+Let \(U_n=\sum_{j\ge0}d_{n+j}b^{-j}\). We claim that
+\(|U_n-d_n|<1/2\).
+The triangle inequality gives \(1/(|b|-1)\le1/2\).
+Equality requires \(|b|=3\), \(|d_{n+j}|=1\) for every \(j\ge1\),
+and every \(d_{n+j}b^{-j}\) with \(j\ge1\) on the same ray.
+Thus \(d_{n+j+1}/d_{n+j}=b/3\) for every \(j\ge1\), implying
+ultimate periodicity since the digits are fourth roots of unity
+on this tail. This proves the claim.
+
+Consequently \(U_n\) determines \(d_n\), since distinct digits have
+distance at least one. If \(U_0\in\Q(\ii)\), the update
+\(U_{n+1}=b(U_n-d_n)\) keeps the orbit in a fixed bounded subset
+of \(D^{-1}\Z[\ii]\) for some positive integer \(D\).
+Its finiteness and determinism would imply ultimate periodicity.
+\end{proof}
+
+Finally consider the second \(5\)-adic value in \cite{MO},
+\[
+ \eta=\sum_{n\ge0}(r_n-\zeta s_n)5^n.
+\]
+The two embeddings of \(\Q(\ii)\) obtained from \(\ii\mapsto\pm\zeta\)
+give sums \(2\) and \(\eta\), distinct already modulo \(5\).
+Thus Theorem~\ref{rank} applies directly to the Gaussian integer
+columns for \((d_n)\). We also have the exact criterion
+\[
+ \eta\in\Q\quad\Longleftrightarrow\quad
+ (r_n)_{n\ge0}\text{ is ultimately periodic}.
+\]
+Indeed \((2+\eta)/2=\sum_{n\ge0}r_n5^n\), and the digits
+\(r_n\in\{0,\pm1\}\) are Teichm\"uller representatives. Rationality
+therefore gives periodicity by Theorem~\ref{main}, and the converse
+follows by summing a geometric series.
+If \(\eta\) is rational, then
+\[
+ \sum_{n\ge0}s_n5^n=(2-\eta)/(2\zeta)
+\]
+is quadratic irrational, and \((s_n)\) is not automatic in any base.
+Otherwise a product automaton for \((r_n,s_n)\) would give one for
+\((a_n)\). The criterion leaves the rationality of \(\eta\) open.
+
+\begin{thebibliography}{9}
+\bibitem{Bilu}
+Y.~Bilu, \emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, Exp.~967 (2006--2007).
+\href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}.
+
+\bibitem{BS}
+J.~Breuer and B.~Simon, \emph{Natural boundaries and spectral theory},
+\href{https://arxiv.org/abs/1002.0823}{arXiv:1002.0823}.
+
+\bibitem{CKMFR}
+G.~Christol, T.~Kamae, M.~Mend\`es France and G.~Rauzy,
+\emph{Suites alg\'ebriques, automates et substitutions},
+Bull. Soc. Math. France \textbf{108} (1980), 401--419.
+\href{https://doi.org/10.24033/bsmf.1926}{doi:10.24033/bsmf.1926}.
+
+\bibitem{CL}
+J.~Commelin and R.~Y.~Lewis, \emph{Formalizing the ring of Witt vectors},
+\href{https://arxiv.org/abs/2010.02595}{arXiv:2010.02595}.
+
+\bibitem{MO}
+Gro-Tsen,
+\href{https://mathoverflow.net/questions/173722}
+{\emph{Power series defined by Witt vectors / Teichm\"uller representatives of \(p\)-adics}},
+MathOverflow question 173722 (2014).
+
+\bibitem{Sch}
+H.~P.~Schlickewei, \emph{The \(p\)-adic Thue--Siegel--Roth--Schmidt theorem},
+Arch. Math. (Basel) \textbf{29} (1977), 267--270.
+\end{thebibliography}
+\end{document}

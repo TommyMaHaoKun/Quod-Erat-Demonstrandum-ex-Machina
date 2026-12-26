@@ -58,6 +58,7 @@ This repository accepts original mathematical results only. Previously published
 | 50 | [Primitive weird numbers with odd prime powers](primitive-weird-numbers-with-odd-prime-powers/) | Primitive weird numbers with an odd prime of multiplicity three ([252 digits](primitive-weird-numbers-with-odd-prime-powers/smaller/smaller.pdf) or 314 digits) and four (676 digits) | GPT 6.3 Astra | [PDF](primitive-weird-numbers-with-odd-prime-powers/paper.pdf) |
 | 51 | [Oscillation in the entry counts of finitely generated integral matrix groups](oscillation-in-entry-counts-of-integral-matrix-groups/) | The logarithmic growth exponent can fail to converge in SL₉(ℤ). In dimension m + 6 the construction gives an entire interval of limits of length m/2 − 1 for every m ≥ 3. | GPT 6.3 Astra | [PDF](oscillation-in-entry-counts-of-integral-matrix-groups/paper.pdf) |
 | 52 | [Integer laws indexed by their mass at zero and closed under iid sums and products](integer-laws-closed-under-iid-sums-and-products/) | A single dyadic parameter suffices for full support. With a connected open domain and continuous updates, the minimum dimension is two. | GPT 6.3 Astra | [PDF](integer-laws-closed-under-iid-sums-and-products/paper.pdf) |
+| 53 | [Automatic sequences and the Teichmüller digits of rational numbers](automaticity-and-teichmuller-digits/) | The Witt-coordinate series of 2 over 𝔽₅ is transcendental. For algebraic p-adic integers, automatic Teichmüller digits are exactly the ultimately periodic ones. | GPT 6.3 Astra | [PDF](automaticity-and-teichmuller-digits/paper.pdf) |
 
 ## Layout
 
@@ -117,6 +118,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | An odd prime cube in a primitive weird number | The complete existence theorem, including primality and divisor-sum certificates for the 314-digit example | [Lean](primitive-weird-numbers-with-odd-prime-powers/lean/mo-506281.lean) |
 | Growth of integral matrix groups by entry height | Nonconvergence in dimension nine from an instance of the Osin–Ould Houcine embedding theorem, including the central distortion estimates | [Lean](oscillation-in-entry-counts-of-integral-matrix-groups/lean/mo-220093.lean) |
 | Integer laws stable under iid sums and products | A one-parameter family on the nonnegative integers satisfying both closure conditions for every parameter of the family | [Lean](integer-laws-closed-under-iid-sums-and-products/lean/DyadicLaws.lean) |
+| Witt coordinates of 2 over 𝔽₅ | The algebraic-to-finite-kernel implication, the coordinate identities and a conditional disproof from the column growth bound of Theorem 2 | [Lean](automaticity-and-teichmuller-digits/lean/mo-173722.lean) |
 
 ## Status
 
