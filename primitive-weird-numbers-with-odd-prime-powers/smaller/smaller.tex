@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[colorlinks,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={A 252-digit primitive weird number with an odd cube}}
+\title{A 252-digit primitive weird number with an odd cube}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\noindent
+Write $B=2^{13}\cdot36979\cdot41729\cdot99689$ and $u=36979$.
+Here is a second example for
+\href{https://mathoverflow.net/questions/506281}{Melfi's question}.
+We cube the first odd prime after the core $B$. The core and $z$ come
+from \href{https://hexagonmath.org/pdf/2612.06524v1}{Amato, Hasler, Melfi and Parton, \S\S 2, 4}.
+\[
+\begin{aligned}
+z&=157521680413797391\\
+P&=1654205320025768091914029524827417\\
+Q&=12408247702833677225127723998225925267180369598277\\
+R&=31437811005869128677087446594494182618245992667196622317\\ &99540830434035243868304380118743932796403713 .
+\end{aligned}
+\]
+The integer $N=Bz^3PQR$ is primitive weird. All factors are prime as
+certified by trial division and the 30 Lucas certificates in
+\texttt{verify\_alternative.py}. Each certificate gives the complete
+factorization of $n-1$ and a base of order $n-1$ modulo $n$. The latter
+is checked by testing the power $n-1$ and each quotient by a prime divisor.
+The order forces $n$ to be prime.
+
+Let $\sigma$ denote the sum of divisors and set
+\[
+\begin{aligned}
+ S&=\sigma(B)=2B-16, & T&=S(1+z+z^2+z^3),\\
+ E&=T(P+1)(Q+1)(R+1)-2N, & A&=uz^2PQ,\qquad W=uz,\\
+ G&=T(P+1)+Q\big(T+P(S(1+z)+16383z^2)\big), & H&=S+16383z.
+\end{aligned}
+\]
+Direct substitution gives
+\[
+ 0<G+RH<166\cdot10^{119}<E<179\cdot10^{119}
+ <183\cdot10^{119}<\min(A,RW)<N/R .
+\]
+
+The positive excess $E=\sigma(N)-2N$ gives abundance. Consider all divisors $d\le E$ with $R\nmid d$. Those without $Q$ have total at most $T(P+1)$. Those with $Q$ but without $P$ have total at most $QT$. The others have form $PQe$ with $e\mid Bz^3$ and $e<uz^2$. Hence the exponent of $z$ in $e$ is at most two. For exponent two the remaining factor is less than $u$, so it is a power of two dividing $2^{13}$. The total in these three classes is at most $G$.
+
+If $R\mid d$, then $d/R<W<\min(P,Q,z^2)$. Without $z$ the quotient divides $B$. With $z$ the remaining factor is a power of two dividing $2^{13}$. These divisors contribute at most $RH$. Thus the sum of all divisors at most $E$ is smaller than $E$. If some proper divisors summed to $N$, the remaining proper divisors would sum to $E$, a contradiction.
+
+Finally, let $D\mid N$ be proper and put $c=N/D>1$. Choose a prime $s\mid c$ and write $s^e$ for its exact power in $N$. Every such prime power is at most $R$. The divisors $ct$ for $t\mid D$ omit $N/s^e$, which is at least $N/R>E$. Hence
+\[
+ \sigma(N)\ \ge\ c\sigma(D)+N/s^e\ >\ c\sigma(D)+E,
+\]
+so $\sigma(D)<2D$. Every proper divisor is deficient, proving primitivity.
+
+
+\end{document}
