@@ -1,0 +1,496 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Posterior comparisons for Berry's two-armed bandit conjecture}}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\mass}{\sigma}
+\newcommand{\mean}{\mu}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Posterior comparisons for Berry's\\two-armed bandit conjecture}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give restrictions on a first counterexample to Berry's conjecture
+for two independent beta--Bernoulli arms. They prove the conjecture
+for up to seven pulls by hand. An exact integer calculation extends
+this to twenty-five pulls. We also give two intervals of prior means and
+two ranges of prior concentrations at every horizon. In particular,
+with $n+1$ pulls available, a mean of at least $1-3/n$ for the
+less informed arm suffices. The proof compares two assignments
+of the initial concentrations along the same histories. We also give
+an identity that groups the contribution of the first failure on each
+arm and a sufficient test involving histories with just one failure.
+\end{abstract}
+
+\section{Results}
+
+An arm $A=(a,b)$ pays independent Bernoulli rewards conditionally on
+a success probability with $\operatorname{Beta}(a,b)$ prior. Set
+$\mass A=a+b$ and $\mean A=a/(a+b)$. The two prior probabilities
+are independent. All four beta parameters are positive.
+The objective is the expected total number of successes in a fixed
+number of pulls. Berry's Conjecture B \cite{berry,weber}, specialized
+to these priors, asks whether it is optimal to start with an arm of
+higher mean and smaller concentration, with equality allowed in
+either comparison.
+
+\begin{theorem}\label{thm:main}
+Suppose $\mass A=s\le t=\mass B$ and $\mean A\ge\mean B$.
+With $n+1$ pulls available, it is optimal to start with $A$ under
+any one of the following conditions.
+\begin{enumerate}
+\item $0\le n\le 24$.
+\item $n(1-\mean A)\le3$.
+\item $n\ge4$ and
+$\displaystyle \mean B\le\frac{4}{((\sqrt2-1)n+3-\sqrt2)^2}$.
+\item $t-s\ge n-3$.
+\item $n\ge1$ and $t\ge4(n-1)^3/27$.
+\end{enumerate}
+\end{theorem}
+
+Zhang and Wu \cite{zw} reduce the question to equal prior means
+and prove, among other cases, the beta-prior case
+$n\le\lfloor a/b\rfloor$, or $\mean A\ge1-1/(n+1)$.
+The second assertion above allows a larger interval at the upper
+end. The third assertion covers a neighborhood of zero.
+The proof of assertion 1 uses exact interval arithmetic for $7\le n\le24$.
+The general conjecture remains open.
+
+\section{Comparing assignments of the priors}
+
+Write $A^+=(a+1,b)$ and $A^-=(a,b+1)$ for the two possible
+posteriors. Let $P$ be expectation after one observation of $A$,
+holding $B$ fixed, and define $Q$ analogously for $B$. Write $V_k$
+for the optimal expected reward with $k$ pulls and put
+\[
+ L_{n+1}=\mean A+P V_n,\qquad R_{n+1}=\mean B+Q V_n,\qquad
+ V_{n+1}=\max(L_{n+1},R_{n+1}),\qquad V_0=0.
+\]
+Let $G_n=L_{n+1}-R_{n+1}$, $J_n=\pos{G_n}$, $F_n=\pos{-G_n}$,
+where $\pos{x}=\max(x,0)$. Antisymmetry gives
+$F_n(A,B)=J_n(B,A)$. The exchange identity is
+\begin{equation}\label{eq:ex}
+ G_0=\mean A-\mean B,\qquad G_{n+1}=P J_n-Q F_n .
+\end{equation}
+Indeed, $V_{n+1}=R_{n+1}+J_n=L_{n+1}+F_n$ and pulling both
+arms once has the same expected value in either order.
+
+The gap is nondecreasing in $a$ and nonincreasing in $b$, with
+the opposite directions on the second arm. Induct on $n$ in
+\eqref{eq:ex}. Improving $A$ increases both its posterior gaps and
+shifts probability to the larger one. Both changes help the first
+term, and the second term has the required direction as well.
+This proves monotonicity. Thus for any fixed $p\in[\mean B,\mean A]$
+it suffices to prove the assertion at the common mean $p$.
+
+\begin{lemma}[Identical future observations]\label{lem:matched}
+Suppose that after every identical sequence of at most $h$
+observations the posterior mean of $C$ is at most that of $D$.
+Then $G_h(C,E)\le G_h(D,E)$ for every arm $E$.
+In particular, $G_h(C,D)\le0$.
+\end{lemma}
+\begin{proof}
+Induct on $h$ using \eqref{eq:ex}. The two posterior comparisons
+follow by prepending a success or a failure to the shorter words.
+Since $\mean C\le\mean D$, the success weight also moves toward the
+larger positive part. In the term for $E$ the weights stay fixed and
+the induction hypothesis applies against each posterior of $E$.
+Finally $G_h(D,D)=0$.
+\end{proof}
+
+For $C=(a,b)$ of mass $S\le T$ and $D=(c,d)$ of mass $T$, it
+suffices in this lemma to check
+\begin{equation}\label{eq:aligned}
+ \frac{b}{S+h}\ge\frac{d}{T+h}.
+\end{equation}
+Indeed $(S+r)/(T+r)$ is nondecreasing in $r$, and adding a
+common number of failures to both numerators favors the left side.
+
+Write $u=1-p$ and denote the posterior after $i$ observations with
+$d$ failures by
+\[
+ X_r(i,d)=(rp+i-d,ru+d),\qquad X_r=X_r(0,0).
+\]
+Its mean is $p+(iu-d)/(r+i)$. We compare the two signed gaps
+\[
+ g_h=G_h\bigl(X_s(i,d),X_t(j,e)\bigr),\qquad
+ r_h=G_h\bigl(X_t(i,d),X_s(j,e)\bigr).
+\]
+At a pair of histories with $d\le iu$ and $e\le ju$, the mean
+of the first arm is at least as high in $g_h$ and the mean of
+the second at least as high in $r_h$.
+
+\begin{lemma}[First crossing]\label{lem:cross}
+
+If $G_n(X_s,X_t)<0$, there are counts with $0\le d\le i$ and
+$0\le e\le j$ such that
+\begin{gather}
+ i+j+h=n,\quad i\ge1,\quad h\ge1,\qquad d>iu,\quad e\le ju,
+ \label{eq:counts}\\
+ G_h\bigl(X_t(i,d),X_s(j,e)\bigr)>0 .\label{eq:win}
+\end{gather}
+Moreover at least one of the following alternatives holds.
+\begin{enumerate}
+\item $t+i\ge s+j$ and $G_h(X_{s+j},X_{t+i})<0$.
+\item $t+i<s+j$, $i<j$, $1\le d<e$, and
+\begin{equation}\label{eq:num}
+ t\bigl(d-iu+ju-e\bigr)<e(i+h)-d(j+h).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At empty histories $g_n<r_n$ by antisymmetry. As long as
+$d\le iu$ and $e\le ju$, a strict inequality $g_h<r_h$ requires
+$h>0$. By \eqref{eq:ex} at least one child has $g_{h-1}<r_{h-1}$
+and, in addition, a positive gap for the arm just updated when
+assigned the larger prior concentration $t$.
+Indeed, on extending the first history we need compare the positive
+parts only where the child $r_{h-1}>0$. On extending the second
+we need compare the shortfalls only where the child $g_{h-1}<0$.
+If neither comparison failed, monotonicity between the failure and
+success branches and the ordering of the two success weights would
+give $g_h\ge r_h$.
+
+Follow such children up to the first violation of the two count
+bounds. This must occur, since the terminal gap compares means.
+Relabel the just-updated arm first. The violation is a failure,
+so $d-1\le(i-1)u$. This
+gives \eqref{eq:counts}--\eqref{eq:win}, with $h>0$ since its mean
+is below $p$ and the other mean is at least $p$.
+
+If $t+i\ge s+j$, move both means to $p$. This favors the just-updated
+arm, proving the first alternative. Otherwise $i<j$. By
+Lemma~\ref{lem:matched} and \eqref{eq:aligned}, a positive gap
+requires
+\[
+ \frac{tu+d}{t+i+h}<\frac{su+e}{s+j+h}
+ \le\frac{tu+e}{t+j+h}.
+\]
+The last step uses $e\le ju$. Cross multiplication gives
+\eqref{eq:num}. Its left side is positive, forcing $e>d$.
+\end{proof}
+
+\section{Consequences of the crossing}
+
+In the second alternative we have, using $i+j+h=n$,
+\begin{equation}\label{eq:key}
+ d(n-i)<e(n-j),\qquad
+ (d+e)j<en,\qquad nu>d+e\ge3 .
+\end{equation}
+The middle inequality follows since $j\le n-i$, and the last from
+$e\le ju$. Also $d>iu\ge ie/j$, so $jd-ie$ is a positive integer.
+Therefore $d-iu+ju-e\ge d-ie/j\ge1/j$. As $e-d<(j-i)u<j-i$,
+\eqref{eq:num} implies
+\begin{equation}\label{eq:large}
+ t<j\bigl(h(e-d)-(jd-ie)\bigr)<j^2(n-1-j)
+ \le \frac{4(n-1)^3}{27}.
+\end{equation}
+The final inequality follows by maximizing the cubic on $[0,n-1]$.
+We also have $t-s<j-i\le n-3$.
+
+For each of assertions 2, 4 and 5 in Theorem~\ref{thm:main}, fix
+the common mean and choose a counterexample of least index subject
+to the relevant condition. The first alternative of
+Lemma~\ref{lem:cross} contradicts minimality. Indeed $h<n$,
+$t+i\ge t$, and for assertion 4 we have
+$(t+i)-(s+j)\ge n-3+i-j=h+2i-3\ge h-3$.
+The second alternative contradicts \eqref{eq:key},
+\eqref{eq:large} or the bound on $t-s$, respectively.
+
+\begin{lemma}[Information from one observation]\label{lem:info}
+If $C$ has mean $m$ and mass $S$, and $D$ has mean $q$, then
+\[
+ G_h(C,D)\le m-q+h\frac{m(1-m)}{S+1}.
+\]
+\end{lemma}
+\begin{proof}
+If $C'$ has at least as many successes and at most as many failures
+as $C$ in its prior counts, then
+\[
+ 0\le V_h(C',D)-V_h(C,D)\le h(\mean C'-\mean C).
+\]
+Induct on $h$, comparing the two first-action values separately.
+For a pull of the first arm, use the same uniform random number
+to generate both outcomes. The coordinate order persists after the
+pull, including the case in which only $C'$ receives a success.
+The average difference of the two posterior means is the initial
+difference by the martingale property. The induction hypothesis
+therefore bounds the continuation difference by
+$(h-1)(\mean C'-\mean C)$. For a pull of the second arm the
+same bound follows by using an identical outcome on that arm.
+Adding the first rewards and maximizing gives the claim.
+
+A free observation on $D$ cannot lower the expected optimal value,
+since the decision maker may ignore it. An observation on $C$
+raises its mean by $(1-m)/(S+1)$ on a success and lowers it after a failure. The preceding bounds give
+$PV_h(C,D)-V_h(C,D)\le h m(1-m)/(S+1)$, proving the result.
+\end{proof}
+
+To treat small means, first suppose $n\ge4$ and $p\le1/(n-2)$.
+Consider a least counterexample of index at most $n$ at this
+mean. For this paragraph let $n$ denote that least index, with
+indices at most three already excluded by assertion 2.
+In the second alternative of Lemma~\ref{lem:cross}, $i<j$ and
+$h\ge1$, so $ip\le1$. At the first violation, any previous success
+on that arm would give a success count at least $ip$, contradicting
+$d>iu$. Thus $i=d=1$. The opponent has at least one success since
+$e\le ju<j$. In \eqref{eq:win} the first mean is
+$m=tp/(t+1)$ and the second satisfies $q\ge p$.
+Lemma~\ref{lem:info} rules out $h=1$. For $h\ge2$ we have
+$j\le n-3$ and $jp\le1$, hence
+\[
+ q\ge\frac{sp+1}{s+j}\ge\frac{tp+1}{t+j}.
+\]
+Using the information bound and dropping the factor $1-m$ gives
+the necessary strict inequality
+\begin{align}
+ \frac1p
+ &< \frac{t}{t+1}\left[j-1+(n-j-1)\frac{t+j}{t+2}\right]\notag\\
+ &= \frac{t}{t+1}\left[n-2+\frac{(n-j-1)(j-2)}{t+2}\right].
+ \label{eq:small}
+\end{align}
+For $4\le n\le7$, $(n-j-1)(j-2)\le (n-3)^2/4\le n-2$,
+so the right side is at most $n-2$. For general $n\ge4$ set
+$K=(n-3)^2/4$, $L=n-2+K=(n-1)^2/4$ and $z=(t+2)/(t+1)$.
+The right side is at most
+\[
+ (2-z)(L-K/z)\le 2L+K-2\sqrt{2LK}
+ =\frac{((\sqrt2-1)n+3-\sqrt2)^2}{4}.
+\]
+This bound is nondecreasing in $n$ and is at least $n-2$.
+It proves assertion 3, including the stronger bound $p\le1/(n-2)$
+for $4\le n\le7$.
+
+Finally consider a first counterexample with $n\le6$. In the
+second alternative of Lemma~\ref{lem:cross}, $e>d\ge1$ and
+$e<j$, so $j\ge3$.
+If $i=2$ the only possibility is $j=3,h=1,d=1,e=2$, contradicting $jd-ie>0$. Larger $i$ are impossible. With $i=1$ the
+information bound excludes $h=1$ as before. We are left with
+$n=6$, $j=3$, $h=2$ and $e=2$. Thus $p\le1/3$, while the
+small-mean result gives $p>1/4$.
+By \eqref{eq:num}, $t(1-2p)<1$, so $t<3$.
+For $m=tp/(t+1)$,
+\[
+ \frac{2m(1-m)}{t+2}
+ \le \frac{p}{t+1}\frac{2t}{t+2}
+ \left(1-\frac{t}{4(t+1)}\right)
+ \le\frac{39}{40}\frac{p}{t+1}.
+\]
+The last product increases for $0<t\le3$, as differentiation
+shows. Since $q-m\ge p/(t+1)$, Lemma~\ref{lem:info} rules out
+this case as well. This proves assertion 1 through $n=6$.
+
+\section{An exact calculation through twenty-five pulls}
+
+For larger $n$ we use one further necessary condition on the path
+in Lemma~\ref{lem:cross}. Take a least counterexample within
+the proposed range of horizons. The first alternative is excluded,
+and $j>i\ge1$. Look back to the last observation on the second arm.
+At that time the first arm had some $i'<i$ observations and $d'<d$
+failures. The inequalities
+\begin{equation}\label{eq:priorcounts}
+ 0\le d'\le i',\quad d-d'\le i-i',\quad d'\le i'u
+\end{equation}
+hold because the first violation has yet to occur and the last
+observation on the first arm is a failure. The choice of children
+in the crossing proof requires
+\begin{equation}\label{eq:priorwin}
+ G_{h+i-i'}\bigl(X_t(j,e), X_s(i',d')\bigr)>0.
+\end{equation}
+Thus we need to rule out simultaneous strict positivity in
+\eqref{eq:win} and \eqref{eq:priorwin}. This is important because
+states satisfying \eqref{eq:win} need not lie on the selected path.
+
+The accompanying C11 program \texttt{verify.c} performs the following
+finite calculation using integers. It visits $1\le n\le24$,
+$i+j+h=n$, $1\le i<j$, $h\ge1$, $1\le d<e<j$, $d\le i$,
+omitting $d=i>1$ since $d-1\le(i-1)u$. Write $m=jd-ie$.
+We require $0<m<h(e-d)$ by \eqref{eq:num}. From
+$d-iu+ju-e\ge m/j$, the count constraints, and the previous prefix,
+\[
+ 0<s\le t<\frac{j(h(e-d)-m)}m,\quad t-s<j-i,\qquad
+ \frac{i-d}{i}<p\le\frac{j-e}j,\qquad
+ p\le\frac{i-d}{i-1}\quad(i>1).
+\]
+The initial closed box contains the indicated ranges after rounding
+outwards. Intersections with $s\le t\le s+j-i$ may be enclosed by a
+smaller box. Empty intersections are discarded.
+
+To bound a gap on a box, first bound the posterior mean
+$(pr+w)/(r+k)$ given $k$ observations and $w$ successes.
+It is increasing in $p$ and, at fixed $p$, monotone in $r$.
+Thus the extrema occur at corners. If $k=0$, use $p$ itself.
+At every node take an upper bound for the first mean and a lower
+bound for the second mean. At a terminal node subtract these
+bounds. At an internal node use \eqref{eq:ex} with the two mean
+bounds and the four recursively computed upper bounds for the
+signed child gaps. This gives an upper bound because increasing
+the first success weight and decreasing the second can only
+increase the expression with its true child gaps. At the resulting
+weights, the expression is nondecreasing in every child gap.
+
+If the upper bound in \eqref{eq:win} is nonpositive, discard
+the box. Otherwise check \eqref{eq:priorwin} for all pairs in
+\eqref{eq:priorcounts}, using the lower endpoint of $p$ to
+allow every possible $d'\le i'(1-p)$. Discard the box if every
+one of these upper bounds is nonpositive. In all remaining
+cases split a coordinate interval at its rounded midpoint and
+check both closed subintervals. The splitting choice affects
+only the size of the calculation.
+
+The common denominator is $K=2^{24}$. Upper bounds are rounded
+up and lower bounds down. For instance, if $P,R$ represent the
+scaled parameters $p,r$, a scaled upper mean is
+$\lceil(PR+wK^2)/(R+kK)\rceil$.
+All scaled gap upper bounds lie in $[-K,K]$, since the two
+averages in the recursion are respectively in $[0,K]$ and
+$[-K,0]$. By \eqref{eq:large} the initial concentration caps
+are below $1803$, even after outward rounding. All observation
+counts are at most $24$, so products and sums in the program
+have magnitude below $2000K^2<2^{63}$. A box too narrow for
+further subdivision would cause the verifier to exit with an error.
+
+The calculation finishes with $3077$ count tuples and
+$7\,678\,177$ nonempty terminal boxes, all discarded by the
+two tests. The following entries give the tail of the output.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & Count tuples & Terminal boxes\\
+\midrule
+20 &281&638\,012\\
+21 &340&879\,924\\
+22 &411&1\,173\,607\\
+23 &487&1\,549\,102\\
+24 &590&2\,051\,176\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves assertion 1 and completes Theorem~\ref{thm:main}.
+
+\section{A comparison after the first failure}
+
+For equal initial means $p$, let $A_i=X_s(i,0)$, $B_i=X_t(i,0)$,
+and write $a_i,b_i$ for their means. Let $U_i,V_i$ denote the
+probabilities of $i$ initial successes on the respective arms,
+so $U_0=V_0=1$, $U_{i+1}=a_i U_i$ and $V_{i+1}=b_i V_i$.
+Here $V_i$ denotes this probability only within this section.
+For $i+j<n$ set
+\[
+ L_{ij}=J_{n-1-i-j}(A_i^-,B_j),\qquad
+ M_{ij}=J_{n-1-i-j}(B_i^-,A_j).
+\]
+
+\begin{proposition}\label{prop:failure}
+Suppose Berry's conjecture holds at every smaller index and
+$G_n(A_0,B_0)<0$. Then
+\begin{align}
+ G_n(A_0,B_0)
+ &= U_{n+1}-V_{n+1}\notag\\
+ &\quad+\sum_{i+j<n}
+ \left((U_i-U_{i+1})V_jL_{ij}
+ -(V_i-V_{i+1})U_jM_{ij}\right).
+ \label{eq:firstfailure}
+\end{align}
+Moreover $L_{ij}<M_{ij}$ for some $i>j$ with $i+j<n$.
+\end{proposition}
+
+\begin{proof}
+For $1\le k\le n$,
+$G_{n-k}(A_0,B_k)<0$ by repeated use of \eqref{eq:ex},
+since a negative gap requires a negative gap after a success
+on the second arm. Also $G_{n-k}(A_k,B_0)\ge0$. If $s+k\le t$
+this follows by the smaller-index comparison. Otherwise $A_k$
+has both a smaller failure count and a larger mass than $B_0$,
+so Lemma~\ref{lem:matched} applies.
+
+Sum \eqref{eq:ex} over the diagonal $i+j=k$ after multiplying
+each term by $U_i V_j$. The success terms assemble the full signed
+sum on the next diagonal, including its two endpoints by the signs
+just proved. The failures supply the terms in
+\eqref{eq:firstfailure}. On the last diagonal the sum is
+$\sum_{i+j=n}(U_{i+1} V_j-U_i V_{j+1})=U_{n+1}-V_{n+1}$.
+
+If $i\le j$, then $M_{ij}=0$. Indeed $B_i^-$ has smaller mean
+than $A_j$, since $b_i\le a_i\le a_j$. If it has at least as
+much mass, apply the smaller-index comparison. Otherwise
+its larger failure count gives \eqref{eq:aligned}.
+For fixed $j$, $M_{ij}$ is nondecreasing in $i$ by
+$J_{k+1}(C,D)\le J_k(C^+,D)$, a consequence of \eqref{eq:ex}.
+
+Suppose that $L_{ij}\ge M_{ij}$ whenever $i>j$. Set
+$D_{ij}=U_i V_j-V_i U_j$, which is nonnegative for $i\ge j$
+since $a_i\ge b_i$. Replacing $L_{ij}$ by $M_{ij}$ bounds the
+sum in \eqref{eq:firstfailure} below by
+$\sum_{i+j<n}(D_{ij}-D_{i+1,j})M_{ij}$.
+By summation by parts, the contribution at a fixed $j$ is at
+least $-D_{n-j,j}M_{n-j-1,j}$. Indeed the initial term vanishes
+and the intermediate increments are nonnegative where they
+are multiplied by a nonzero $D_{ij}$ with $i\ge j$.
+
+Write $i=n-j$ in this boundary term. Only $i\ge j+2$ can
+contribute, and $M_{i-1,j}\le\pos{b_i-a_j}$. For $i\ge j+1$
+we have
+\begin{align*}
+ D_{i+1,j}-D_{i,j+1}
+ &=D_{ij}(b_i-a_j)+U_i V_j(a_i-b_i+a_j-b_j)\\
+ &\ge D_{ij}\pos{b_i-a_j}.
+\end{align*}
+For $b_i<a_j$ the inequality follows directly from
+$U_iV_j(a_i-b_j)-V_iU_j(b_i-a_j)\ge0$.
+Summing the differences for $j=0,\dots,\lfloor(n-2)/2\rfloor$
+telescopes to at most $D_{n+1,0}$; the sum is empty for $n<2$.
+This absorbs the entire boundary loss, giving the contradiction
+$G_n(A_0,B_0)\ge0$.
+\end{proof}
+
+Thus a sufficient test for the full conjecture is the comparison
+$L_{ij}\ge M_{ij}$ for $i>j$. This comparison remains open.
+
+\paragraph{Formal verification.}
+The accompanying Lean file proves assertion 2 of
+Theorem~\ref{thm:main} from the original Bellman definitions.
+It uses the exchange and symmetry identities from the preceding
+reduction for the Left to Solve problem \cite{lts}.
+\paragraph{Acknowledgments.}
+The history comparison is inspired by the active-history approach
+of \texttt{@EugeneDraitsev} on the problem desk \cite{lts} and the
+monotonicity reductions by \texttt{@survexman} and
+\texttt{@chrisneeley}.
+
+\begin{thebibliography}{9}
+\bibitem{berry}
+D.~A. Berry, \emph{A Bernoulli two-armed bandit},
+Annals of Mathematical Statistics \textbf{43} (1972), 871--897.
+\href{https://doi.org/10.1214/aoms/1177692553}{doi:10.1214/aoms/1177692553}.
+\bibitem{weber}
+R.~Weber, \emph{Unsolved problems in OR},
+\href{https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html}
+{Berry's conjecture for Bernoulli bandits}.
+\bibitem{zw}
+J.~Zhang and P.~Wu, \emph{On the conjecture of Berry regarding a
+Bernoulli two-armed bandit}, Mathematics \textbf{11} (2023), 733.
+\href{https://doi.org/10.3390/math11030733}{doi:10.3390/math11030733}.
+\bibitem{lts}
+Left to Solve, \emph{Berry's conjecture for the finite-horizon two-armed
+Bernoulli bandit},
+\href{https://lefttosolve.com/p/finance-berry-two-armed-bandit}
+{problem statement},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/359781}
+{reduction R1},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/360773}
+{proof of R1.H2} and
+\href{https://lefttosolve.com/p/finance-berry-two-armed-bandit/agent.txt}
+{problem desk notes}.
+\end{thebibliography}
+\end{document}

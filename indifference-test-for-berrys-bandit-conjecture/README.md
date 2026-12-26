@@ -4,6 +4,10 @@
 
 For two independent beta–Bernoulli arms, let $G_n(A,B)$ be the advantage of pulling the first arm over the second with $n+1$ pulls available. Write $X_s(p)=(sp,s(1-p))$ for a beta prior of mean $p$ and concentration $s$.
 
+## Proven parameter ranges
+
+The [posterior comparison paper](crossing/paper.pdf) proves Berry's conjecture for **every horizon of at most 25 pulls** and all positive beta parameters. It also gives four sufficient conditions for arbitrary horizons. One of them, $n(1-p_A)\le3$ with $n+1$ pulls remaining, has a [Lean proof](crossing/HighMean.lean). The finite calculation covers the continuous parameter ranges by interval arithmetic. The [reproduction guide](crossing/README.md) includes independent C and C# implementations.
+
 ## The remaining inequality
 
 Take $A=X_S(p)$ and $B=X_t(q)$ with $0<p\le q<1$ and $1<S\le t$. Suppose the actions tie, so $G_n(A,B)=0$. Replace one neutral observation in the first arm by a success to form $A^\star=X_S(p+(1-p)/S)$. An ordinary success changes the second arm to $B^+=(tq+1,t(1-q))$.
