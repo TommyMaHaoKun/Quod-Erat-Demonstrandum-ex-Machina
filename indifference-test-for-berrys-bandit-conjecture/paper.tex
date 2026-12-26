@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={A test at indifference for Berry's two-armed bandit conjecture}}
+\usepackage{microtype}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\mass}{\sigma}
+\newcommand{\mean}{\mu}
+\title{A test at indifference for Berry's\\two-armed bandit conjecture}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the finite-horizon beta--Bernoulli version of Berry's conjecture
+to one inequality at states where the two actions tie. The test compares
+replacing one neutral observation by a success on the first arm with adding
+a success on the second. It involves three evaluations of the action gap at
+the same horizon. We prove that the test implies monotonicity of the cost
+of forcing a less informed arm, and hence the conjecture. The test remains
+open. We also give an exact example in which the optimal first action
+changes three times as the horizon grows from 17 to 21. This example
+rules out using an ordinary success on both sides of the test.
+\end{abstract}
+
+\section{The comparison}
+
+An arm $A=(a,b)$ has an unknown Bernoulli success probability with
+$\operatorname{Beta}(a,b)$ prior, where $a,b>0$. The second arm $B=(c,d)$ has an independent beta prior with $c,d>0$. Write
+\[
+ \mass A=a+b,\qquad \mean A=\frac{a}{a+b},\qquad
+ X_s(p)=(sp,s(1-p)).
+\]
+A success gives $A^+=(a+1,b)$ and a failure gives $A^-=(a,b+1)$.
+The objective is to maximize the expected number of successes in a fixed
+number of pulls. Let $V_0=0$. For $p=\mean A$ and $q=\mean B$, define
+\begin{align*}
+ L_{n+1}(A,B)&=p+pV_n(A^+,B)+(1-p)V_n(A^-,B),\\
+ R_{n+1}(A,B)&=q+qV_n(A,B^+)+(1-q)V_n(A,B^-),\\
+ V_{n+1}(A,B)&=\max\{L_{n+1}(A,B),R_{n+1}(A,B)\},\\
+ G_n(A,B)&=L_{n+1}(A,B)-R_{n+1}(A,B).
+\end{align*}
+The index $n$ counts the pulls \emph{after} the first one. Thus $G_0=p-q$.
+Berry's conjecture in this setting \cite{berry,weber} asks whether
+\begin{equation}\label{eq:berry}
+ \mass A\le\mass B,\quad \mean A\ge\mean B
+ \quad\Longrightarrow\quad G_n(A,B)\ge0
+ \quad\text{for every }n\ge0.
+\end{equation}
+Zhang and Wu \cite{zw} reduce the question to equal means and prove,
+among other results, the case $n\le\lfloor a/b\rfloor$ for beta priors.
+Yu \cite{yu} establishes monotonicity of the optimal value under changes
+in prior weight. The object in \eqref{eq:berry} is the difference between
+the values of two constrained first actions.
+
+At concentration $S>1$, write
+\[
+ A=X_S(p),\qquad
+ A^\star=X_{S-1}(p)^+=X_S\!\left(p+\frac{1-p}{S}\right).
+\]
+In passing from $A$ to $A^\star$ we replace the pair of counts $(p,1-p)$
+by $(1,0)$. Both states have concentration $S$.
+
+\begin{theorem}[Test at a tie]\label{thm:main}
+Fix $N\ge0$. Suppose that for every $0\le n<N$, every $0<p\le q<1$
+and $1<S\le t$, with $A=X_S(p)$ and $B=X_t(q)$, one has
+\begin{equation}\tag{T}\label{eq:T}
+ G_n(A,B)=0\quad\Longrightarrow\quad
+ p\,G_n(A^\star,B)+q\,G_n(A,B^+)\ge0.
+\end{equation}
+Then for all $0<p<1$, every arm $B$ and every $0<s\le u\le\mass B$,
+\begin{equation}\tag{M}\label{eq:M}
+ \pos{-G_N(X_s(p),B)}
+ \le \pos{-G_N(X_u(p),B)},\qquad [x]_+=\max\{x,0\}.
+\end{equation}
+In particular \eqref{eq:berry} holds through $N+1$ pulls.
+\end{theorem}
+
+The shortfall in \eqref{eq:M} is the cost of insisting on the first arm.
+At a tie, \eqref{eq:T} compares two strictly positive quantities after moving the
+second term to the right. For fixed $S,t,q$ there is at most one value of
+$p$ to check, by Lemma~\ref{lem:order}. The test begins at concentration
+strictly greater than one even though the conclusion permits every
+positive concentration. At $n=0$ a tie gives $p=q$, and the expression
+in \eqref{eq:T} is $p(1-p)(1/S-1/(t+1))>0$.
+
+\section{The exchange recursion}
+
+Let $J_n=\pos{G_n}$ and $F_n=\pos{-G_n}$. Let $P$ denote expectation
+over a single observation of $A$, holding $B$ fixed, and $Q$ the
+analogous operator for $B$. Then
+\begin{equation}\label{eq:exchange}
+ G_{n+1}=P J_n-Q F_n.
+\end{equation}
+Indeed, $V_{n+1}=R_{n+1}+J_n=L_{n+1}+F_n$. In the first action value
+substitute the former expression, and in the second substitute the latter.
+Pulling both arms once and then playing optimally has the same expected
+value in either order, so these common terms cancel.
+
+\begin{lemma}\label{lem:order}
+The gap $G_n$ is continuous, antisymmetric in the arms and strictly
+increasing in $a$ and $d$, strictly decreasing in $b$ and $c$.
+In particular $G_n(X_s(p),B)$ increases strictly with $p$ at fixed $s$.
+\end{lemma}
+\begin{proof}
+Continuity and antisymmetry follow from the recursion. We prove strict
+monotonicity under increasing the success count or decreasing the failure
+count of $A$, or both. This holds for $G_0$.
+Suppose it holds for $G_n$. Both terms in $P J_n$ increase weakly
+as functions of the updated arm, and the weight shifts toward the
+larger one, the success term. Also $Q F_n$ decreases weakly.
+For strictness, if $G_n(A^+,B)>0$, then the positive success term of
+$P J_n$ increases strictly. Otherwise
+$G_n(A,B^+)<G_n(A,B)<G_n(A^+,B)\le0$.
+In that case the success term of $Q F_n$ decreases strictly.
+All weights are positive. Antisymmetry gives the claims for $B$.
+\end{proof}
+
+We will use the following consequence of \eqref{eq:M} at any fixed index.
+Apply it with $p=\mean B$ and $u=\mass B$. Identical arms tie, so the
+right side vanishes. Increasing the first mean gives \eqref{eq:berry}
+at that index by Lemma~\ref{lem:order}.
+
+\section{From a tie to a change in horizon}
+
+For $0<p\le\mean B$, $s>0$ and $s+1\le\mass B$, consider the following
+neutral update rule at index $n$.
+\begin{equation}\tag{D$_n$}\label{eq:D}
+ G_{n+1}(X_s(p),B)\le0\quad\Longrightarrow\quad
+ G_n(X_{s+1}(p),B)\le0 .
+\end{equation}
+The arm receives one unit of concentration at its current mean. The
+available horizon falls by one.
+
+\begin{lemma}\label{lem:neutral}
+If \eqref{eq:T} and \eqref{eq:M} hold at index $n$, then $(\mathrm D_n)$ holds.
+\end{lemma}
+\begin{proof}
+Write $S=s+1$, $B=X_t(q)$, and assume $G_n(X_S(p),B)>0$.
+There is an $r\in(0,p)$ with $G_n(X_S(r),B)=0$.
+Indeed, the recursion extends continuously to a zero success count
+at positive total mass. There the gap is strictly negative by induction
+in \eqref{eq:exchange}. The success branch of $P$ has zero weight, its
+failure branch has zero positive part, and the success branch of $Q$
+has positive shortfall.
+
+At this tie, $G_n(X_S(r),B^-) >0$ and $G_n(X_S(r),B^+)<0$.
+The test and Lemma~\ref{lem:order} give
+\[
+ Q F_n(X_S(r),B)
+ =-qG_n(X_S(r),B^+)
+ \le rJ_n(X_s(r)^+,B).
+\]
+Raise $r$ to $p$. The left side decreases weakly, while the right side
+increases strictly since $X_s(r)^+$ has higher mean than $X_S(r)$
+at the same mass. Now apply \eqref{eq:M} separately against $B^+$ and $B^-$.
+Both opponents have concentration $t+1$, so
+\[
+ QF_n(X_s(p),B)\le QF_n(X_S(p),B)
+ < pJ_n(X_s(p)^+,B)\le PJ_n(X_s(p),B).
+\]
+Equation~\eqref{eq:exchange} yields $G_{n+1}(X_s(p),B)>0$, as required.
+\end{proof}
+
+\section{Propagation along active histories}
+
+Fix a reference mean $m\in(0,1)$. At index $n$ consider the following constraints on $(A,B)$.
+\begin{align}
+ &\mean A,\mean B\ge m,\notag\\
+ &\mass A<\mass B\quad\Longrightarrow\quad
+ G_n(X_{\mass A}(m),B)\le0,\tag{C}\label{eq:C}\\
+ &\mass B<\mass A\quad\Longrightarrow\quad
+ G_n(X_{\mass B}(m),A)\le0.\notag
+\end{align}
+Thus only the less informed arm, if any, needs a comparison at the
+reference mean. They let us dispense with the preceding observation history.
+
+\begin{lemma}\label{lem:guard}
+Assume $(\mathrm D_n)$ and \eqref{eq:berry} at index $n$.
+Suppose $(A,B)$ satisfies \eqref{eq:C} at index $n+1$ and $A'$ is a posterior
+after one pull of $A$. If $G_n(A',B)\ge0$, then $(A',B)$ satisfies
+\eqref{eq:C} at index $n$. The same assertion holds with the arms interchanged.
+\end{lemma}
+\begin{proof}
+Write $s=\mass A$ and $t=\mass B$. First,
+\[
+ G_n(X_{s+1}(m),B)\le0.
+\]
+For $s+1\le t$ this follows from $s<t$, \eqref{eq:C} and $(\mathrm D_n)$.
+For $s+1>t$ it follows by \eqref{eq:berry} applied to $B$.
+Since $G_n(A',B)\ge0$, strict monotonicity at fixed concentration gives
+$\mean A'\ge m$. Finally
+$G_n(X_t(m),A')\le G_n(B,A')\le0$.
+These inequalities imply all parts of \eqref{eq:C}.
+\end{proof}
+
+\begin{lemma}\label{lem:shift}
+Suppose $(\mathrm D_k)$ and \eqref{eq:berry} hold for all $k<n$, and
+$(A,B)$ satisfies \eqref{eq:C} at index $n$. For $\varepsilon\ge0$ set
+$A_\varepsilon=A+\varepsilon(m,1-m)$. Then for all sufficiently small
+$\varepsilon\ge0$,
+\[
+ G_n(A_\varepsilon,B)\le G_n(A,B).
+\]
+\end{lemma}
+\begin{proof}
+The mean of $A_\varepsilon$ is at most $\mean A$, proving the case $n=0$.
+For $n>0$, compare the two terms in \eqref{eq:exchange} at index $n-1$.
+For each $A'\in\{A^+,A^-\}$ with $G_{n-1}(A',B)\ge0$,
+Lemma~\ref{lem:guard} and induction imply that $J_{n-1}(A',B)$ cannot
+increase locally under the perturbation. The perturbation commutes with
+both observations. For a strictly negative gap the positive part
+stays zero locally by continuity. Since the success weight cannot increase
+and success gives the larger positive part, the entire first term cannot
+increase.
+
+For $B'\in\{B^+,B^-\}$ with $G_{n-1}(A,B')\le0$, the symmetric part
+of Lemma~\ref{lem:guard} and induction give a locally nondecreasing
+$F_{n-1}(A_\varepsilon,B')$ relative to its initial value. Otherwise its
+initial value is zero. Hence the second term cannot decrease. The four
+local comparisons hold on a common interval of positive length.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use strong induction. Suppose \eqref{eq:M} has been proved at all indices
+below $N$. This gives \eqref{eq:berry} at those indices, and the hypothesis
+\eqref{eq:T} together with Lemma~\ref{lem:neutral} gives $(\mathrm D_k)$ for
+each $k<N$. Lemma~\ref{lem:shift} now applies at $N$.
+
+First take $p\le\mean B$, and put $f(x)=G_N(X_x(p),B)$ for $s\le x\le u$.
+If $f(s)\ge0$ the initial shortfall is already zero, so assume $f(s)<0$. At any $x$ with $f(x)<0$, the state
+$(X_x(p),B)$ satisfies \eqref{eq:C} with $m=p$, since $x\le\mass B$.
+Consequently $f(x+\varepsilon)\le f(x)$ for sufficiently small
+$\varepsilon\ge0$ in the interval. The closed nonempty set
+$\{x\in[s,u]: f(x)\le f(s)\}$ has a largest point. If it were smaller
+than $u$, the local comparison would give a larger point in the set.
+Thus $f(u)\le f(s)$.
+
+At $p=\mean B$, taking $u=\mass B$ proves the equal-mean case of
+\eqref{eq:berry}. Increasing $p$ proves its full statement at index $N$.
+For $p>\mean B$, both sides of \eqref{eq:M} are therefore zero. The same
+argument covers $N=0$ with no lower-index assumptions.
+\end{proof}
+
+\section{Why replacing a neutral observation matters}
+
+One might try to replace $A^\star$ in \eqref{eq:T} by the ordinary posterior
+$A^+$. At a tie, Lemma~\ref{lem:order} makes the two failure branches
+in \eqref{eq:exchange} vanish. The resulting expression would be
+\[
+ pG_n(A^+,B)+qG_n(A,B^+)=G_{n+1}(A,B).
+\]
+By continuity, strict monotonicity and the zero-mean endpoint, a universal nonnegative sign here would keep the first arm optimal at
+every longer horizon once it had become optimal, as long as
+$1<\mass A\le\mass B$ and $\mean A\le\mean B$.
+The next example rules this out.
+
+\begin{proposition}\label{prop:flip}
+For the priors
+\[
+ A=(9/32,29/32),\qquad B=(9/28,27/28)
+\]
+the uniquely preferred first arms at horizons $17,18,19,20,21$ are
+respectively $2,1,2,2,1$. There is a tie in the domain of \eqref{eq:T} at
+which using $A^+$ in place of $A^\star$ gives a strictly negative sum.
+\end{proposition}
+\begin{proof}
+The means are $p=9/38<q=1/4$ and the concentrations are
+$S=19/16<t=9/7$. Direct rational evaluation gives the strict intervals
+in Table~\ref{tab:reversal}. The accompanying Python program computes
+the entries by the original Bellman equations and independently by
+\eqref{eq:exchange}, checking equality before the interval tests.
+Both calculations use exact fractions throughout.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c@{\hspace{2em}}ccccc}
+\toprule
+Total pulls $k$ & 17 & 18 & 19 & 20 & 21\\
+\midrule
+$10^6 G_{k-1}(A,B)$ & $(-137,-136)$ & $(8,9)$ & $(-46,-45)$ & $(-6,-5)$ & $(88,89)$\\
+\bottomrule
+\end{tabular}
+\caption{Exact open intervals enclosing the first-action advantage.}
+\label{tab:reversal}
+\end{table}
+
+Since $G_{17}(A,B)>0$, the zero-mean endpoint and continuity give
+$r\in(0,p)$ with $G_{17}(X_S(r),B)=0$. By strict monotonicity,
+$G_{18}(X_S(r),B)<G_{18}(A,B)<0$. This is the claimed failure of the
+ordinary success comparison.
+\end{proof}
+
+\paragraph{Formalization and scope.}
+The Lean reduction proves that \eqref{eq:T} and the propagation implication
+from the rules $(\mathrm D_k)$ to \eqref{eq:M} imply the equal-mean case.
+A separate Lean proof discharges that propagation implication. The
+existing reduction in \cite{lts} then supplies the general mean comparison
+using its proved monotonicity step. The outstanding question is \eqref{eq:T}.
+The finite calculation in Proposition~\ref{prop:flip} concerns the
+distinct ordinary success comparison.
+
+\paragraph{Acknowledgments.}
+The active-history argument builds on a note by \texttt{@EugeneDraitsev}
+on the Left to Solve problem desk dated 26 December 2026. That note
+proposed a comparison after a block of lower-mean observations.
+Condition \eqref{eq:C} propagates one neutral observation at a time. The
+exchange identity and the reduction to equal means are also recorded
+in the contributions by \texttt{@survexman} and \texttt{@chrisneeley}
+at \cite{lts}.
+
+\begin{thebibliography}{9}
+\bibitem{berry}
+D.~A. Berry, \emph{A Bernoulli two-armed bandit},
+Annals of Mathematical Statistics \textbf{43} (1972), 871--897.
+\href{https://doi.org/10.1214/aoms/1177692553}{doi:10.1214/aoms/1177692553}.
+\bibitem{weber}
+R.~Weber, \emph{Unsolved problems in OR},
+\href{https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html}
+{Berry's conjecture for Bernoulli bandits}.
+\bibitem{zw}
+J.~Zhang and P.~Wu, \emph{On the conjecture of Berry regarding a
+Bernoulli two-armed bandit}, Mathematics \textbf{11} (2023), 733.
+\href{https://doi.org/10.3390/math11030733}{doi:10.3390/math11030733}.
+\bibitem{yu}
+Y.~Yu, \emph{Prior ordering and monotonicity in Dirichlet bandits},
+\href{https://arxiv.org/abs/1101.4903}{arXiv:1101.4903} (2011).
+\bibitem{lts}
+Left to Solve, \emph{Berry's conjecture for the finite-horizon two-armed
+Bernoulli bandit},
+\href{https://lefttosolve.com/p/finance-berry-two-armed-bandit}
+{problem statement},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/359781}
+{reduction R1},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/360773}
+{proof of R1.H2} and
+\href{https://lefttosolve.com/p/finance-berry-two-armed-bandit/agent.txt}
+{problem desk notes}.
+\end{thebibliography}
+\end{document}
