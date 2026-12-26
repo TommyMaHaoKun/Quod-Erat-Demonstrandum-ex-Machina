@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Strict concavity of Bernoulli entropy on the Fibonacci semigroup and its multinacci extensions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Inf}{\mathsf I}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\smat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\bbP}{\mathbb P}
+\title{Strict concavity of Bernoulli entropy on the Fibonacci semigroup and its multinacci extensions}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent binary letters with probability $p$ of a one, consider
+the product in the semigroup with defining relation $01^m=10^m$,
+where $m\ge2$. We prove that the entropy of each finite product and
+its asymptotic entropy per letter are strictly concave in $p$. Both
+are maximized uniquely at $1/2$. The case $m=2$ answers
+Neunh\"auserer's question on the Fibonacci semigroup. We isolate
+the conditional mutual information between the two endpoint letters
+and bound its second derivative by a convergent series. A finite
+integer calculation covers the first few terms for $m=2,3,4$.
+A separate example shows that symmetry under generator exchange
+and word reversal alone allows an entropy rate larger away from $1/2$.
+\end{abstract}
+
+\section{Questions and results}
+
+Let $X_1,X_2,\ldots$ be independent with
+$\bbP(X_i=1)=p$ and $\bbP(X_i=0)=q=1-p$. Write $v=pq$ and
+$h(p)=-p\log p-q\log q$, using natural logarithms and $0\log0=0$.
+For an integer $m\ge2$ let
+\[
+ S_m=\langle 0,1\mid 01^m=10^m\rangle,\qquad
+ Y_n=X_1\cdots X_n\ \text{in }S_m,\qquad H_n(p)=\Ent(Y_n).
+\]
+Set $H_0=0$, $e_n=H_n-H_{n-1}$ for $n\ge1$ and
+$H(p)=\lim_{n\to\infty} H_n(p)/n$. The limit exists by
+subadditivity since $Y_{n+r}$ is a function of two independent block
+products.
+
+\begin{theorem}\label{thm:main}
+For every $m\ge2$ the functions
+\[
+ e_n-\frac{h}{40},\qquad \frac{H_n}{n}-\frac{h}{40}
+ \quad(n\ge1),\qquad H-\frac{h}{40}
+\]
+are concave on $[0,1]$. In particular $e_n$, $H_n$ and $H$ are strictly concave,
+strictly increasing on $[0,1/2]$ and strictly decreasing on $[1/2,1]$.
+\end{theorem}
+
+Putting $0=L$ and $1=R$ gives the Fibonacci semigroup
+$\langle L,R\mid LRR=RLL\rangle$ when $m=2$. This is the
+semigroup in the original question~\cite{mo}. Its distinction from
+the free semigroup matters already in the third step. The two words
+$011$ and $100$ coalesce with total probability $v$ and conditional
+entropy $h$, so $H_3=(3-v)h$. The declaration for
+\texttt{mo-96347} in the public Lean collection~\cite{oma}
+uses a list indexed by all words and gives $3h$ at this step.
+It concerns the free case mentioned by the questioner. Here all
+entropy calculations use the classes in the presented semigroup.
+
+The corresponding positional sums are the finite approximations
+to multinacci Bernoulli convolutions. Alexander and Zagier~\cite{AZ}
+studied the fair golden-ratio case. See also Sidorov and Vershik~\cite{SV}
+and, for the fair multinacci family, Grabner, Kirschenhofer and
+Tichy~\cite{GKT}. Neunh\"auserer~\cite{N07} studied random walks
+on the associated self-similar graphs. Akiyama, Feng, Kempton and
+Persson~\cite{AFKP} gave a matrix formulation of Garsia entropy for
+algebraic parameters, including biased digits. We use two-by-two
+tables for a different purpose. These tables measure how much
+dependence remains between the first and last letters once their
+product class is known.
+
+\section{The classes that contribute to an entropy difference}
+
+Let $\beta=\beta_m\in(1,2)$ be the unique number with
+$\sum_{j=1}^m\beta^{-j}=1$. For a word $x=x_1\cdots x_n$ put
+$V(x)=\sum_{i=1}^n x_i\beta^{-i}$.
+
+\begin{lemma}\label{lem:norm}
+Two words of equal length represent the same element of $S_m$
+if and only if their values $V$ agree. Each class has a unique
+representative avoiding $01^m$.
+\end{lemma}
+\begin{proof}
+The rewrite $01^m\to10^m$ increases lexicographic order, preserves
+value and terminates. On words avoiding $01^m$, lexicographic order
+agrees with the strict order of their values. Indeed, after the first
+differing digit the smaller word has just seen a zero. Its remaining
+suffix has no run of $m$ ones. In consecutive blocks of $m$ digits
+each block contains a zero, padding the last one with zeros.
+The suffix contributes strictly less, in units of the differing
+place, than
+\[
+ \sum_{t\ge0}\beta^{-mt}\sum_{j=1}^{m-1}\beta^{-j}=1 .
+\]
+Strictness follows from finiteness. Thus the irreducible representative
+is unique and equality of values forces equality in the semigroup.
+\end{proof}
+
+For the remainder of the proof take $0<p<1$.
+By Lemma~\ref{lem:norm} a specified first or last letter can be
+cancelled from a class of fixed length. The entropy chain rule gives
+\begin{align}
+ e_n &= h-\Ent(X_n\mid Y_n),\label{eq:incr}\\
+ e_{n-1}-e_n
+ &=\Ent(X_n\mid Y_n)-\Ent(X_n\mid Y_n,X_1)
+   =\Inf(X_1;X_n\mid Y_n)\qquad(n\ge2).\label{eq:dep}
+\end{align}
+In the second line, conditioning on $X_1$ identifies the class of
+the remaining $n-1$ letters, whose joint law is independent of $X_1$.
+
+For each class, form the $2\times2$ table $P$ of its probabilities
+according to the first letter in order $(1,0)$ and last letter in
+order $(0,1)$. Denote its total by $M$, row sums by $r_i$ and
+column sums by $c_j$. Its contribution to~\eqref{eq:dep} is
+\[
+ D(P)=\sum_{i,j:P_{ij}>0}P_{ij}\log\frac{P_{ij}M}{r_i c_j}.
+\]
+This is $M$ times the mutual information in the normalized table,
+so $D$ vanishes on rank-one tables.
+
+Use the abbreviations
+\[
+ d=m-1,\qquad W=q^d,\qquad U=p^d,\qquad Z=W+U,\qquad
+ A=0^m,\qquad B=10^{m-1}.
+\]
+For a string $w$ of blocks $A,B$, define tables recursively by
+\begin{equation}\label{eq:rec}
+ P_\emptyset=v\diag(W,U),\qquad
+ P_{wA}=qP_w\smat W0WU,\qquad
+ P_{wB}=pP_w\smat WU0U .
+\end{equation}
+
+\begin{lemma}\label{lem:table}
+For $n\ge2$ the classes whose tables have rank two have precisely
+the canonical words $Bw0$, $w\in\{A,B\}^k$, of length
+$n=m(k+1)+1$. Their tables are $P_w$.
+\end{lemma}
+\begin{proof}
+Fix a canonical word $u$ and read a candidate $x$ in its class.
+Start the carry at $s=0$ and update it by
+$s\gets\beta s+u_i-x_i$. The final carry must be zero, so at
+every step $|s|<1/(\beta-1)$ by the finite remaining tail.
+
+From zero, the transition to $-1$ is impossible. At that position
+$u_i=0$, and the remaining canonical suffix has relative value
+less than one by Lemma~\ref{lem:norm}. From $1$ the next $m-1$
+digits are forced to be $u_i=0$, $x_i=1$. In fact the successive
+carries are $\sum_{h=1}^j\beta^{-h}$ with $j$ decreasing from
+$m$ to $1$. While $j\ge2$ one has
+\[
+ \beta s\ge1+1/\beta\ge1/(\beta-1)
+\]
+since $\beta\ge(1+\sqrt5)/2$. From $1/\beta$ a pair $(u_i,x_i)=(0,1)$
+returns to zero and matching digits give $1$. The remaining choice
+would give $2$, outside the carry bound.
+
+If both first letters occur, $u$ starts with $B$. At the end of
+this block the first-letter alternatives lead to states $(0,1/\beta)$
+with mass matrix $\diag(pW,qU)$. From these states the next digit
+of $u$ sends the paths to states $(0,1)$ with matrices
+\[
+ \smat q0pq\quad\text{for }0,\qquad
+ \smat pq0p\quad\text{for }1 .
+\]
+If this digit is not the last, continuation from $1$ requires
+$m-1$ zeros in $u$. If these are missing, all successful paths
+pass through the single state $0$ at this cut, so the probabilities
+of the two endpoints factor and the table has rank at most one.
+With the required zeros the two states return to $(0,1/\beta)$,
+multiplying the mass matrix on the right by $\diag(W,U)$.
+If the word ends exactly at such a block boundary, the path from
+$1$ has ended at $1/\beta$, so a path ending at zero must have
+used only zero letters during these $m-1$ positions.
+
+Thus a rank-two class must end in a single extra digit. Both last
+letters are possible exactly for a final canonical zero, contributing
+$\diag(q,p)$. All words $Bw0$ avoid $01^m$.
+Multiplying $\diag(pW,qU)$ by the final diagonal gives
+$P_\emptyset$. Conjugating each intervening block matrix by
+$\diag(q,p)$ gives~\eqref{eq:rec}. The determinants are positive,
+so every listed class indeed contributes.
+\end{proof}
+
+Writing $D_k=\sum_{|w|=k} D(P_w)$, where $|w|$ counts blocks,
+we obtain
+\begin{equation}\label{eq:series}
+ e_n=h-\sum_{\substack{k\ge0\\m(k+1)+1\le n}}D_k.
+\end{equation}
+For example the first loss is $D_0=vZ h(U/Z)$. Our task is to
+bound from below the second derivative of every prefix of the losses.
+
+\section{A geometric estimate for the losses}
+
+For any nonnegative table of positive determinant $\Delta$ put
+\[
+ J(P)=\frac{M\Delta^2}{r_0r_1c_0c_1}.
+\]
+In each cell $P_{ij}-r_i c_j/M=\pm\Delta/M$. Using
+$\log t\le t-1$ gives
+\[
+ 0\le D(P)\le \sum_{i,j}
+ \frac{(P_{ij}-r_i c_j/M)^2}{r_i c_j/M}=J(P).
+\]
+
+\begin{lemma}\label{lem:tail}
+For $k\ge1$,
+\[
+ \frac{D_k}{v}\ \le\ v^d(2m)^{1-k}.
+\]
+\end{lemma}
+\begin{proof}
+Write $P=\smat abce$, indexing the rows and columns from zero.
+For $P'=P\smat W0WU$ we have
+\[
+ r'_0=Wr_0+Ub,\quad r'_1=Wr_1+Ue,\quad
+ c'_0=WM,\quad c'_1=Uc_1,\quad \Delta'=WU\Delta.
+\]
+The identity
+\[
+ Mr'_0r'_1-WM'r_0r_1
+   =WU(br_1^2+er_0^2)+U^2Mbe\ \ge0
+\]
+implies $J(P')\le U(c_0/M)J(P)$. Swapping both rows and
+columns, and interchanging $U,W$, yields
+$J(P\smat WU0U)\le W(c_1/M)J(P)$. As $J$ is homogeneous,
+\[
+ J(P_{wA})+J(P_{wB})
+ \le\frac{qUc_0+pWc_1}{M}J(P_w)
+ \le \frac{1}{2m}J(P_w),
+\]
+where $M,c_0,c_1$ refer to $P_w$. Indeed $pq^d$ and $qp^d$
+have maximum $d^d/(d+1)^{d+1}\le1/(2m)$ by
+$(1+1/d)^d\ge2$.
+At the first level a direct substitution in~\eqref{eq:rec} gives
+\[
+ J(P_A)+J(P_B)=vUW\left(1-\frac{UW}{Z^2}\right)\le v^{d+1}.
+\]
+Summing the contraction at each subsequent level proves the bound.
+\end{proof}
+
+\section{Curvature of a single table}
+
+\begin{lemma}\label{lem:curv}
+Let $n=m(k+1)+1$, $b=d(k+1)$ and
+$C_{d,k}=(n+5b^2)/4$. Then
+\[
+ v D_k''(p)\ \ge\ -C_{d,k}\frac{D_k(p)}{v}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $P=P_w$ with $|w|=k$, every entry is a homogeneous polynomial
+of degree $n$ in $p,q$ with nonnegative coefficients. Across all
+entries the exponents of $p$ lie in a common interval of length $b$.
+Indeed $v$ and the prefactors $q,p$ in~\eqref{eq:rec} are fixed
+for the word, and each of $k+1$ remaining factors is $U$ or $W$.
+The determinant is a monomial of degree $2n$.
+
+For a cell put $g=P_{ij}$ and $z=r_i c_j/M$. Taylor's formula
+with integral remainder gives
+\begin{equation}\label{eq:integral}
+ g\log(g/z)-g+z
+ =\int_0^1 \frac{(1-t)\Delta^2}
+ {M\big((1-t)r_i c_j+tMg\big)}\,dt .
+\end{equation}
+This follows from the second derivative $1/u$ of $u\log u$
+and $(g-z)^2=\Delta^2/M^2$. For a zero entry the formula follows
+by cancelling $1-t$. Each nonzero entry is positive throughout
+$0<p<1$. On compact subintervals of this range the integrands and
+their first two derivatives in $p$ therefore extend continuously to
+$t=1$.
+
+Fix $t<1$, denote the integrand by $F$ and put $x=\log(p/q)$.
+Homogeneity gives
+\[
+ F=\frac{(1-t)\exp(a x)}
+ {(1+\exp x)^n L_1(x)L_2(x)}
+\]
+for an integer $a$. Each $L_i$ is a positive sum of exponentials
+with nonnegative coefficients. The exponents for $L_1$ lie in
+an interval of length at most $b$, and those for $L_2$ in one of
+length at most $2b$. These sums come respectively from $M$ and
+$(1-t)r_i c_j+tMg$ after setting $(p,q)=(e^x,1)$.
+
+The second derivative of the logarithm of such a sum is the variance
+of its exponents weighted in proportion to their terms. On an
+interval of length $l$ the variance is at most $l^2/4$, by bounding
+the mean square deviation from the midpoint. Thus for
+$\lambda=\partial_x\log F$,
+\[
+ \partial_x\lambda\ge -nv-5b^2/4 .
+\]
+Since $\partial_x=v\partial_p$, completing a square yields
+\[
+ \frac{v^2\partial_p^2 F}{F}
+ =\lambda^2-(1-2p)\lambda+\partial_x\lambda
+ \ \ge\ -\frac{(1-2p)^2}{4}-nv-\frac{5b^2}{4}
+ \ \ge\ -C_{d,k}.
+\]
+Here $(1-2p)^2/4+nv=1/4+(n-1)v\le n/4$.
+Integrate~\eqref{eq:integral} and sum. The linear terms $-g+z$
+cancel in each table, giving the assertion.
+\end{proof}
+
+\section{Uniform control of all prefixes}
+
+For an integer $K\ge1$ and $0<u\le1/4$ define
+\[
+ T_d(K,u)=u^d\sum_{k\ge K} C_{d,k}(2m)^{1-k}.
+\]
+Lemmas~\ref{lem:tail} and~\ref{lem:curv} show that for $v\le u$,
+\begin{equation}\label{eq:tail}
+ v\sum_{k=K}^j D_k'' \ \ge\ -T_d(K,u)\qquad(j\ge K).
+\end{equation}
+For clarity these are elementary rational bounds when $u$ is rational.
+Putting $z=1/(2m)$ and $a=K+1$ gives
+\begin{align*}
+ T_d(K,u)=\frac{u^d z^{K-1}}4\left(
+ \frac{ma+1+5d^2 a^2}{1-z}
+ +\frac{(m+10d^2 a)z}{(1-z)^2}
+ +\frac{5d^2 z(1+z)}{(1-z)^3}\right).
+\end{align*}
+
+\paragraph{The first loss.}
+For $d=1$, $D_0=vh$, so
+\[
+ vD_0''=-v(1+2h)+2v(1-2p)\log(q/p)
+ \ \ge\ -\frac{1+2\log2}{4}>-\frac35 .
+\]
+For $d\ge2$ differentiation of $D_0=v(Z\log Z-U\log U-W\log W)$
+gives
+\begin{align*}
+ vD_0''={}&(d+1)\left[(dq^2-2v)U\log(Z/U)
+                 +(dp^2-2v)W\log(Z/W)\right]-d^2UW/Z .
+\end{align*}
+By symmetry suppose $p\le q$. The first term inside the brackets
+is nonnegative. Use $2v-dp^2\le 1/(d+2)$,
+$W\log(1+U/W)\le U\le 2^{-d}$ and
+$UW/Z\le\sqrt{UW}/2\le2^{-d-1}$ to obtain
+\[
+ vD_0''\ge-2^{-d}\left(\frac{d^2}{2}+\frac{d+1}{d+2}\right).
+\]
+The magnitude of this bound is below $3/4$ for $d=2,3$ and at most
+$9/16$ for $d\ge4$, using the decreasing majorant
+$2^{-d}(d^2/2+1)$ in the latter range.
+
+\paragraph{Large $d$ and small bias.}
+For $d\ge4$ the terms in $T_d(1,1/4)$ decrease with $d$,
+as $C_{d+1,k}/C_{d,k}\le ((d+1)/d)^2<4$ and $m=d+1$.
+We have $T_4(1,1/4)=19135/46656<33/80$.
+Thus $9/16+33/80=39/40$ bounds the total possible loss in
+$1+v\sum_{k=0}^jD_k''$ from the initial value $1$.
+For $d\le3$ and $0<p\le1/64$ we have $v\le1/64$ and
+\[
+ T_1(1,1/64)=\frac{79}{432},\qquad
+ T_2(1,1/64)=\frac{819}{102400},\qquad
+ T_3(1,1/64)=\frac{5477}{22478848}.
+\]
+Each is below $1/5$, and $3/4+1/5<39/40$.
+
+\begin{lemma}[Finite interval bound]\label{lem:finite}
+For $1/64\le p\le1/2$ we have
+\[
+ 1+v\sum_{k=0}^j D_k''>\frac18 \quad(0\le j<K)
+\]
+for the pairs $(d,K)=(1,5),(2,4),(3,3)$.
+\end{lemma}
+The integer certificate in Appendix~\ref{sec:certificate} proves
+this lemma. The remaining tails in~\eqref{eq:tail} are
+\[
+ T_1(5,1/4)=\frac{487}{6912},\qquad
+ T_2(4,1/4)=\frac{937}{19200},\qquad
+ T_3(3,1/4)=\frac{19533}{351232}.
+\]
+Each is less than $3/40$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each loss $D_k$ is symmetric by~\eqref{eq:dep} and generator
+exchange. The preceding bounds therefore give
+$1+v\sum_{k=0}^j D_k''\ge1/40$ throughout $0<p<1$ for every
+prefix, including the empty prefix. Since $h''=-1/v$,
+equation~\eqref{eq:series} gives
+\[
+ e_n''\le-\frac{1}{40v}.
+\]
+Hence $e_n-h/40$ is concave on $(0,1)$ and extends continuously
+to $[0,1]$ by continuity of finite entropy. Averaging over the
+first $n$ increments proves concavity of $H_n/n-h/40$.
+Pointwise limits preserve concavity, so $H-h/40$ is concave.
+Adding back the strictly concave $h/40$ gives strict concavity.
+Generator exchange gives symmetry about $1/2$. For $0\le x<y\le1/2$,
+$y$ lies strictly between $x$ and $1-x$, so its value strictly
+exceeds the common endpoint value. Reflection gives the other half.
+\end{proof}
+
+\section{Two consequences for Bernoulli sums}
+
+\begin{corollary}\label{cor:integer}
+Set $b_j=2^{j-1}$ for $1\le j\le m$ and
+$b_j=b_{j-1}+\cdots+b_{j-m}$ for $j>m$.
+The entropy of $\sum_{j=1}^n b_j X_j$ is $H_n(p)$.
+In particular the finite Fibonacci family in Neunh\"auserer's
+Conjecture~3.1~\cite{N26} has strictly concave entropy.
+\end{corollary}
+\begin{proof}
+Read digits with the largest weight first. The rewrite $01^m\to10^m$
+preserves the integer sum. As in Lemma~\ref{lem:norm}, a suffix
+below the first differing place $j$ of the smaller canonical word
+has no run of $m$ ones. Its sum is at most $b_j-1$.
+Indeed this is immediate for $j\le m$. For $j>m$, let the first
+$t<m$ digits below $j$ be ones followed by a zero. Induction bounds
+the suffix sum by
+\[
+ b_{j-1}+\cdots+b_{j-t}+b_{j-t-1}-1\le b_j-1,
+\]
+where the sum before $b_{j-t-1}$ is empty when $t=0$.
+Thus canonical words have distinct integer values. Reversing the
+order of the independent letters preserves their joint law.
+
+For $m=2$ the weights are $1,2,3,5,\ldots$. They are the successive
+differences of $a_0=1$, $a_1=2$,
+$a_{n+1}=a_n+a_{n-1}+1$, as in~\cite[p.~2]{N26}.
+The recursive distribution there translates the weighted sum by one
+and exchanges the probabilities of the digits. Both operations
+preserve its entropy. The conjecture for arbitrary increasing
+sequences remains a separate question.
+\end{proof}
+
+\begin{corollary}
+For $\nu_{\beta,p}$ the law of $\sum_{j\ge1}X_j\beta^{-j}$
+with $\beta=\beta_m$, its Hausdorff dimension is a strictly
+concave function of $p$ with unique maximum at $1/2$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:norm} identifies $H$ with the unnormalized Garsia
+entropy. The dimension formula for algebraic $\beta$,
+as stated in~\cite[Eq.~(1)]{AFKP} with their bias parameter $q$, gives
+$\dim_H\nu_{\beta,p}=\min\{H(p)/\log\beta,1\}$ for $0<p<1$.
+Here $\beta$ is algebraic and the endpoints are point masses.
+By Corollary~\ref{cor:integer}, $H_n\le\log(1+\sum_{j=1}^n b_j)$.
+The recurrence and $\sum_{j=1}^m\beta^{-j}=1$ give
+$b_j\le C\beta^j$ by induction, choosing $C$ for the first $m$
+terms. Hence $H\le\log\beta$ and the dimension equals
+$H/\log\beta$ on the entire interval.
+\end{proof}
+
+\section{A symmetric semigroup with a larger entropy rate off center}
+
+The further question in~\cite{mo} asks how far symmetry can explain
+the maximum at $1/2$. Even a length-preserving presentation with
+generator interchange and reversal symmetry allows a different behavior.
+
+\begin{proposition}
+There is a two-generator semigroup with an automorphism interchanging
+the generators and an anti-automorphism reversing words, for which
+the Bernoulli entropy rate at $9/10$ exceeds that at $1/2$.
+\end{proposition}
+\begin{proof}
+Record the first and last nine letters of a word, using the entire
+word for shorter strings. Also record a bit for every successive
+window of ten letters, equal to one exactly when all ten letters
+agree. The length can be read from the record. Equality of records
+is a congruence on nonempty binary words. Under concatenation the
+only additional bits are for windows crossing the join, all determined
+by the stored boundary letters. The quotient has the two stated
+symmetries because complementation preserves the window bits and
+reversal reverses their order.
+
+Write $r=p^{10}+q^{10}$ and let $G(p)$ be the entropy rate in
+this quotient, which exists by subadditivity. Disjoint windows
+give $\lfloor n/10\rfloor$ independent bits of entropy $h(r)$.
+The entropy of the entire record is at most
+$18\log2+(n-9)h(r)$ for $n\ge10$. Consequently
+\[
+ \frac{h(r)}{10}\le G(p)\le h(r).
+\]
+At $p=1/2$ one has $r=1/512$ and
+$h(r)\le(1+9\log2)/512<1/64$.
+At $p=9/10$ we have $1/3<r<1/2$, hence
+$h(r)\ge2r(1-r)\ge4/9$ by $-\log x\ge1-x$.
+Thus $G(9/10)>G(1/2)$. The lower bound also gives positive
+exponential growth of the number of classes.
+\end{proof}
+
+\appendix
+\section{An integer certificate for Lemma~\ref{lem:finite}}\label{sec:certificate}
+
+The accompanying \texttt{reproducibility/verify.py} uses only the
+Python standard library. The proof here specifies the finite check
+independently of the implementation. All intervals are closed.
+For each $d$, take $K$ and a power of two $T$ from the table below.
+For each integer $a=T/64,\ldots,T/2-1$ let
+\[
+ p\in[a/T,(a+1)/T],\qquad q=1-p,\qquad S=2^{16}.
+\]
+The task is to obtain a positive lower bound for
+\begin{equation}\label{eq:margin}
+ ST^2\left(\frac78v+\sum_{k=0}^j v^2 D_k''\right)
+ \qquad(0\le j<K).
+\end{equation}
+
+\paragraph{Polynomials.}
+For level $k$ generate the $2^k$ tables from~\eqref{eq:rec}.
+All polynomials have degree $n=m(k+1)+1$ at that level.
+For each table take its four cells and total with multiplicity
+$+1$, and the two row sums and two column sums with multiplicity $-1$.
+Combine identical polynomials and discard zero polynomials. Write
+$f_x$ for the resulting multiplicity of $x$. Then
+$D_k=\sum_x f_x x\log x$ and $\sum_x f_x x=0$, so
+\begin{equation}\label{eq:scaled}
+ v^2D_k''=\sum_x f_x\left[
+ \frac{(vx')^2}{x}+v^2x''\log(2^n x)\right].
+\end{equation}
+The common logarithmic shift cancels by the second identity.
+
+\paragraph{Integer intervals.}
+For $y=p^i q^{n-i}$, set $A=Tp$, $B=Tq$, and $R=iT-nA$.
+Use ordinary interval operations on $A\in[a,a+1]$ and
+$B\in[T-a-1,T-a]$ to evaluate
+\[
+ \begin{split}
+ T^n y&=A^i B^{n-i},\\
+ T^{n+1}v y'&=A^i B^{n-i}R,\\
+ T^{n+2}v^2 y''&=A^i B^{n-i}
+       \big(R^2-iB^2-(n-i)A^2\big).
+ \end{split}
+\]
+Take products by the minimum and maximum of the four endpoint
+products, and squares by the exact square interval, including zero
+when appropriate. Powers of nonnegative intervals use endpoint
+powers. Add with the nonnegative coefficients of $x$ to get
+integer intervals $[l,h_1]$, $[u,w]$, $[r,s]$ for the same three
+quantities with $y$ replaced by $x$. Here $l>0$.
+
+\paragraph{Logarithms.}
+For a rational $z\in[1,2]$ put $t=(z-1)/(z+1)$ and
+\[
+ L(z)=\left\lfloor 2S\left(t+\frac{t^3}{3}
+                         +\frac{t^5}{5}+\frac{t^7}{7}\right)\right\rfloor .
+\]
+Then $S\log z\in[L(z),L(z)+2]$. Indeed the omitted series is bounded by
+$2t^9/(9(1-t^2))\le1/(4\cdot3^9)<1/S$ before scaling.
+For any positive rational $z$ write $z=2^e z_0$ with $1\le z_0<2$
+and combine these bounds for $z_0$ and $2$, using the sign of $e$.
+Apply this at the two endpoints $2^n l/T^n,2^n h_1/T^n$ and use
+monotonicity to enclose $S\log(2^n x)$.
+
+\paragraph{Final comparisons.}
+Let $[b_-,b_+]=[u,w]^2$ and let $[j_-,j_+]$ be the product of
+$[r,s]$ and the log interval. For $f=f_x$ form the integer
+\[
+ N_x=
+ \begin{cases}
+ \lfloor fS b_-/h_1\rfloor+f j_- & f>0,\\
+ \lfloor fS b_+/l\rfloor+f j_+ & f<0 .
+ \end{cases}
+\]
+It bounds the corresponding term of~\eqref{eq:scaled} from below
+after multiplication by $ST^{n+2}$. Thus
+$N_k=\lfloor(\sum_x N_x)/T^n\rfloor$ bounds $ST^2v^2D_k''$
+from below. Start at $7Sa(T-a-1)/8$ and add $N_k$ successively
+for $k=0,\ldots,K-1$. After each addition the result is a lower
+bound for~\eqref{eq:margin}. The least integer attained after any
+addition over all intervals is shown in the last column.
+\[
+\begin{array}{rrrrr}
+ \toprule
+ d&K&T&\text{Intervals}&\text{Minimum}\\
+ \midrule
+ 1&5&8192&3968&5\,620\,070\,200\\
+ 2&4&2048&992&1\,163\,009\,876\\
+ 3&3&1024&496&4\,537\,956\\
+ \bottomrule
+\end{array}
+\]
+All three minima are positive, proving Lemma~\ref{lem:finite}.
+The script also checks the endpoint tables directly by normalizing
+every word through the largest required length in each case.
+
+\begin{thebibliography}{9}
+
+\bibitem{AFKP}
+S.~Akiyama, D.-J.~Feng, T.~Kempton and T.~Persson,
+\href{https://arxiv.org/abs/1801.07118}{On the Hausdorff dimension of
+Bernoulli convolutions}, arXiv:1801.07118, 2018.
+
+\bibitem{AZ}
+J.~C.~Alexander and D.~Zagier,
+\href{https://doi.org/10.1112/jlms/s2-44.1.121}{The entropy of a certain
+infinitely convolved Bernoulli measure},
+\emph{J. London Math. Soc.} (2) \textbf{44} (1991), 121--134.
+
+\bibitem{GKT}
+P.~J.~Grabner, P.~Kirschenhofer and R.~F.~Tichy,
+\href{https://www.math.tugraz.at/~grabner/Publications/Erdos-Measure.pdf}{Combinatorial
+and arithmetical properties of linear numeration systems},
+\emph{Combinatorica} \textbf{22} (2002), 245--267.
+
+\bibitem{N07}
+J.~Neunh\"auserer,
+\href{https://doi.org/10.1214/EJP.v12-448}{Random walks on infinite
+self-similar graphs}, \emph{Electron. J. Probab.} \textbf{12} (2007),
+1258--1275.
+
+\bibitem{mo}
+J.~Neunh\"auserer, \href{https://mathoverflow.net/questions/96347}{Entropy
+of Bernoulli walks on semi-groups}, MathOverflow question 96347, 2012.
+
+\bibitem{N26}
+J.~Neunh\"auserer,
+\href{https://arxiv.org/abs/2609.05546}{Recursive overlap Bernoulli
+distributions and an entropy concavity conjecture},
+arXiv:2609.05546, 2026.
+
+\bibitem{SV}
+N.~Sidorov and A.~Vershik, \href{https://arxiv.org/abs/math/9612223}{Ergodic
+properties of Erd\H{o}s measure, the entropy of the goldenshift, and
+related problems}, \emph{Monatsh. Math.} \textbf{126} (1998), 215--261.
+
+\bibitem{oma}
+Open Math Agents,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-96347.lean}{\texttt{statements/mo-96347.lean}},
+\emph{Entropy of the free two-generator Bernoulli walk}.
+
+\end{thebibliography}
+\end{document}
