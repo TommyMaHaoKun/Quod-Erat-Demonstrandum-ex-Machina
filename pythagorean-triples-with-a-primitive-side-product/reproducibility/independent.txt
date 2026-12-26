@@ -1,0 +1,16 @@
+k=64 primes=3957798 direct=3957798 fallback=0 first=0 maxc=89 maxt=86
+k=128 primes=7603542 direct=7603542 fallback=0 first=0 maxc=89 maxt=86
+k=192 primes=11148369 direct=11148369 fallback=0 first=0 maxc=113 maxt=89
+k=256 primes=14630832 direct=14630832 fallback=0 first=0 maxc=113 maxt=107
+k=320 primes=18067917 direct=18067917 fallback=0 first=0 maxc=113 maxt=107
+k=384 primes=21470114 direct=21470114 fallback=0 first=0 maxc=113 maxt=107
+k=448 primes=24843800 direct=24843800 fallback=0 first=0 maxc=113 maxt=107
+k=512 primes=28192739 direct=28192739 fallback=0 first=0 maxc=113 maxt=107
+k=29 primes=870382 direct=0 fallback=0 first=0 maxc=0 maxt=0
+k=30 primes=1712835 direct=0 fallback=0 first=0 maxc=0 maxt=0
+k=31 primes=2527278 direct=1 fallback=1 first=3758227237 maxc=89 maxt=1
+k=32 primes=3317532 direct=1 fallback=1 first=3758227237 maxc=89 maxt=1
+k=33 primes=4083817 direct=1 fallback=1 first=3758227237 maxc=89 maxt=1
+k=34 primes=4828462 direct=2 fallback=2 first=3758227237 maxc=89 maxt=5
+k=35 primes=5551666 direct=2 fallback=2 first=3758227237 maxc=89 maxt=5
+k=36 primes=6255301 direct=2 fallback=2 first=3758227237 maxc=89 maxt=5

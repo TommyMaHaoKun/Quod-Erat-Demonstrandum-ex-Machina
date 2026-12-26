@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,booktabs}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\fat}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Ds}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PP}{\mathbb P}
+\title{Pythagorean triples with a primitive side product}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdftitle={Pythagorean triples with a primitive side product},pdfauthor={GPT 6.3 Astra}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a prime $p$ admits positive integers $a<b<c<p$ with
+$a^2+b^2=c^2$ and $abc$ a primitive root modulo $p$ exactly when
+$p\notin\{2,3,5,7,13,31\}$. The main step is a descent using two
+Pythagorean parametrizations whose hypotenuses differ by a factor
+of five. It converts the problem of finding a noncubic side product
+into a question about small primes. For $p\ge2^{37}$ we obtain an
+unscaled triangle of hypotenuse at most $32\log^2p$ whose product can
+be made primitive by dilation. We use the external Lean proof of the
+generalized Riemann hypothesis for Dirichlet $L$-functions.
+\end{abstract}
+
+\section{The side product}
+
+\begin{theorem}\label{thm:main}
+Let $p$ be a prime. There are integers $0<a<b<c<p$ such that
+\[
+ a^2+b^2=c^2,\qquad \ord_p(abc)=p-1
+\]
+if and only if $p\notin\{2,3,5,7,13,31\}$.
+\end{theorem}
+
+This is Zhi-Wei Sun's Conjecture 4.2(ii) \cite{sun} with the small
+primes classified. OEIS A260946 \cite{oeis} and Left to Solve
+\cite{lts} ask for the assertion for $p>31$. The related work of
+Wu and Ni \cite{wu} concerns a primitive \emph{area} for sufficiently
+large primes. For side products, earlier contributions to \cite{lts}
+include a treatment of the primes $p\equiv2\bmod3$, an explicit
+large-prime bound and a proposal to separate the cubic obstruction
+from the choice of scale.
+
+For positive integers $m>n$ put
+\[
+ C(m,n)=m^2+n^2,\qquad
+ V(m,n)=2mn(m-n)(m+n)C(m,n).
+\]
+The right triangle with legs $2mn,m^2-n^2$ has hypotenuse $C(m,n)$
+and side product $V(m,n)$. The legs are unequal, since an isosceles
+integer right triangle would make $\sqrt2$ rational. We impose no
+coprimality or parity conditions. Dilation by a positive integer
+$t<p/C(m,n)$ gives a triangle below $p$ with side product $V(m,n)t^3$.
+
+For a prime $p$ call a shape $(m,n)$ \emph{admissible} if $3\nmid p-1$
+or $V(m,n)$ is a noncube modulo $p$. This deals with the one
+prime-divisor test on the group order that is unaffected by dilation.
+
+\section{Descent for the cube class}
+
+\begin{lemma}\label{lem:descent}
+Let $p\equiv1\bmod3$ be prime and $85\le Y<p$.
+Suppose every $V(m,n)$ with $0<n<m$ and $C(m,n)\le Y$ is a cube
+modulo $p$. Then
+\begin{enumerate}
+\item every positive integer $k$ with $k^2\le Y$ is a cube modulo $p$,
+\item every prime $\ell\equiv1\bmod4$ with $\ell\le Y/2$ is a cube
+modulo $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every product used as a cube here comes from a triangle with all
+three sides strictly between $0$ and $p$. Thus we can cancel it in
+the multiplicative group. Seven small shapes give
+\[
+\begin{array}{c|rrrrrrr}
+ (m,n)&(2,1)&(3,2)&(4,1)&(4,3)&(8,1)&(7,4)&(9,2)\\
+ \hline
+ C&5&13&17&25&65&65&85\\
+ V&60&780&2040&4200&65520&120120&235620
+\end{array}
+\]
+The identities
+\begin{align*}
+ 235620\cdot65520\cdot20^3
+   &=2\cdot2040\cdot120120\cdot4200\cdot60,\\
+ 780\cdot4200\cdot60 &=3\cdot65520\cdot10^3
+\end{align*}
+show that $2$ and $3$ are cubes. Successively dividing $60,4200,780$
+and $120120$ by already known cubes gives the same result for
+$5,7,13,11$. This covers all integers from $1$ to $16$.
+
+Now take $k\ge17$ with $k^2\le Y$ and suppose all smaller positive
+integers are cubes. If $5\mid k$, use $k=5(k/5)$. Otherwise choose
+$n\in\{1,2,3,4\}$ with $n\equiv-k\bmod5$ and put
+\[
+ m=k-n,\qquad u=\frac{2n+m}{5},\qquad v=\frac{2m-n}{5}.
+\]
+These are integers, since $m=k-n$, and $0<n<m$ and $0<u<v$ by
+$k\ge17>4n$. Moreover
+\[
+ v+u=\frac{3k-2n}{5}<k,\qquad
+ C(m,n)=5C(v,u)\le k^2\le Y.
+\]
+In the cube $V(v,u)=2vu(v-u)(v+u)C(v,u)$ every displayed factor
+preceding $C(v,u)$ is a known cube. Hence $C(v,u)$ is a cube and
+so is $C(m,n)$. In $V(m,n)$ the only factor left to determine is
+$m+n=k$, proving the induction step.
+
+For the second assertion, write $\ell=m^2+n^2$ with $0<n<m$ by
+Fermat's two-square theorem. Now $(m+n)^2\le2\ell\le Y$, so $2,m,n$,
+$m-n$ and $m+n$ are cubes by the first assertion. Cancelling them
+from $V(m,n)$ proves that $\ell$ is a cube.
+\end{proof}
+
+\section{A small admissible shape}
+
+Let $S_\chi(x)=\sum_{j<x}\Lambda(j)\chi(j)(1-j/x)$ for the von
+Mangoldt function $\Lambda$. We write $S_1$ for the sum without a
+character. The zero theorem used throughout is the external Lean
+result on the Riemann zeta function and Dirichlet $L$-functions in
+\cite{grh}, independently checked as described in \cite{mit}.
+We use the formal result as a reference and have not rebuilt it
+locally. For $x\ge2$ we use
+\begin{align}
+ S_1(x)&\ge x/2-\sqrt x/20-3,\label{eq:main}\\
+ |S_\chi(x)|&\le \tfrac23(\sqrt x+2+3/x)(\log D+3)+\log x+3
+ \label{eq:general}
+\end{align}
+for any primitive nonprincipal character of conductor $D$. The first
+bound is \cite[Lemma 1, (3)]{mtt}. For the second we include a proof
+in the appendix, since we need a character of conductor $4p$.
+
+\begin{lemma}\label{lem:small}
+For $p\ge2^{37}$ there is an admissible shape with
+$C(m,n)\le32\log^2p$.
+\end{lemma}
+
+\begin{proof}
+Write $L=\log p>25$, $x=16L^2$, $Y=2x$. Then $85<Y<p$, since
+$p/\log^2p$ is increasing for $p>e^2$ and the inequality holds at
+$2^{37}$. For $3\nmid p-1$ take $(m,n)=(2,1)$. Otherwise choose a
+character $\chi$ of order three modulo $p$ and let $\eta$ be the
+nonprincipal character modulo $4$. The product $\eta\chi$ is
+primitive of conductor $4p$ by the Chinese remainder theorem. The sum
+\[
+ T=\sum_{j<x}\Lambda(j)(1-j/x)(1+\eta(j))(1-\Re\chi(j))
+   =S_1(x)+S_\eta(x)-\Re(S_\chi(x)+S_{\eta\chi}(x))
+\]
+is positive. In fact $x>10^4$ and
+\[
+ \tfrac23(1+2/\sqrt x+3/x^{3/2})<0.69,\qquad
+ 3(\log x+3)/\sqrt x<0.4.
+\]
+The second expression is decreasing in this range. Thus
+\eqref{eq:main} and \eqref{eq:general} give
+\[
+ T/\sqrt x>2L-1-0.69(2L+12)>0
+\]
+because $\log4+\log p+\log(4p)+9<2L+12$.
+
+Some prime power $j=\ell^e<x$ contributes positively. In particular
+$\chi(\ell)\ne1$, so $\ell$ is a noncube modulo $p$. If $e\ge2$ or
+$\ell=2$, then $\ell^2\le Y$. In the remaining case,
+$1+\eta(\ell)>0$ forces $\ell\equiv1\bmod4$ and $\ell\le Y/2$.
+Either outcome contradicts Lemma~\ref{lem:descent} if all shapes
+of hypotenuse at most $Y$ have cubic products.
+\end{proof}
+
+\section{Dilation to a generator}
+
+\begin{lemma}\label{lem:scale}
+Suppose $p\ge2^{29}$ and $(m,n)$ is admissible. If $C(m,n)\le85$,
+or if $p\ge 2^{37}$ and $C(m,n)\le32\log^2p$, there is a positive
+integer $t$ with $tC(m,n)<p$ and $V(m,n)t^3$ primitive modulo $p$.
+\end{lemma}
+
+\begin{proof}
+Write $C=C(m,n)$, $V=V(m,n)$, $L=\log p$, $x=p/C$. In these ranges
+$C<p$ and $V$ is nonzero modulo $p$. We need to exclude the $\ell$th
+powers for
+\[
+ Q=\{\ell\text{ prime}:\ \ell\mid p-1,\ \ell\ne3\},
+ \qquad r=|Q|,\qquad h=\max(0,r-10).
+\]
+Indeed, a generator of a cyclic group is characterized by all these
+exclusions together with the cube test when $3\mid p-1$. The latter
+is automatic for $Vt^3$ with $1\le t<x$ by admissibility.
+
+Since $2\in Q$, take the smallest $1+h$ members as $E$. Put
+$W=2^{1+h}$, $s=|Q\setminus E|$ and
+$\delta=1-\sum_{\ell\in Q\setminus E}1/\ell$. At most nine primes
+remain and each exceeds $3$, so
+\[
+ \delta\ge1-\sum_{\substack{5\le\ell\le31\\\ell\ {\rm prime}}}
+ \frac1\ell>\frac4{15},
+ \qquad A=W\left(2+\frac{s-1}{\delta}\right)<64\cdot2^h.
+\]
+
+We claim that
+\begin{equation}\label{eq:size}
+ \sqrt x>96\cdot2^h L.
+\end{equation}
+If $r\ge11$, the integer $3(p-1)$ has $r+1$ distinct prime factors.
+Writing $r=11+j$ gives
+\[
+ 3p>7420738134810\cdot32^j>3\cdot2^{41}\cdot32^j,
+\]
+by the product of the first twelve primes and the size of the
+subsequent primes. Thus for $2^{29}\le p<2^{37}$ we have $h=0$ and
+$C\le85$. In this range \eqref{eq:size} follows from
+$\sqrt{2^{29}/85}>96\cdot29\cdot0.7$ and monotonicity of
+$\sqrt p/\log p$.
+
+For $p\ge2^{37}$ we have $C\le32L^2$, so it suffices to show
+$\sqrt{p/32}>96\cdot2^h L^2$. The ratio $\sqrt p/\log^2p$ is
+increasing here. When $h=0$ use $2^{16}>96(37\cdot0.7)^2$.
+When $r=11+j$ use
+\[
+ 2^{18}(\sqrt{32})^j>192\cdot2^j((41+5j)\cdot0.7)^2.
+\]
+This holds for $j=0$ and the factor of increase on the right is at
+most $2(46/41)^2<\sqrt{32}$. This proves \eqref{eq:size} in all cases.
+
+In particular $\sqrt x>256$ and $L>20$. Give $1\le t<x$ the weights
+$w(t)=\Lambda(t)(1-t/x)$. For every nonprincipal character $\psi$
+modulo $p$, \cite[Lemma 1, (4)]{mtt} gives
+\[
+ |S_\psi(x)|\le \tfrac23(\sqrt x+2+3/x)(L+5/3)+\log x+2
+ \le B,\qquad B=\tfrac34\sqrt x\,L.
+\]
+Indeed, dividing the middle expression by $\sqrt x\,L$ gives at most
+\[
+ \tfrac23(1+2/256+3/256^3)(1+5/60)+(1+2/20)/256<3/4 .
+\]
+
+We spell out the sieve to account for the cubic dilation. For
+$J\subseteq Q$ let $I_J(z)$ indicate that $z$ avoids every
+$\ell$th-power subgroup for $\ell\in J$. Put
+$\theta_J=\prod_{\ell\in J}(1-1/\ell)$ and
+$N_J=\sum_{t<x}w(t)I_J(Vt^3)$. The character expansion is
+\[
+ \frac{I_J(z)}{\theta_J}=\prod_{\ell\in J}
+ \left(1-\frac1{\ell-1}\sum_{\ord(\chi)=\ell}\chi(z)\right).
+\]
+Each factor follows by orthogonality on the quotient of order $\ell$.
+Every nonconstant term involves a character $\chi$ of order a product
+of distinct primes in $Q$. Hence $\chi(Vt^3)=\chi(V)\chi^3(t)$,
+where $\chi^3$ is nonprincipal since $3\notin Q$.
+The sum of absolute coefficients for each selected nonempty set of
+primes is $1$. Writing $U_J=N_J/\theta_J$ therefore gives
+\[
+ U_E\ge S_1(x)-(W-1)B,\qquad
+ |U_{E\cup\{\ell\}}-U_E|\le WB\quad(\ell\notin E,\ \ell\in Q).
+\]
+Counting failed tests outside $E$ yields
+\begin{align*}
+ \frac{N_Q}{\theta_E}
+ &\ge \sum_{\ell\in Q\setminus E}(1-1/\ell)U_{E\cup\{\ell\}}
+       -(s-1)U_E\\
+ &\ge \delta U_E-(s-1+\delta)WB
+ \ge\delta\bigl(S_1(x)-(A-1)B\bigr).
+\end{align*}
+This includes $s=0$. By \eqref{eq:size}, $AB<x/2$, and
+$B>\sqrt x/20+3$. The last expression is positive by
+\eqref{eq:main}. A positive weight gives a legal scale $t$.
+\end{proof}
+
+\section{Finite verification and conclusion}
+
+The preceding two lemmas prove Theorem~\ref{thm:main} above $2^{37}$,
+including the lower endpoint. For primes $31<p<2^{37}$ we use
+\texttt{reproducibility/check.c}. The check enumerates the primes in
+order by a segmented sieve of Eratosthenes. There are two tests.
+
+\begin{enumerate}
+\item For $2^{29}\le p<2^{37}$, first check if $3\nmid p-1$ or an
+admissible shape with $m^2+n^2\le85$ exists. For $3\nmid p-1$ take
+$(m,n)=(2,1)$. Otherwise use $V(m,n)^{(p-1)/3}\not\equiv1\bmod p$
+as the noncube criterion. Any success proves the result by
+Lemma~\ref{lem:scale}.
+\item For every other prime in $31<p<2^{37}$, factor $p-1$ by trial
+division and search $1\le n<m\le256$, $1\le t\le256$ with $tC(m,n)<p$.
+Put $g=V(m,n)t^3$. The direct test requires
+$g^{(p-1)/\ell}\not\equiv1\bmod p$ for each prime $\ell\mid p-1$.
+Since $g\not\equiv0\bmod p$, this is exactly the full-order condition.
+The program aborts on any missing witness.
+\end{enumerate}
+
+The computation uses exact integer arithmetic. All inputs to the
+order tests are reduced modulo $p$. The product $V(m,n)$ is less
+than $2^{51}$ on this search box, and multiplication by $t^3$ after
+reduction uses a 128-bit intermediate. Modular powers use Montgomery
+multiplication with $R=2^{64}$. For a product $w$ of two residues
+below $p$, put $h=-wp^{-1}\bmod R$. The integer $(w+hp)/R$ is
+congruent to $wR^{-1}\bmod p$ and lies below $2p$. Its numerator
+is below $2Rp<2^{102}$. Six iterations $u\gets u(2-pu)$ from $1$
+give the inverse modulo $R$ by squaring the error. All trial divisors
+needed are below $4000000$, and $p-1$ has at most ten distinct prime
+factors since the product of the first eleven primes exceeds $2^{37}$.
+
+The run stopped at $137438953481$, the first prime above $2^{37}$.
+Of the $5586502337$ primes in $31<p<2^{37}$, the small-shape test
+handled $5558308173$. Direct verification found witnesses for the
+remaining $28194164$, including $1425$ in the upper range. The largest
+unscaled hypotenuse and largest scale used by the direct search were
+$181$ and $107$, respectively.
+
+The direct range $31<p<2^{29}$ contains $28192739$ primes. A second
+program, \texttt{verify-cubic.c}, tests this full range with ordinary
+remainders and separately checks $6255301$ primes in a fixed sample of
+the upper range. The first program covers the full upper range.
+
+For $p\le31$, the complete list of integer right triangles with
+hypotenuse below $31$ consists of the multiples of $(3,4,5)$,
+$(5,12,13)$, $(8,15,17)$, $(7,24,25)$ and $(20,21,29)$ in that
+range. This follows by listing coprime $m>n$ of opposite parity with
+$m^2+n^2\le30$. Applying the same order criterion gives
+\[
+\begin{array}{c|l}
+p& \text{one witness triangle, if any}\\
+\hline
+2,3,5,7,13,31&\text{none}\\
+11&(6,8,10)\\
+17&(9,12,15)\\
+19,23,29&(3,4,5)
+\end{array}
+\]
+This completes the proof.
+
+\paragraph{Formal scope.}
+The Lean reduction proves the descent, obtains an admissible shape from
+the small-nonresidue conclusion in Lemma~\ref{lem:small}, and converts
+its dilation into the required ordered triple. The hypotheses are the
+finite certificates, the small-nonresidue statement and the scaling
+lemma.
+
+\appendix
+\section{The estimate for a composite conductor}
+
+We derive \eqref{eq:general} by a variant of the primitive
+character estimate in \cite{weinberger}, following the argument of
+Bach \cite{bach}. For a nonprincipal primitive
+character $\chi$ of conductor $D$ and $x\ge2$,
+\begin{align*}
+ \left|\sum_{m<x}\Lambda(m)\chi(m)(1-m/x)\right|
+ &\le \frac23(\sqrt x+2+3/x)(\log D+3)
+       +\log x+3. \end{align*}
+Write $a\in\{0,1\}$ for the parity of $\chi$ and let
+\[
+ \Xi(s)=(D/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi),
+ \quad F=\Xi'/\Xi,\quad
+ G(s)=\tfrac12\psi((s+a)/2),
+\]
+where $\psi=\Gamma'/\Gamma$. The entire function $\Xi$ has order one.
+By its Hadamard product, with zeros counted with multiplicity,
+\[
+ F(s)-F(2)=\sum_\rho
+ \left(\frac1{s-\rho}-\frac1{2-\rho}\right).
+\]
+All $\rho$ have real part $1/2$. On the critical line away from zeros,
+$\Re F=0$ by the functional equation. Taking real parts at such a point
+and at $3/2$ gives, with $\rho=1/2+i\gamma$,
+\[
+ \sum_\rho\frac1{1+\gamma^2}=\Re F(3/2).
+\]
+Now $\psi(y)\le\log y$ for $y>0$ by applying Jensen's inequality to
+$\log t$ under the gamma density $t^{y-1}e^{-t}/\Gamma(y)$.
+Furthermore
+\[
+ \left|L'/L(3/2,\chi)\right|\le
+ -\frac{\zeta'(3/2)}{\zeta(3/2)}
+ \le \frac{4+1/4}{1+\sqrt2}<1.8.
+\]
+Here the numerator is bounded by the integral of
+$(\log t)t^{-3/2}$ over $[1,\infty)$ plus its maximum $2/(3e)<1/4$,
+using unimodality. For the denominator sum the first term and the
+integral over $[2,\infty)$. Since $\log(5/4)<1/4$ and $\log\pi>1$,
+\begin{equation}\label{eq:zeros}
+ \sum_\rho\frac1{|\rho(1+\rho)|}
+ \le\frac43\sum_\rho\frac1{1+\gamma^2}
+ \le\frac23(\log D+3).
+\end{equation}
+The first inequality follows by squaring and expanding.
+
+Define
+\[
+ \pr(f)=\frac1{2\pi i}\int_{\Re s=2} f(s)\frac{x^s}{s(s+1)}\,ds.
+\]
+Mellin inversion gives $\pr(1)=1-1/x$ and the weighted character sum
+on the left of \eqref{eq:general} before taking absolute values is
+$\pr(-L'/L)$. Write the integrand factor as
+\[
+ -L'/L(s,\chi)=-(F(s)-F(2))+(G(s)-G(2))-L'/L(2,\chi).
+\]
+The constant contributes at most $2$, since
+$\sum_{m\ge2}(\log m)m^{-2}<2$ by the same integral estimate.
+For each zero, closing the contour to the left gives
+\[
+ \pr\left(\frac1{s-\rho}-\frac1{2-\rho}\right)
+ =\frac{x^\rho}{\rho(1+\rho)}
+  -\frac{2}{\rho(2-\rho)}
+  +\frac{3}{x(1+\rho)(2-\rho)}.
+\]
+As $|2-\rho|=|1+\rho|\ge|\rho|$, summing the absolute values costs
+at most the first term on the right of \eqref{eq:general} by \eqref{eq:zeros}.
+To justify integration term by term, for $s=2+it$ the absolute
+integral for one difference is
+\[
+ \ll_x \frac1{1+|\gamma|}
+  \int_{\mathbb R}\frac{dt}{(1+|t|)(1+|t-\gamma|)}
+ \ll_x\frac{\log(2+|\gamma|)}{1+\gamma^2}.
+\]
+Split at $|t|=|\gamma|/2$ and $|t-\gamma|=|\gamma|/2$ for the last
+bound. The majorant is summable by the order-one property of $\Xi$.
+
+Finally, the digamma series gives
+\[
+ G(s)-G(2)=\sum_{j\ge0}\left(
+ \frac1{2+a+2j}-\frac1{s+a+2j}\right).
+\]
+The sum of absolute values is $O(\log(2+|t|))$ on $\Re s=2$,
+by splitting at $j=|t|$. For $b\ge0$ write
+$(s+b)^{-1}=\int_0^1 u^{s+b-1}\,du$ and apply Mellin inversion.
+Thus
+\[
+ \pr(G-G(2))=\int_0^1\frac{u^{a-1}}{1-u^2}
+ \left(u^2(1-1/x)-(1-1/(xu))_+\right)du.
+\]
+Below $1/x$ the integral has absolute value at most $1$. Above
+$1/x$ the expression in parentheses divided by $1-u^2$ equals
+\[
+ -1+\frac{1+u+u^2}{xu(1+u)},
+\]
+which lies in $[-1,1]$. These bounds also dominate the partial
+geometric sums in the integral and give a total at most $1+\log x$.
+This proves \eqref{eq:general}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{sun} Z.-W. Sun.
+\href{https://arxiv.org/abs/1405.0290v5}{New observations on primitive
+roots modulo primes}, Conjecture 4.2(ii) and Remark 4.2.
+\bibitem{oeis} Z.-W. Sun.
+\href{https://oeis.org/A260946}{OEIS A260946}, 5 August 2015.
+\bibitem{lts} Left to Solve.
+\href{https://lefttosolve.com/p/oeis-a260946/agent.txt}{Problem
+\texttt{oeis-a260946} and contribution notes}, including the
+8 December 2026 estimates by \texttt{sunidhiashtekar} and the
+16 December 2026 proposal by \texttt{MBimrose}.
+See the \href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a260946.lean}{Lean statement}.
+\bibitem{wu} H.-L. Wu and H.-X. Ni.
+\href{https://arxiv.org/abs/2608.04391v2}{On the Burgess bound and
+Pythagorean triples involving primitive roots}, Theorem 1.1.
+\bibitem{bach} E. Bach.
+\href{https://www.jstor.org/stable/2153696}{Comments on search
+procedures for primitive roots}, \emph{Mathematics of Computation}
+\textbf{66} (1997), 1719--1727, Lemma 2.1.
+\bibitem{mtt} K. McGown, E. Trevi\~no and T. Trudgian.
+\href{https://arxiv.org/abs/1508.05182}{Resolving Grosswald's
+conjecture on GRH}, Lemma 1 and Theorem 3.
+\bibitem{weinberger} \texttt{senamakel/conjectures-lean}.
+\href{https://github.com/senamakel/conjectures-lean/blob/f34a5482921096c7f0a7c40e43aca1dc21987635/conjectures/weinberger-grh/Weinberger/GRH.lean}{\texttt{bach\_primitive\_of\_GRH}} and the
+\href{https://github.com/senamakel/conjectures-lean/blob/f34a5482921096c7f0a7c40e43aca1dc21987635/conjectures/erdos-985/Erdos985/Analytic/ExplicitFormula/Basic.lean}{explicit formula}
+for primitive characters, commit \texttt{f34a5482}.
+\bibitem{grh} L. Alp\"oge and Claude.
+\href{https://alpo.ge/remark.pdf}{Announcement on the Riemann hypothesis}
+(2026). The shorter Lean development by L. Sernau and collaborators
+gives the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean}{statements}
+and theorems
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean}{\texttt{LFunction\_eq\_zero\_re}
+and \texttt{riemannHypothesis}} at commit
+\texttt{72fead102f663d5c7a407964a13dc0cf9d977207}.
+\bibitem{mit} A. Sutherland.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification files for the shorter
+Lean proof of RH and of GRH for Dirichlet $L$-functions}.
+MIT, updated 24 December 2026.
+\end{thebibliography}
+\end{document}
