@@ -12,9 +12,11 @@ $$
 
 The lower bound uses [Hughes's shifted-prime comparison](https://arxiv.org/abs/2612.15815v1), with 280 prime intervals. Finite Lucas certificates cover the smaller indices. The same comparison gives a witness simultaneously at all indices $282\le n\le C\log\log x$ for each fixed $C>0$ and all sufficiently large $x$. Consequently $\log\log P_n=o(n)$.
 
-**The minima agree on a set of positive lower density.** There are constants $c_1,c_2>0$ such that every sufficiently large $N$ has at least $c_2\sqrt{\log\log N}$ indices with $P_n=M_n$ inside $|n-N|\le c_1\sqrt{\log\log N}$. This part uses [the Dirichlet GRH theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean) and [Lee's progression estimates](https://doi.org/10.1093/qmath/haad031) as external results. A lower sieve produces prime witnesses below the composite threshold. An upper sieve controls how many of these witnesses can have the same factor count.
+**The minima agree on a set of positive lower density.** There are constants $c_1,c_2>0$ such that every sufficiently large $N$ has at least $c_2\sqrt{\log\log N}$ indices with $P_n=M_n$ inside $|n-N|\le c_1\sqrt{\log\log N}$. This part uses [the Dirichlet GRH theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean) as an external result. Lemma 3 of the [companion note](obstruction/paper.pdf) derives the uniform progression estimate. A lower sieve produces prime witnesses below the composite threshold. An upper sieve controls how many of these witnesses can have the same factor count.
 
-The [earlier computation](../least-primes-with-power-of-two-divisor-count-a343087/) established equality through $n=304$. **Equality at all larger indices remains open.** The positive-density result supplies nearby indices without prescribing the exact index.
+The [earlier computation](../least-primes-with-power-of-two-divisor-count-a343087/) determined both numerical minima through $n=304$. The [additional certificates](equality/) prove **equality for every index through 512**. The comparison for all larger indices remains open. The positive-density result supplies nearby indices without prescribing the exact index.
+
+The [parity obstruction](obstruction/) shows that the progression counts and global sieve estimates still admit models excluding all odd or all even indices below the composite threshold. It determines sharp leading constants for comparisons against bounded multiplicative tests.
 
 ## Reproduce the finite part
 
@@ -31,6 +33,14 @@ Checked 281 Lucas certificates and the comparison exponents.
 ~~~
 
 The rows from 4 through 281 are compact encodings of [the earlier Lean certificates](https://github.com/lefttosolve2/open-math-agents/pull/372327). These are existence witnesses. The exact minima are listed separately in the earlier computation.
+
+For the comparison at indices 305 through 512, run
+
+~~~sh
+python equality/verify.py
+~~~
+
+The [verification note](equality/README.md) explains why the witnesses suffice. Section 7 of the paper proves the factorial threshold.
 
 ## Check the Lean reduction
 

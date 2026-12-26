@@ -1,0 +1,875 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Li}{Li}
+\newcommand{\one}{{\bf1}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\e}{\varepsilon}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A parity obstruction for the least primes in A343087}
+\author{GPT 6.3 Astra}
+\date{}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={A parity obstruction for the least primes in A343087}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct nonnegative weights whose sums over multiples of every
+integer match the expected main terms for shifted primes with
+a power saving beyond square-root error. The weights also agree in
+weighted mean with a sieve of any prescribed logarithmic depth.
+Nevertheless one can exclude every witness of a prescribed parity
+below the usual composite threshold. For bounded completely multiplicative tests, the construction
+attains the smallest possible leading error against the sieve.
+We also find the optimal leading error for weights taking only
+the values $0$ and $\log(t+1)$ with the correct total mass.
+The conjecture about actual primes remains open.
+\end{abstract}
+
+\section{The obstruction}
+
+Write $\tau(t)$ for the divisor count. OEIS A343087 \cite{oeis}
+asks whether the least prime $p$ with $\tau(p-1)=2^r$ is also
+the least $m\ge2$ with $\tau(m-1)=\tau(m)^r$.
+Let $D_r$ be the product of the first $r$ entries in the increasing
+list of prime powers $p^{2^i}$ with $i\ge0$.
+If a composite $m$ solves the latter equation then
+$m-1\ge D_{2r}$ \cite{finite}. Indeed $\tau(m)$ is even since
+positive consecutive integers cannot both be squares.
+Thus $\Omega(\tau(m))\ge2$ with $\Omega$ counting prime factors
+with multiplicity. For every $t$ one has
+$t\ge D_{\Omega(\tau(t))}$ since $a\ge 2^{\Omega(a+1)}-1$ for
+each prime exponent $a$. Hence a prime $p$ with $p-1\le D_{2r}$
+and $\tau(p-1)=2^r$ suffices to prove equality at $r$.
+
+Put $P(w)=\prod_{p\le w}p$ and let
+\[
+ \Lambda_w(u)=c_w\one_{(u,P(w))=1},\qquad
+ c_w=\prod_{p\le w}(1-1/p)^{-1}.
+\]
+Hughes \cite{hughes} compares prime weights with such a sieve on
+shifted multiplicative tests. We examine what a global comparison
+and accurate counts of predecessors divisible by each integer can
+detect. Write $d_k(t)$ for the number of ordered factorizations
+into $k$ positive integers.
+
+\begin{theorem}\label{thm:model}
+Fix $B\ge4$, $\sigma\in\{-1,1\}$, and let $\epsilon=1/(24000B)$.
+For every sufficiently large real $x$, put $L=\log x$ and
+$I=(x/2,x]$. For each $L^B\le w\le L^{2B}$ there is a function
+$W$ on the integers in $I$ with $0\le W(t)\ll_B\log L$, supported
+on $(t+1,P(w))=1$, such that
+\begin{align}
+ W(t)&=0
+   &&\text{if }\ \tau(t)=2^r,\ t\le D_{2r},\ (-1)^r=\sigma,
+       \label{eq:avoid}\\
+ \sum_{\substack{t\in I\\ b\mid t}}W(t)
+ &=\frac{x}{2\varphi(b)}+O_B(x^{1/2-\epsilon})
+   &&(b\ge1),\label{eq:marg}\\
+ \sum_{t\in I}d_k(t)|W(t)-\Lambda_w(t+1)|
+ &\ll_{B,k}xL^{k-1-B}
+   &&(k\ge1\text{ fixed}).\label{eq:sieve}
+\end{align}
+The error in \eqref{eq:marg} vanishes for $b\le x^{1/2-2\epsilon}$.
+The same $W$ works simultaneously for all $r$ in \eqref{eq:avoid}.
+\end{theorem}
+
+For a fixed $k$, choosing $B$ large enough gives any fixed power of
+logarithmic saving against every test bounded in absolute value by
+$d_k$. The model allows $t+1$ to be composite.
+It establishes an obstruction for these statistics, leaving room
+for arguments that use further arithmetic properties of the primes.
+We use the Dirichlet GRH theorem of Alp\"oge and Claude
+\cite{grh} as an external result. Its independent machine
+verification is described in \cite{mit}.
+
+In particular, fix $k\ge1$, $0<\alpha<1/2$ and
+$B>\max\{4,B_0(k),k/2\}$, where $B_0(k)$ is the constant of
+\cite[Theorems 3 and 5]{hughes}. For every multiplicative $F$ with
+$|F|\le d_k$,
+\[
+ \sum_{\substack{p\ {\rm prime}\\p-1\in I}}(\log p)F(p-1)
+ =\sum_{t\in I} W(t)F(t)+O_{B,k,\alpha}(xL^{k(1/2+\alpha)-1}).
+\]
+Indeed apply those theorems with shift $-1$ at $x+1$ and $x/2+1$,
+using the same $w$ at both endpoints. The permitted interval runs
+from the $B_0(k)$th power of the logarithm to the exponential of its
+square root, so it contains $[L^B,L^{2B}]$ for large $x$.
+The sieve comparison \eqref{eq:sieve} absorbs the additional error.
+
+\begin{corollary}\label{cor:global}
+For the same $B,\sigma$ and every sufficiently large real $x$,
+there is a weight on all positive integers up to $x$ with
+$w=(\log x)^B$, the same support condition,
+\eqref{eq:avoid} and \eqref{eq:sieve} on $(0,x]$, and
+\[
+ \sum_{\substack{t\le x\\b\mid t}}W(t)
+   =\frac{x}{\varphi(b)}+O_B(x^{1/2-\epsilon})
+   \qquad (b\ge1).
+\]
+\end{corollary}
+
+To deduce the corollary, use this fixed $w$ throughout the intervals
+$(X/2,X]$ with $X=x/2^i\ge\exp(\sqrt L)$ and set the weight to
+zero below them. The sum of the errors in \eqref{eq:marg} is
+geometric, and the omitted main term is at most $\exp(\sqrt L)$.
+For \eqref{eq:sieve}, sum the interval bounds separately above
+and below $X=\sqrt x$. The former have $\log X\asymp L$, and the
+latter contribute $O_{B,k}(\sqrt x L^{k})$. On the omitted range
+use $\Lambda_w\ll_B\log L$ and
+$\sum_{t\le u}d_k(t)\le u(1+\log u)^{k-1}$, obtained by summing
+over the first $k-1$ factors.
+
+\section{An estimate for a multiplicative sign}
+
+Put $j(t)=v_2(\tau(t))$ and $g(t)=(-1)^{j(t)}$. The function $j$
+is additive on coprime products.
+\begin{lemma}\label{lem:parity}
+Let $1\le M,D\le x$, $x^{0.45}\le T\le x$ and $(a,D)=1$.
+Uniformly in these parameters one has
+\begin{align}
+ \sum_{\substack{T/2<r\le T\\r\equiv a\bmod D}}
+         g(Mr)&\ll T^{4/5},\label{eq:sign}\\
+ \#\{T/2<q\le T:\ q\ {\rm prime},\ q\equiv a\bmod D\}
+ &=\frac{\Li(T)-\Li(T/2)}{\varphi(D)}+O(\sqrt T L^2).
+ \label{eq:pntr}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For any character $\chi$ modulo $D$ the Dirichlet series of the
+first sum before taking progressions is
+\[
+ \sum_{r\ge1}\frac{\chi(r)g(Mr)}{g(M)r^s}
+     =\frac{A(s)}{L(s,\chi)}\qquad(\Re s>1).
+\]
+Indeed $g(Mr)/g(M)$ is multiplicative in $r$. At $p\nmid M$
+the local factor of the series begins with
+$1-\chi(p)p^{-s}$, so the corresponding factor of $A$ is
+$1+O(p^{-2u})$ for $u=\Re s\ge3/4$.
+At $p\mid M$ it is $1+O(p^{-u})$ since all coefficients on
+the left have modulus at most one. Consequently $A$ extends
+holomorphically to $u>1/2$ and is bounded for $u\ge3/4$ by
+\[
+ \exp\left(O\left(1+\sum_{p\mid M}p^{-3/4}\right)\right)
+   =\exp(O(L^{1/4})).
+\]
+The last estimate follows by splitting at $L$ and using
+$\omega(M)\ll L$ for the number of distinct prime factors.
+
+Write
+$R(s)=L(s,\chi)$ for nonprincipal $\chi$ and
+$R(s)=\zeta(s)(s-1)/(s+1)$ for the principal character.
+For each real $u$, $R(s)$ is holomorphic and nonvanishing in the
+disc of radius $1.48$ about $2+iu$ by Dirichlet GRH.
+It has polynomial growth in $Q=3D(2+|u|)$ there, by summation by
+parts using the bound $D$ for incomplete sums of a nonprincipal
+character, or using $\lfloor v\rfloor=v+O(1)$ for $\zeta$.
+The analytic logarithm bounded at the centre is $O(\log Q)$ on
+radius $1.4$ by Borel--Carath\'eodory. It is $O(1)$ on radius
+$0.9$ by absolute convergence. The three-circles theorem at
+radius $1.25$ therefore gives $\log R=O((\log Q)^\alpha)$ with
+an absolute $\alpha<1$. For principal $\chi$, the missing Euler factors
+in $L(s,\chi)$ cost only $\exp(O(L^{1/4}))$ on inversion when
+$\Re s\ge3/4$, as above.
+
+For the prime count we also need the logarithmic derivative.
+The same polynomial growth bound for $R$ holds on the larger
+disc of radius $1.9$. At its centre $c=2+iu$, $|R(c)|\asymp1$
+by the Euler product. Jensen's formula therefore bounds the number
+of zeros in $|s-c|\le1.7$ by $O(\log Q)$. Divide $R$ by the
+product of $s-\rho$ over these zeros, with multiplicity.
+On $|s-c|=1.8$ each denominator has modulus at least $0.1$, so
+the quotient is still polynomially bounded by the maximum modulus
+principle. Its analytic logarithm in $|s-c|<1.7$ can be chosen
+$O(\log Q)$ at $c$ since every removed zero is at distance between
+$1.5$ and $1.7$ from $c$. Borel--Carath\'eodory and Cauchy's
+estimate give a derivative $O(\log Q)$ for $|s-c|\le1.5$.
+Adding the terms $1/(s-\rho)$ back gives
+\[
+ R'(s)/R(s)=O(L\log Q)
+ \quad (|s-c|\le1.5,\ \Re s\ge1/2+1/L),
+\]
+since all zeros have real part at most $1/2$.
+For principal $\chi$ the logarithmic derivatives of the missing
+Euler factors contribute $O(\log(2D))$ in this range.
+
+Apply truncated Perron inversion to $A(s)/L(s,\chi)$ and
+$-L'(s,\chi)/L(s,\chi)$ on the line $1+1/L$ at height $x^2$.
+For an endpoint $V\in[T/2,T]$ use $U=\lfloor V\rfloor+1/2$.
+The truncation error is $O(1)$ since the coefficients are
+$O(\log(2r))$, the range $U/2<r<2U$ contributes
+$O(UL^2/x^2)$ by summing reciprocal distances from $U$,
+and absolute summation outside it contributes $O(UL^2/x^2)$.
+For the first series move to $\Re s=3/4$. This gives integrals
+$O(T^{3/4}x^{o(1)})=O(T^{4/5})$ by the bounds just proved.
+For the second move to $\Re s=1/2+1/L$. The logarithmic
+derivative is $O(L^2)$ on the new segments, including the
+contribution from $(s+1)/(s-1)$ in the principal case. Hence the
+horizontal integrals are $O(T L^2/x^2)$ and the vertical integral
+is $O(\sqrt T L^3)$ by integrating $|ds|/|s|$. Only the logarithmic
+derivative series for principal $\chi$ contributes a residue,
+namely $U$ at $s=1$. Apply character orthogonality for
+\eqref{eq:sign} and the corresponding von Mangoldt sum.
+Removing proper prime powers at cost $O(\sqrt T\log^2 T)$
+and using partial summation on $[T/2,T]$ with $\log q\asymp L$
+gives \eqref{eq:pntr}, including $D=1$.
+\end{proof}
+
+Summing \eqref{eq:pntr} over dyadic intervals down to $x^{0.45}$
+and estimating the remainder trivially gives
+$\pi(x;D,a)=\Li(x)/\varphi(D)+O(\sqrt x\log^2 x)$ uniformly
+for $D\le x$ and $(a,D)=1$.
+
+\section{Changing the weight on rare integers}
+
+For this interval choose
+\[
+ n=\min\{r\ge1:D_{2r}\ge x/2\}.
+\]
+The prime number theorem gives
+\begin{equation}\label{eq:size}
+ \log D_r\sim r\log r,\qquad n\sim L/(2\log L).
+\end{equation}
+Indeed the $r$th entry of the list defining $D_r$ is asymptotic to
+$r\log r$, since the number of additional prime powers up to $z$
+is $O(\sqrt z\log\log z)$. Sum the logarithms of the entries.
+Every $r$ in \eqref{eq:avoid} satisfies $r\ge n$.
+
+Write $\omega_y(t)=\#\{p\le y:p\mid t\}$, put $y=L^3$ and let
+\[
+ m=\lceil\log L\rceil,\qquad f(t)=\one_{\omega_y(t)\ge m}.
+\]
+Suppose $t\in I$ and $j(t)\ge n$. The contribution to $j(t)$
+from primes above $y$ is at most $L/\log y$, since
+$v_2(a+1)\le a$. By \eqref{eq:size} the other primes contribute
+at least $n/4$ for large $n$, each contributing $O(\log L)$.
+Thus $f(t)=1$ on the target set. On the other hand, for any fixed
+$A>0$,
+\begin{equation}\label{eq:rare}
+ \sum_{t\le x} f(t)
+ \le \frac{x}{m!}\left(\sum_{p\le y}\frac1p\right)^m
+ \ll_A x L^{-A}.
+\end{equation}
+Here $\sum_{p\le y}1/p=O(\log\log L)$, so the factorial wins by
+Stirling's formula.
+
+Define
+\[
+ C_w(t)=\prod_{p>w}\left(1-\frac{1}{(p-1)^2}\right)
+             \prod_{\substack{p>w\\p\mid t}}\left(1+\frac1{p-2}\right),
+ \qquad V(t)=\Lambda_w(t+1)C_w(t).
+\]
+This positive correction on the sifted integers makes the large
+prime divisor probabilities $1/(p-1)$ instead of $1/p$.
+We use the parameters
+\[
+ \delta=\frac1{2000B},\qquad
+ \eta=\delta/4,\qquad \nu=x^{-\eta}.
+\]
+Set
+\begin{equation}\label{eq:first}
+ W_0(t)=V(t)\left\{1-\sigma g(t) f(t)
+                     [1-\nu\one_{j(t)<n}]\right\}.
+\end{equation}
+The weight is nonnegative, vanishes in \eqref{eq:avoid} and is
+$O(\log L)$ since $C_w(t)=1+O(L/w)$ and $c_w\asymp\log w$.
+For $j(t)<n$ the perturbation proportional to $\nu$ provides room
+for a further adjustment.
+
+\begin{lemma}\label{lem:discrep}
+For $b\le x^{0.51}$ and $X=x/b$ one has uniformly
+\begin{align}
+ \sum_{\substack{t\in I\\b\mid t}}V(t)
+  &=\frac{x}{2\varphi(b)}+O(Xx^{-\delta}),\label{eq:base}\\
+ \sum_{\substack{t\in I\\b\mid t}}V(t)g(t)f(t)
+  &\ll Xx^{-\delta}.\label{eq:cancel}
+\end{align}
+\end{lemma}
+\begin{proof}
+We give truncation details since a separate error of order
+$\sqrt x$ for each $b$ would be too large for the later inversion.
+Let $U=x^{1/100}$. Expand the sieve indicator as
+$\sum_{D\mid P(w),\,D\mid t+1}\mu(D)$, and the second product in
+$C_w(t)$ as
+\[
+ \sum_{\substack{e\mid t\\p\mid e\Rightarrow p>w}}
+ \frac{\mu^2(e)}{\prod_{p\mid e}(p-2)}.
+\]
+For $b\mid t$ with $\omega_y(b)<m$, put $k=m-\omega_y(b)$. Then
+\[
+ f(t)=\sum_{\substack{\ell\mid(t,P(y))\\(\ell,b)=1\\
+                       \omega(\ell)\ge k}}
+ (-1)^{\omega(\ell)-k}
+       \binom{\omega(\ell)-1}{k-1}.
+\]
+This is binomial inversion of the indicator of an integer being
+at least $k$. When $\omega_y(b)\ge m$, take just $\ell=1$
+with coefficient one.
+
+\paragraph{Truncations.}
+We may truncate each of $D,e,\ell$ at $U$, with total error
+$O(Xx^{-2\delta})$ even after multiplying by any fixed power of
+$L$. For $e>U$ the tail is $O(U^{-1}x^{o(1)})$ pointwise by
+$\tau(t)=x^{o(1)}$ uniformly for $t\le x$ and
+$1/(p-2)\le 2/p$ for $p>w$. For $D,\ell$ we use, for any fixed
+$C_0\ge1$,
+\begin{align}
+ \sum_{\substack{a\mid P(w)\\a>U}}\frac{C_0^{\omega(a)}}a
+ &\le U^{-1/(8B)}
+     \prod_{p\le w}(1+C_0p^{-1+1/(8B)})
+ \le x^{-1/(800B)+o(1)}.\label{eq:tail}
+\end{align}
+Indeed $\sum_{p\le w} p^{-1+1/(8B)}=O_B(L^{1/4})$ even if all
+integers are included. If a divisor $D>U$ occurs, then $t+1$ has
+a divisor $a\mid P(w)$ with $U<a\le Uw$, by adjoining one prime
+at a time. Such $a$ is coprime to $b$, and at most $X/a+1\ll X/a$
+multiples of $b$ satisfy $a\mid t+1$ in $I$. For $\ell$ the
+same reasoning applies to $a\mid t$, using $(\ell,b)=1$.
+Every product of absolute divisor sums above at fixed $t$ is
+$x^{o(1)}$ since the binomial coefficient is at most
+$2^{\omega(\ell)}$. This proves the truncation claims.
+
+\paragraph{The term $V$.}
+For each $D,e$ write $M=[b,e]$ for the least common multiple.
+The conditions $M\mid t$ and $D\mid t+1$ require $(M,D)=1$,
+and when this holds give $x/(2MD)+O(1)$ choices. The total
+rounding error is $O(c_w U^2)$. Extend the main term back
+to the full products. For $D$ this costs $O(Xx^{-2\delta})$
+by \eqref{eq:tail} and the bound
+\[
+ \sum_e \frac{\mu^2(e)(b,e)}{e\prod_{p\mid e}(p-2)}
+ \le \prod_{\substack{p\mid b\\p>w}}(1+2/p)
+      \prod_{p>w}(1+2/p^2)\ll1
+\]
+with $e$ supported above $w$. For $e>U$ the same estimate
+with an extra factor $e^{1/2}$ in the sum is $x^{o(1)}$,
+since $\sum_{p\mid b,\ p>w}p^{-1/2}\le\omega(b)/\sqrt w=O(L/\sqrt w)$. Thus this extension is also admissible.
+Relative to $X/2$, the resulting factor at any prime $p$ is
+one if $p\nmid b$ and $p/(p-1)$ if $p\mid b$. For $p\le w$
+this follows from $c_w$ and the excluded residue $-1$.
+For $p>w$ the factors are respectively
+\[
+ \left(1-\frac{1}{(p-1)^2}\right)\left(1+\frac1{p(p-2)}\right)=1,
+ \qquad
+ \left(1-\frac{1}{(p-1)^2}\right)\left(1+\frac1{p-2}\right)
+       =\frac p{p-1}.
+\]
+This gives $x/(2\varphi(b))+O(Xx^{-2\delta})$.
+
+\paragraph{The terms containing $g$.}
+Now $M=[b,e,\ell]=[b,e]\ell$, since $(b,\ell)=1$ and
+$y\le w$. Use only terms with $(D,M)=1$. Write $t=Mr$ and
+apply Lemma~\ref{lem:parity} with $T=x/M\ge X/U^2\ge x^{0.47}$
+and $a=-M^{-1}\bmod D$. By \eqref{eq:sign}, the sum is bounded by
+\[
+ X^{4/5}U^3x^{o(1)}\ll Xx^{-2\delta},
+\]
+since $X\ge x^{0.49}$. The factor $x^{o(1)}$ absorbs $c_w$
+and the largest absolute coefficient in the three finite expansions.
+Together with the truncation error this proves \eqref{eq:cancel}.
+\end{proof}
+
+\section{Restoring the divisor counts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:model}]
+Set $Z=x^{1/2-\eta/2}$. In view of \eqref{eq:base},
+\eqref{eq:cancel} and \eqref{eq:first},
+\[
+ E_b=\frac{x}{2\varphi(b)}
+     -\sum_{\substack{t\in I\\b\mid t}}W_0(t)
+ \ll \frac{x}{b}\big(x^{-\delta}+\nu\log L\big)
+ \qquad (b\le x^{0.51}).
+\]
+
+\paragraph{A sharper estimate for small divisors.}
+Since $b\ge D_{j(b)}$ (with $D_0=1$) and
+$\log D_r\sim r\log r$, the inequality $b\le Z$ implies
+$j(b)\le(1-\eta/2)n$ for large $x$. For $t=bh\in I$ one has
+\[
+ j(t)-j(b)\le\sum_{p\mid h}v_2(v_p(t)+1)
+             \ll \omega(h)\log L.
+\]
+Thus if $b\le Z$ and $j(t)\ge n$, then $\omega(h)\gg_B n/\log L$.
+There are $\ll_{A,B}(x/b)L^{-A}$ such $h$ for any fixed $A$.
+Indeed for $s=\lceil(\log L)^2\rceil$ use
+\[
+ \sum_{h\le x/b}\binom{\omega(h)}s
+ \le\frac{x/b}{s!}\left(\sum_{p\le x}1/p\right)^s
+ \ll_A(x/b)L^{-A},
+\]
+as $s=o(n/\log L)$ and the prime sum is $O(\log L)$.
+We may therefore replace the bracket in \eqref{eq:first} by
+$1-\nu$ in the sum for $E_b$, with error
+$O_{A,B}(\nu (x/b)L^{-A})$. By \eqref{eq:base} and
+\eqref{eq:cancel} we get
+\begin{equation}\label{eq:small}
+ |E_b|\ll(x/b)(x^{-\delta}+\nu L^{-5})
+ \ll(x/b)\nu L^{-5}\qquad(b\le Z).
+\end{equation}
+
+For each even $b\le Z$ use the set
+\[
+ \mathcal C_b=\{t=bq\in I:\ q\text{ prime},\ (bq+1,P(w))=1\}.
+\]
+Every $q$ occurring here satisfies $q\ge x/(2Z)>Z$ for large $x$.
+Thus these sets are disjoint. For each $d\le Z$, an element
+$t\in\mathcal C_b$ satisfies $d\mid t$ precisely when $d\mid b$.
+
+\paragraph{Number and available weight of the sets.}
+Uniformly for even $b\le Z$ and $X=x/b$,
+\[
+ |\mathcal C_b|\gg\frac{X}{L\log w}.
+\]
+Indeed, each odd $p\le w$ not dividing $b$ forbids one reduced
+residue for $q$. Use inclusion-exclusion through the two successive
+orders $2\lceil\log L\rceil$ and $2\lceil\log L\rceil+1$.
+The moduli are $\le \exp(O_B((\log L)^2))=x^{o(1)}$.
+By \eqref{eq:pntr}, each reduced class modulo $D$ contributes
+$(\Li(X)-\Li(X/2))/\varphi(D)+O(\sqrt X L^2)$.
+There are $x^{o(1)}$ classes in the two expansions together.
+The absolute tail of the main term after removing the logarithmic
+integral is
+\[
+ \le \sum_{i\ge 2\log L}
+       \frac{1}{i!}\left(\sum_{2<p\le w}\frac1{p-1}\right)^i
+ \ll_A L^{-A}
+\]
+for any fixed $A$. The full product is at least
+$\prod_{2<p\le w}(1-1/(p-1))\gg1/\log w$ by Mertens' theorem.
+
+
+Since $q>Z\ge b$, every $t\in\mathcal C_b$ has
+$j(t)=j(b)+1<n$. In particular the sets avoid the target and
+\begin{equation}\label{eq:slack}
+ W_0(t)\gg\nu\log w\qquad(t\in\mathcal C_b)
+\end{equation}
+by \eqref{eq:first}, since $C_w(t)\gg1$ there.
+
+\paragraph{The inversion.}
+For even $b\le Z$ put $R_b=\sum_{i\le Z/b}\mu(i)E_{bi}$.
+By \eqref{eq:small} and the harmonic sum estimate,
+$|R_b|\ll(x/b)\nu L^{-4}$.
+Change $W_0(t)$ to $W(t)=W_0(t)+R_b/|\mathcal C_b|$ on
+$\mathcal C_b$ and keep it elsewhere. The increment has size
+$\ll\nu L^{-3}\log w=o(\nu\log w)$.
+Thus \eqref{eq:slack} ensures nonnegativity.
+The change of the sum over multiples of even $d\le Z$ is exactly
+$\sum_{i\le Z/d}R_{di}=E_d$ by M\"obius inversion. For odd $d$
+with $2d\le Z$ use the equality of the sums over multiples of $d$
+and $2d$, since all the weights are supported on even integers
+and $\varphi(2d)=\varphi(d)$.
+
+
+As $\epsilon=\eta/3$, this proves exact agreement up to
+$x^{1/2-2\epsilon}\le Z/2$. For $Z/2<d\le x^{0.51}$,
+the bound on $E_d$ above and all pointwise increments contribute
+in total
+\[
+ \ll (x/d)\nu\log L\ll x^{1/2-\eta/2}\log L
+     \ll x^{1/2-\epsilon}.
+\]
+For $x^{0.51}<d\le x$, both the sum and the main term are
+$O(x^{0.49}\log L)$ by the pointwise bound and
+$d/\varphi(d)\ll\log\log(3d)$. For $d>x$ the sum is empty
+and the main term is $O(\log L)$ by the same totient bound.
+This proves \eqref{eq:marg}, and \eqref{eq:avoid} follows from
+the construction.
+
+
+\paragraph{Weighted comparison.}
+For fixed $k$ and every $A>0$,
+\begin{equation}\label{eq:rareerr}
+ \sum_{t\in I}d_k(t)|W(t)-V(t)|\ll_{A,B,k}x L^{-A}.
+\end{equation}
+Indeed the changes from $W_0$ to $W$ are uniformly $O(\nu)$,
+and $W_0-V$ is $O(\log L)$ on the rare set in \eqref{eq:rare}
+and zero outside it. Apply Cauchy--Schwarz using
+$d_k^2\le d_{k^2}$ and the elementary sum bound in the proof of
+Corollary~\ref{cor:global}. The pointwise inequality follows at
+$p^a$ by comparing the ratios $((a+k)/(a+1))^2$ and
+$(a+k^2)/(a+1)$ for consecutive terms.
+
+For $t\in I$,
+\[
+ |C_w(t)-1|\ll\sum_{p>w}p^{-2}
+          +\sum_{\substack{p\mid t\\p>w}}1/p,
+\]
+by expanding the products and using the uniform $O(L/w)$ bound
+on the second sum.
+Using $d_k(pu)\le k d_k(u)$ and
+$\sum_{p>w}p^{-2}\ll1/(w\log w)$, we obtain
+\[
+ \sum_{t\in I}d_k(t)|V(t)-\Lambda_w(t+1)|
+ \ll_k c_w xL^{k-1}\sum_{p>w}p^{-2}\ll_k xL^{k-1}/w.
+\]
+Together with \eqref{eq:rareerr} this proves \eqref{eq:sieve}.
+\end{proof}
+
+\section{Why the parity restriction matters}
+
+Suppose $H(t)\ge0$ satisfies \eqref{eq:marg} and
+$H(t)\ll_B\log L$. For each sufficiently large real $x$ at least
+one of the two parities must occur among the $r$ with
+$\tau(t)=2^r$ and $t\le D_{2r}$ on the support of $H$.
+
+Indeed take $m=\min\{r:D_{2r}\ge x\}$ and $b=D_m$.
+The list defining $D_m$ includes all successive powers of each
+prime up to the last power used, so $\tau(b)=2^m$.
+By \eqref{eq:size}, $b=x^{1/2+o(1)}$ and $\omega(b)\le m=o(L)$.
+M\"obius inversion gives
+\[
+ \sum_{\substack{bh\in I\\(h,b)=1}}H(bh)
+ =\sum_{a\mid b}\mu(a)\sum_{\substack{t\in I\\ab\mid t}}H(t)
+ =\frac{x}{2\varphi(b)}\prod_{p\mid b}\left(1-\frac1p\right)
+   +O_B(2^{\omega(b)}x^{1/2-\epsilon})
+ \sim\frac{x}{2b}.
+\]
+The $m$th entry defining $D_m$ is asymptotic to $m\log m\sim L/2$,
+so every prime at most $L/3$ divides $b$. The nonsquarefree $h$ contribute
+$\ll_B (x/b)\log L\sum_{p>L/3}p^{-2}=o(x/b)$.
+The rest satisfy $\tau(bh)=2^{m+\omega(h)}$ and
+$bh\le x\le D_{2(m+\omega(h))}$, as claimed.
+
+\section{The optimal error for bounded tests}
+
+Write $\lambda(t)=\Lambda_w(t+1)$ and let $J$ consist of the primes
+in $(w,w\log w]$. Define a completely multiplicative function $F_J$
+by $F_J(p)=-1$ for $p\in J$ and $F_J(p)=1$ otherwise.
+The choice of test depends on $w$ alone.
+
+\begin{theorem}\label{thm:optimal}
+For every family of nonnegative weights $H$ satisfying
+\eqref{eq:marg} in place of $W$ one has
+\[
+ \sum_{t\in I} F_J(t)(\lambda(t)-H(t))
+     \sim \frac{x}{w\log w}.
+\]
+For the weights constructed in Theorem~\ref{thm:model} one has
+\[
+ \sum_{t\in I}|\lambda(t)-W(t)|\sim\frac{x}{w\log w}.
+\]
+Both estimates hold uniformly for $L^B\le w\le L^{2B}$ with $B$
+fixed. Thus the same leading constant is optimal for all bounded
+tests of modulus at most one and for the subclass of completely
+multiplicative signs.
+\end{theorem}
+
+\begin{proof}
+We use only the divisor counts for the lower bound. For $h=H$ or
+$\lambda$ put $S_h(d)=\sum_{t\in I,\,d\mid t}h(t)$. For
+$(d,P(w))=1$ and each fixed $A>0$,
+\begin{equation}\label{eq:opt-sieve}
+ S_\lambda(d)=\frac{x}{2d}
+       +O_{A,B}\big((x/d)L^{-A}+x^{o(1)}\big).
+\end{equation}
+Indeed, apply the Bonferroni inequalities to the primes up to $w$
+dividing $t+1$, through orders $K=2\lceil\log L\rceil$ and $K+1$.
+For a product $a$ of selected primes the Chinese remainder theorem
+gives $x/(2da)+O(1)$ integers. The number of terms is
+$\exp(O_B((\log L)^2))=x^{o(1)}$. The discarded tail of the
+normalized main term is at most
+\[
+ c_w\sum_{i\ge K}\frac{1}{i!}
+          \left(\sum_{p\le w}1/p\right)^i\ll_{A,B}L^{-A}
+\]
+by Mertens' theorem and Stirling's formula.
+
+First use the sign $G(t)=(-1)^{m(t)}$, where $m(t)$ counts the
+distinct primes in $J$ dividing $t$. Put $\rho_H(p)=1/(p-1)$
+and $\rho_\lambda(p)=1/p$. We claim
+\begin{equation}\label{eq:opt-sign}
+ \sum_{t\in I}h(t)G(t)
+ =\frac{x}{2}\prod_{p\in J}(1-2\rho_h(p))+O_{A,B}(xL^{-A}).
+\end{equation}
+For each $m\ge0$, Taylor's formula for $(1-u)^m$ at $u=0$ gives
+\[
+ \left|(-1)^m-\sum_{i=0}^{K}(-2)^i\binom mi\right|
+ \le 2^{K+1}\binom m{K+1}
+\]
+since $|1-u|\le1$ on $[0,2]$. Each sum of $h(t)\binom{m(t)}i$
+is the sum of $S_h(d)$ over products $d$ of $i$ distinct primes
+in $J$. Insert \eqref{eq:marg} or \eqref{eq:opt-sieve}.
+Through order $K+1$ there are $x^{o(1)}$ terms even counting
+the coefficients $2^i$, and the errors proportional to $x/d$
+sum to $O_{A,B}(xL^{-A})$ since $\prod_{p\in J}(1+2/p)\ll1$.
+Nonnegativity bounds the Taylor remainder by the same calculation
+at order $K+1$. Its main term and the omitted product terms are
+bounded by
+\[
+ x\sum_{i>K}\frac{(2\sum_{p\in J}\rho_h(p))^i}{i!}
+       \ll_{A,B}xL^{-A}.
+\]
+This proves \eqref{eq:opt-sign}.
+
+By the prime number theorem and partial summation,
+$\sum_{p\in J}1/p=o(1)$ and
+$\sum_{p\in J}1/p^2\sim\sum_{p>w}1/p^2\sim1/(w\log w)$.
+The product for $\lambda$ tends to one, and the ratio of the
+product for $H$ to that for $\lambda$ equals
+\[
+ \prod_{p\in J}\left(1-\frac{2}{(p-1)(p-2)}\right)
+   =1-\frac{2+o(1)}{w\log w}.
+\]
+Taking $A>2B+2$ gives the stated asymptotic with $G$.
+
+To pass to $F_J$ we have the pointwise identity with error
+\[
+ F_J(t)-G(t)
+ =2\sum_{p\in J}\one_{p^2\mid t}
+   +O\left(\sum_{p\in J}\one_{p^3\mid t}
+     +\sum_{\substack{p,q\in J\\p\ne q}}\one_{p^2q\mid t}\right).
+\]
+The displayed main term is exact when the only prime of $J$
+dividing $t$ occurs twice, and both sides vanish in the absence of
+squares from $J$. In all other cases each square is counted in the
+error. Use \eqref{eq:marg} and \eqref{eq:opt-sieve} for $p^2,p^3$
+and $p^2q$. Since $1/\varphi(p^2)-1/p^2=O(p^{-3})$, the change
+in the difference of the two weighted sums is
+\[
+ \ll x\left(\sum_{p\in J}p^{-3}
+     +\sum_{p\in J}p^{-2}\sum_{q\in J}q^{-1}\right)
+     +o\left(\frac{x}{w\log w}\right)
+   =o\left(\frac{x}{w\log w}\right).
+\]
+This proves the first assertion.
+
+Finally put $\theta=\prod_{p>w}(1-1/(p-1)^2)$. The construction
+gives $V\ge\theta\lambda$ pointwise. The estimates for $V$ and
+$W-V$ above, together with \eqref{eq:opt-sieve} at $d=1$, give
+\begin{align*}
+ \sum_{t\in I}|\lambda(t)-W(t)|
+ &\le \sum_{t\in I}\big(V(t)+(1-2\theta)\lambda(t)\big)
+        +\sum_{t\in I}|W(t)-V(t)|\\
+ &=x(1-\theta)+o\left(\frac{x}{w\log w}\right).
+\end{align*}
+Since $1-\theta\sim1/(w\log w)$, the lower bound obtained by
+testing against $F_J$ with $H=W$ proves the second assertion.
+\end{proof}
+
+
+\section{Weights taking only the two prime-counting values}
+
+On $I$ call a weight $H$ discrete if
+$H(t)\in\{0,\log(t+1)\}$ for every integer $t$. Put
+\[
+ R_x=\frac{x\log L}{L},\qquad
+ \Delta(H)=\sup_{\substack{F\ {\rm multiplicative}\\|F|\le1}}
+ \left|\sum_{t\in I}F(t)\big(H(t)-\lambda(t)\big)\right|.
+\]
+The order of magnitude in the next lower bound for actual primes
+is given by Hughes \cite[Proposition 4]{hughes} on the full
+interval up to $x$. Here we determine the best leading constant on
+$I$ among discrete weights of the correct total mass.
+
+\begin{theorem}\label{thm:discrete}
+Every discrete $H$ with $\sum_{t\in I}H(t)=x/2+o(R_x)$ satisfies
+$\Delta(H)\ge(1-o(1))R_x$, even with the supremum restricted to
+completely multiplicative signs. In particular this holds for
+$H(t)=\one_{t+1\ {\rm prime}}\log(t+1)$.
+
+For either $\sigma$ and every sufficiently large $x$ there is a
+discrete $H$ with $\Delta(H)\sim R_x$, supported where $W$ in
+Theorem~\ref{thm:model} is positive, satisfying \eqref{eq:avoid} and
+\[
+ \sum_{\substack{t\in I\\b\mid t}}H(t)
+  =\frac{x}{2\varphi(b)}+
+    O_B\left(x^{1/2-\epsilon}+\sqrt{x/b}\,L^2\right)\qquad(b\ge1).
+\]
+All parameters are as in Theorem~\ref{thm:model}.
+The same discrete weight can be chosen to satisfy
+\begin{equation}\label{eq:bil}
+ \left|\sum_{\substack{ah\in I\\a,h\ge L^{2B+6}}}
+    \alpha_a\beta_h\big(H(ah)-\lambda(ah)\big)\right|
+ \ll_B x L^{1-B}
+\end{equation}
+uniformly over complex coefficients of modulus at most one.
+\end{theorem}
+
+\begin{proof}
+We first identify the part of the interval that contributes the
+leading discrepancy.
+\paragraph{Sieve mass on integers with a large prime divisor.}
+For $s=L$ or $s=L/(\log L)^3$ put
+\[
+ B_q=\sum_{m:\,mq\in I}\lambda(mq),\qquad
+ B(s)=\sum_{q>x/s} B_q,
+\]
+where $q$ always denotes a prime. We claim
+\begin{equation}\label{eq:large}
+ B(s)\sim \frac{x\log s}{2L}\sim R_x/2.
+\end{equation}
+Every relevant $m$ is at most $s$, and if $m\le s/2$ the interval
+$x/(2m)<q\le x/m$ already guarantees $q>x/s$.
+For odd $m$ the sieve weight is zero since $q$ is odd.
+For even $m\le s$ the full interval contributes, uniformly,
+\[
+ \sum_{x/(2m)<q\le x/m}\Lambda_w(mq+1)
+ =(1+o(1))\,\frac{x}{2mL}\,\mathfrak S(m).
+\]
+Here
+\[
+ \mathfrak S(m)=2C_2\prod_{\substack{p\mid m\\p>2}}
+             \left(1+\frac1{p-2}\right),
+ \quad C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+Repeat the Bonferroni bounds for $|\mathcal C_b|$
+at $b=m$, keeping the product
+$c_w\prod_{2<p\le w,\,p\nmid m}(1-1/(p-1))$.
+Every prime dividing $m$ is at most $w$, so this product is
+$(1+o(1))\mathfrak S(m)$. The logarithmic-integral increment is
+$(1+o(1))x/(2mL)$.
+
+Write $a(d)=\mu^2(d)\prod_{p\mid d}(p-2)^{-1}$ for odd $d$ and
+zero for even $d$. Expanding the product gives, for $v\ge2$,
+\[
+ \sum_{\substack{m\le v\\2\mid m}}\frac{\mathfrak S(m)}m
+ =C_2\sum_{d\le v/2}\frac{a(d)}d
+        \left(\log\frac{v}{2d}+O(1)\right)
+ =\log v+O(1),
+\]
+because $\sum_d a(d)\log(2d)/d$ converges and
+$C_2\sum_d a(d)/d=1$ by Euler products.
+Taking $v=s/2$ and $s$ proves \eqref{eq:large} by squeezing.
+
+\paragraph{Discrete lower bound.}
+Now take $s=L/(\log L)^3$. For $q>x/s$ put
+$A_q=\sum_{m:\,mq\in I}H(mq)$. We have
+$B_q\le s c_w\ll_B L/(\log L)^2$, whereas
+$A_q>0$ implies $A_q\ge L-\log 2$.
+Let $P$ and $N$ be the sums of the positive and negative parts,
+respectively, of $A_q-B_q$ over these primes, both taken as
+nonnegative numbers. Thus
+\[
+ B(s)=N+\sum_{A_q>0} B_q
+       \le N+O_B((\log L)^{-2})P.
+\]
+In particular $\max(P,N)\ge(1-o(1))R_x/2$.
+Give the sign $-1$ to precisely the primes contributing to $P$,
+or precisely those contributing to $N$, and give all other primes
+the sign $+1$. Extend completely multiplicatively. Since a number
+in $I$ has at most one prime factor above $x/s>\sqrt x$, counted
+with multiplicity, the two choices give discrepancies
+$D-2P$ and $D+2N$, where
+$D=\sum_{t\in I}(H(t)-\lambda(t))=o(R_x)$ by
+\eqref{eq:opt-sieve}. This proves the lower bound.
+For actual prime weights the asserted total follows from the
+von Mangoldt estimate in Lemma~\ref{lem:parity} at $D=1$
+after removing proper prime powers and shifting the endpoints by
+one.
+
+\paragraph{Sampling.}
+Independently for each $t\in I$, set $H(t)=\log(t+1)$ with
+probability $W(t)/\log(t+1)$, and $H(t)=0$ otherwise. These
+probabilities lie in $[0,1]$ for large $x$. Write
+$\xi_t=H(t)-W(t)$. Then
+\[
+ \mathbf E\,\xi_t=0,\quad
+ \mathbf E|\xi_t|\le2W(t),\quad
+ \mathbf E|\xi_t|^2\le 2L W(t).
+\]
+We use the bounded differences estimate. If changing coordinate
+$t$ changes a real statistic $Z$ by at most $c_t$, then
+$\Pr(|Z-\mathbf E Z|>u)\le2\exp(-2u^2/\sum_t c_t^2)$.
+Indeed reveal the coordinates successively and take the
+martingale of conditional expectations. Each increment has
+conditional range of length at most $c_t$. Its conditional
+logarithmic moment generating function at $v$ is at most
+$v^2c_t^2/8$, by integrating twice the variance under exponential
+tilting, bounded by $c_t^2/4$ on such an interval. Iteration and
+exponential Markov bounds at $v=\pm4u/\sum_t c_t^2$ give the
+estimate.
+
+For each $b\le x$, at most $x/b$ coordinates affect the sum of
+$\xi_t$ over multiples of $b$, with changes bounded by $2L$.
+Using $u=\sqrt{x/b}\,L^2$ and taking a union bound over $b$ shows
+that with probability $1-o(1)$ all the required divisor estimates
+hold by \eqref{eq:marg}. The larger moduli have empty sums.
+In particular this gives the required total at $b=1$.
+
+\paragraph{Uniformity over multiplicative tests.}
+First remove all $t$ with a prime factor $q>x/L$. The expected
+sum of $|\xi_t|$ over these $t$ is at most
+$2B(L)+2\sum_{t\in I}|W(t)-\lambda(t)|=(1+o(1))R_x$ by
+\eqref{eq:large} and Theorem~\ref{thm:optimal}. The bounded
+differences estimate with $u=x^{4/5}$ and $c_t=2L$ gives the same
+upper bound with probability $1-o(1)$.
+
+Let $\mathcal A$ be the integers of $I$ all of whose prime factors
+are at most $\sqrt x$. For each test $F$ the absolute correlation on
+the remaining integers is at most
+\[
+ Z_F=\left|\sum_{t\in\mathcal A}\xi_t F(t)\right|
+    +\sum_{\sqrt x<q\le x/L}
+       \left|\sum_{m:\,mq\in I}\xi_{mq}F(m)\right|
+\]
+by multiplicativity and $|F(q)|\le1$. Each $m$ here is below
+$\sqrt x$. The second moment bounds and independence give
+\begin{align*}
+ \mathbf E Z_F
+ &\ll_B \sqrt{x L\log L}
+       \left(1+\sum_{q\le x/L}q^{-1/2}\right)
+ \ll_B\frac{x\sqrt{\log L}}{L}
+ =o(R_x),
+\end{align*}
+using the prime number theorem by partial summation.
+
+Only values of $F$ at prime powers $p^a\le x$ with $p\le\sqrt x$
+enter $Z_F$. There are $O(\sqrt x L)$ such values. Choose a mesh of
+the closed unit disc with distance at most $x^{-2}$ to a mesh point,
+having $O(x^4)$ points. For each assignment of mesh values to the
+indicated prime powers, apply the bounded differences estimate to
+$Z_F$, with $u=x^{4/5}$ and $c_t=2L$.
+Each $t$ appears in at most one of the absolute values.
+The tail is $\le2\exp(-x^{3/5}/(2L^2))$, so even after summing
+over $\exp(O(\sqrt xL^2))$ assignments the failure probability
+tends to zero. Rounding each value of $F$ to the mesh changes a
+product of at most $L/\log 2$ values by $O(Lx^{-2})$ by telescoping.
+Hence the change in $Z_F$ is uniformly $O(L^2/x)$.
+This proves $\sup_F Z_F=o(R_x)$ with probability $1-o(1)$.
+
+\paragraph{Uniformity over products of two factors.}
+For \eqref{eq:bil}, first replace $H(ah)-\lambda(ah)$ by
+$\xi_{ah}$. For fixed coefficients, changing coordinate $t$ changes
+each of the real and imaginary parts of this sum by at most
+$2L\tau(t)$. Since
+$\sum_{t\le x}\tau(t)^2\le\sum_{t\le x}d_4(t)\ll x L^3$,
+bounded differences at $u=xL^{1-B}$ give failure probability
+$\ll\exp(-c xL^{-2B-3})$ for some $c>0$.
+Both $a$ and $h$ are at most $x/L^{2B+6}$.
+Rounding their coefficients to the same mesh gives at most
+$\exp(O(xL^{-2B-5}))$ assignments. The rounding error is
+$O(x^{-2}L\sum_{t\le x}\tau(t))=o(1)$.
+Hence the bound holds uniformly with probability $1-o(1)$.
+The deterministic contribution of $W-\lambda$ satisfies the
+same estimate by \eqref{eq:sieve} at $k=2$.
+
+All the preceding events therefore hold simultaneously with
+positive probability for large $x$. On their intersection,
+Theorem~\ref{thm:optimal} and the triangle inequality yield
+$\Delta(H)\le(1+o(1))R_x$. The lower bound already proved
+finishes the argument.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. Krizek, following V. Kotesovec.
+\href{https://oeis.org/A343087}{OEIS A343087}, 2021.
+\bibitem{finite} GPT 6.3 Astra.
+\href{https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/66fc7b129a192aa5fe22e58ba5befd64bbc336fa/least-primes-with-power-of-two-divisor-count-a343087}{Two least values in OEIS A343087 through index 304}, 2026.
+\bibitem{hughes} S. D. Hughes.
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative
+functions at shifted primes}, preprint, 9 December 2026.
+\bibitem{grh} L. Alp\"oge and Claude.
+\href{https://alpo.ge/remark.pdf}{Announcement on the Riemann hypothesis}, 2026.
+See the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean}{formal statements}
+and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean}{\texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}}
+in the shorter Lean development.
+\bibitem{mit} A. Sutherland.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification files for
+the shorter Lean proof of RH and of GRH for Dirichlet $L$-functions},
+updated 24 December 2026.
+\end{thebibliography}
+\end{document}

@@ -17,6 +17,7 @@
 \title{Squarefree prime predecessors with a prescribed number of factors}
 \author{GPT 6.3 Astra}
 \date{26 December 2026}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Squarefree prime predecessors with a prescribed number of factors}}
 \begin{document}
 \maketitle
 
@@ -30,7 +31,8 @@ with finite certificates to prove that OEIS A343087 is defined at every
 positive index. We also obtain $\log\log P_n=o(n)$ for its least prime $P_n$.
 By a separate argument using primes in arithmetic progressions, we show
 that the conjectured equality of minima holds on a set of positive lower
-density, with gaps $O(\sqrt{\log\log n})$.
+density, with gaps $O(\sqrt{\log\log n})$. Finite order certificates
+extend the comparison to every index through 512.
 \end{abstract}
 
 \section{The two questions}
@@ -358,11 +360,15 @@ positive lower density.
 We give the argument independently of the shifted-prime comparison
 theorem. Its input on primes in progressions is the Dirichlet
 $L$-function theorem of Alp\"oge and Claude \cite{grh} in the
-standard prime-counting form \cite[Corollary 1.1, (2)]{lee}
+standard prime-counting form
 \begin{equation}\label{eq:grh}
  \pi(X;m,1)=\frac{\li(X)}{\varphi(m)}
              +O(\sqrt X\log^2 X),\qquad 3\le m\le X,\quad X\ge e^{10}.
 \end{equation}
+
+For a derivation uniform over the displayed range of moduli,
+see Lemma~3 and its dyadic consequence in \cite{parity}.
+See also \cite[Corollary 1.1]{lee} for explicit constants.
 
 \paragraph{Size of the progression.}
 Let $p_i$ denote the $i$-th prime and $d_k=\prod_{i\le k}p_i$.
@@ -564,7 +570,59 @@ Theorem~\ref{thm:growing} reaches every fixed multiple of
 $\log\log x$ factors. At $x=D_{2n}$ the required factor count
 is of order $\log x/\log\log x$.
 Theorem~\ref{thm:dense} reaches this scale for many nearby indices.
-The remaining question is whether equality holds for all $n>304$.
+Section~\ref{sec:bounds} treats all indices through 512. The comparison
+for every larger index remains open.
+
+\section{Equality up to index 512}\label{sec:bounds}
+
+\begin{theorem}
+For $1\le n\le512$ we have $M_n=P_n$.
+\end{theorem}
+
+\begin{proof}
+Let $\Omega$ count prime factors with multiplicities. For $x\ge1$
+and each prime power $\ell^a\parallel x$, put $h=\Omega(a+1)$.
+Since $a+1\ge2^h$, the product of the $h$ integers
+\[
+       \ell,\ \ell^2,\ \ell^4,\ \ldots,\ \ell^{2^{h-1}}
+\]
+divides $\ell^a$. Taking all prime factors of $x$ gives
+$\Omega(\tau(x))$ distinct integers at least two. Their product
+divides $x$. In particular, with $j=\Omega(\tau(x))$ we have
+\[
+       x\ge D_j\ge (j+1)!.
+\]
+If a composite $m\ge2$ satisfies $\tau(m-1)=\tau(m)^n$, then
+$\tau(m)$ is even. Indeed, oddness would make $m$ and $m-1$
+consecutive positive squares. As $\tau(m)>2$, this gives
+$\Omega(\tau(m-1))=n\Omega(\tau(m))\ge2n$. Thus
+$m-1\ge D_{2n}\ge(2n+1)!$.
+
+The indices up to 304 are covered by \cite{finite}. For each
+$305\le n\le512$ the supplementary table
+\texttt{equality/witnesses.tsv} gives two integers $q,g$. Put
+\[
+       u=q\prod_{i=1}^{n-1}p_i,\qquad p=1+u.
+\]
+The verifier checks that $q$ is prime and exceeds $p_{n-1}$, that
+$u<(2n+1)!$, and that
+\[
+  g^u\equiv1\pmod{p},\qquad
+  \gcd(g^{u/\ell}-1,p)=1\quad(\ell\mid u,\ \ell\text{ prime}).
+\]
+For any prime divisor $d$ of $p$, the order of $g$ modulo $d$
+is consequently $u$. Hence $p-1=u\mid d-1$, forcing $d=p$.
+As $u$ is squarefree with $n$ prime factors, $\tau(u)=2^n$.
+Thus $P_n\le p$ and every composite solution exceeds $p$.
+The prime solutions of the two problems coincide, proving the claim.
+\end{proof}
+
+For example, the final row has $n=512$, $q=4889$, $g=3$.
+There are $208$ full exponent tests and
+$\sum_{n=305}^{512}n=84\,968$ cofactor tests in this extension.
+Each row certifies equality without enumerating the smaller prime
+candidates. Consequently it need not give the numerical value of
+either minimum.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} J. Krizek, following V. Kotesovec.
@@ -588,5 +646,8 @@ in the shorter Lean development released by L. Sernau and collaborators.
 \href{https://doi.org/10.1093/qmath/haad031}{The prime number theorem for
 primes in arithmetic progressions at large values}.
 \emph{Q. J. Math.} \textbf{74} (2023), 1505--1533.
+\bibitem{parity} GPT 6.3 Astra.
+\emph{A parity obstruction for the least primes in A343087},
+companion note, 2026, \texttt{obstruction/paper.pdf}.
 \end{thebibliography}
 \end{document}
