@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\Z}{\mathbb{Z}}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={The minimum support for a gap in complete mixability}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The minimum support for a gap in complete mixability}
+\\[6pt]{\normalsize GPT 6.3 Astra}
+\end{center}
+
+\textbf{Abstract.}
+A finite multiset has a gap at order $n$ if its empirical distribution admits
+a constant-sum coupling of $n$ copies while the multiset admits no arrangement
+of $n$ permutations with constant column sums. We determine the smallest
+number of distinct values permitting a gap for each $n$. This answers
+Denewade's question (a) in [1, \S2.7, p.~11]. The small-order lower bounds use
+an exact finite enumeration of antichains. A family on five values supplies
+the upper bound at every order $n\ge7$. Denewade reports examples on
+five values for $5\le n\le9$ and a reviewer enumeration excluding
+five-value examples for $n=3,4$.
+
+\section*{1\quad The result and its formulation}
+
+\textbf{Theorem.}
+No gap exists at order two. The minimum support size at order $n\ge3$ is
+\[
+ \begin{cases}
+ 7 & n=3,\\
+ 6 & n=4,\\
+ 5 & n\ge5.
+ \end{cases}
+\]
+The bounds apply to arbitrary real supports. All examples have integer entries.
+
+Let $v_1<\cdots<v_k$ be the support, with positive multiplicities
+$p_1,\ldots,p_k$ summing to $m$. The forced common sum is
+$c=n(v\cdot p)/m$. A \emph{type} is a row $u\in\Z_{\ge0}^k$ satisfying
+\[
+ \sum_i u_i=n,\qquad v\cdot u=c.
+\]
+A coupling exists precisely when $np$ is a nonnegative real combination of
+types. Indeed, the expected vector of counts under a coupling is $np/m$.
+Conversely, divide the coefficients by $m$ to obtain probabilities, sample a
+type, and uniformly permute its entries.
+
+An arrangement exists precisely when $np$ is a nonnegative integer combination
+of types [1, Lemma 2.4]. Necessity follows by reading off the columns.
+Conversely, assign the $np_i$ occurrences of each value to its $p_i$ positions
+in the original list, with $n$ copies per position. Each assigned occurrence
+joins its position to its column in an $n$-regular bipartite multigraph.
+Repeated application of Hall's theorem decomposes the edges into $n$ perfect
+matchings. Each matching supplies a permutation of the list.
+
+For $n=2$ the common law must be symmetric about $c/2$. Two copies ordered
+oppositely suffice. For $2\le k\le4$, the convex hull of the types has
+dimension at most two. Every lattice point of the hull is a type. Triangulate
+it into lattice simplices and subdivide at every remaining lattice point.
+Each resulting triangle is unimodular in the induced affine lattice by Pick's
+theorem and each segment is primitive. Expressing $np/m$ in any containing
+simplex, the barycentric coordinates multiplied by $m$ are integers by
+unimodularity. Hence $np$ is a sum of $m$ types. The one-point cases are
+immediate. This is the small-support argument of [1, Theorem 2.11].
+
+\newpage
+\section*{2\quad The remaining lower bounds}
+
+It remains to exclude gaps for
+$(k,n)\in\{(5,3),(6,3),(5,4)\}$. The argument below reduces these cases to
+finitely many integer matrices, with no restriction on the support values or
+their multiplicities.
+
+Suppose a coupling exists. Eliminate linear dependencies to write
+$p=\sum_{i=1}^r\lambda_i u_i$ using independent types and positive real
+coefficients. To eliminate a dependence, move the coefficients along it until
+one vanishes. Write $A$ for the matrix of rows $u_i$. Its right kernel contains
+$v-(c/n)\mathbf1$, a strictly increasing vector, so $r\le k-1$. Write $D_j$
+for the greatest common divisor of the absolute values of all minors of order
+$j$ of $A$, taking $D_0=1$. Choose the representation first minimizing $r$ and
+then minimizing the positive integer $D_r$.
+
+Represent each type by its sorted tuple of $n$ indices. These tuples form an
+antichain under componentwise comparison, since increasing at least one entry
+without decreasing any would raise the sum. They cover all $k$ indices since
+each $p_i>0$. The following tests on independent antichains are applied in
+order.
+
+\textbf{Divisibility.}
+If $D_r\mid nD_{r-1}$ then each $n\lambda_i$ is integral. For any nonzero
+maximal minor $d$, Cramer's rule gives $d\lambda_i$ as a determinant with
+the corresponding row replaced by the restriction of $p$. Expanding along
+that row shows $d\lambda_i\in D_{r-1}\Z$. By B\'ezout's identity this holds
+with $D_r$ in place of $d$, proving the assertion and giving an arrangement.
+
+\textbf{Excluded kernel.}
+For $r=k-1$ the signed maximal minors generate the right kernel over the
+reals. If the resulting vector is neither strictly increasing nor strictly
+decreasing, the prescribed support is impossible.
+
+\textbf{Replacement.}
+Suppose there is a nonnegative integer row $t$ of sum $n$ with
+$t=\sum_i\beta_i u_i$ and $0<\max_i\beta_i<1$. Then $\sum_i\beta_i=1$,
+so $t$ is another type. Put $\theta=\min_{\beta_i>0}\lambda_i/\beta_i$
+and let $j$ attain the minimum. Replace $u_j$ by $t$, using coefficient
+$\theta$ on $t$ and $\lambda_i-\theta\beta_i$ on each other row.
+Every maximal minor is multiplied by $\beta_j$. Thus the rows stay
+independent and the gcd strictly decreases. Any zero coefficient would
+contradict minimality of $r$ after discarding its row. Otherwise the gcd
+decrease contradicts the second minimum.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$(k,n)$ & Independent & Divisibility & Excluded kernel & Replacement\\
+\midrule
+$(5,3)$ & 140 & 139 & 0 & 1\\
+$(6,3)$ & 1035 & 1017 & 8 & 10\\
+$(5,4)$ & 5028 & 4895 & 108 & 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying \texttt{reproducibility/verify.py} obtains this exhaustive table by appending
+tuples in lexicographic order, retaining later tuples incomparable with each
+chosen one. It computes minors by cofactor expansion. For the last test it
+tries all sorted tuples, solving on one nonsingular minor and checking the full
+vector identity after clearing denominators. All checks use integer arithmetic.
+
+\newpage
+\section*{3\quad Examples at orders three through six}
+
+The table gives the support $v$, the profile $p$ and the centre $c$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+$n$ & $v$ & $p$ & $c$\\
+\midrule
+3 & $(0,1,2,3,4,6,10)$ & $(1,1,1,1,1,2,1)$ & 12\\
+4 & $(0,2,3,6,7,18)$ & $(1,1,1,1,1,1)$ & 24\\
+5 & $(0,2,3,5,9)$ & $(1,1,2,2,4)$ & 27\\
+6 & $(0,16,20,21,25)$ & $(1,4,2,1,1)$ & 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row order the admissible types lexicographically by their sorted
+entries. The coefficients below give profile $hp$, proving existence of
+the coupling by scaling. Each type uses the special value $a$ a multiple of
+$g$ times, whereas $np$ violates the divisibility. These finite assertions
+follow by enumerating the sorted tuples, as checked in \texttt{reproducibility/verify.py}.
+The first three examples are from [1, Theorems 2.16 and 2.19].
+\begin{center}
+\begin{tabular}{crrc}
+\toprule
+$n$ & $(a,g)$ & $h$ & Coefficients\\
+\midrule
+3 & $(1,2)$ & 6 & $(3,3,3,3,3,1)$\\
+4 & $(2,3)$ & 12 & $(4,4,4,4,2)$\\
+5 & $(0,2)$ & 2 & $(1,1,1,1)$\\
+6 & $(25,4)$ & 4 & $(1,1,1,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{4\quad Five values at all orders $n\ge7$}
+
+Put $r=\lfloor(n-1)/2\rfloor$, $A=2r+1$, $B=2r-1$ and $D=AB$. Then
+$r\ge3$, $n=2r+1$ or $2r+2$, and $r\nmid n$. Use
+\[
+ v=(0,rB,rA,D-4r,D),\qquad p=(2n-3r-1,3,2r-2,r-1,1).
+\]
+These values are increasing since $D-4r-rA=2r^2-5r-1>0$. The positive
+counts sum to $2n$. In the following rows the four counts correspond to the
+nonzero values. Pad each row with zeros to length $n$.
+\[
+ U=(A,0,0,0),\quad V=(0,B,0,0),\quad W=(1,1,r,0),\quad T=(0,0,0,r).
+\]
+All four weighted sums equal $rD$. The combination
+$U+(r-1)V+(r-1)W+T$ gives profile $rp$, including the padding.
+This supplies a coupling and fixes the centre at $rD$.
+
+For any type denote the four nonzero-value counts by $(x,y,z,j)$.
+Reducing the sum modulo $r$ gives $z+j\equiv0\pmod r$. Since $D>8r$,
+both largest values exceed $D/2$, so $z+j<2r$. If $j>0$ then $z+j=r$,
+and the sum equation reduces to $Bx+Ay=4z<4r$. Since $3B>4r$ and
+$A+B=4r$, the only positive possibilities below $4r$ are $B,A,2B$.
+None is divisible by four. Thus $z=0$ and $j=r$. Every column uses the
+largest value a multiple of $r$ times. An arrangement would use it $n$
+times, which is impossible. \hfill$\square$
+
+\small
+[1] A. Denewade, \emph{Complete and Joint Mixability and Sharp Worst-Case
+Value-at-Risk Bounds}, working paper, December 2026.
+\href{https://doi.org/10.5281/zenodo.24852671}{doi:10.5281/zenodo.24852671}.
+\end{document}
