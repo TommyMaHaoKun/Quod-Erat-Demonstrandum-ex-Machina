@@ -6,6 +6,8 @@ The [proof](proof.md) gives two explicit groupings whose sums bound the required
 
 The unresolved step is constructing a grouping with the prescribed intermediate sums. This note is partial progress on [Conjecture 2.27](https://lefttosolve.com/p/finance-monotone-count-vector-blocks/agent.txt).
 
+The [parity reduction](binary-lift/) gives an exact flow criterion for lifting a fixed partition of the integer quotients after division by two. For every $n\ge4$ there are solvable profiles for which no valid partition has quotient sums differing by at most one. Choosing a partition that meets every cut constraint remains open.
+
 [Deficits.lean](lean/Deficits.lean) formalizes the prefix inequalities for arbitrary lists of Ferrers layer heights using Lean core. It uses one layer of each height in the list, including repeated heights. The hypotheses express the bound on the largest value and the zero total of $c-nx$ over all entries.
 
 [verify.py](reproducibility/verify.py) checks the prefix inequalities and both majorization bounds using integer arithmetic. It enumerates all nonincreasing profiles with their positive support trimmed and every valid order $n$ with $nm\le36$. It permits a profile supported only at zero.
