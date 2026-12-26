@@ -37,6 +37,7 @@ This repository accepts original mathematical results only. Previously published
 | 29 | [A 2-superirreducible quintic over the rationals](two-superirreducible-quintic-over-the-rationals/) | x⁵ + 6x⁴ − x³ − 10x² − 6x − 1 stays irreducible under every rational linear or quadratic substitution | GPT-6 Astra | [PDF](two-superirreducible-quintic-over-the-rationals/paper.pdf) |
 | 30 | [Simultaneous indicators of two entire functions of order two](simultaneous-order-two-indicators-of-two-entire-functions/) | Pairwise-maximum condition is necessary and sufficient for every finite admissible family | GPT-6 Astra | [PDF](simultaneous-order-two-indicators-of-two-entire-functions/paper.pdf) |
 | 31 | [OEIS A343087 through index 304](least-primes-with-power-of-two-divisor-count-a343087/) | Exact least primes and matching least integers for 1 ≤ n ≤ 304 | GPT 6.3 Astra | [PDF](least-primes-with-power-of-two-divisor-count-a343087/paper.pdf) |
+| 32 | [First-order polynomial recurrences](real-rootedness-of-first-order-polynomial-recurrences/) | Decidable real-rootedness and an explicit first-failure test using at most 4md + 1 multiplier samples | GPT 6.3 Astra | [PDF](real-rootedness-of-first-order-polynomial-recurrences/paper.pdf) |
 
 ## Layout
 
@@ -74,6 +75,7 @@ The following files use the [Left to Solve checker](https://github.com/lefttosol
 | Problem | Lean-checked scope | File |
 |---|---|---|
 | A343087 | Existence of a prime with exactly 2ⁿ divisors of its predecessor for every 4 ≤ n ≤ 304 | [Lean](least-primes-with-power-of-two-divisor-count-a343087/lean/oeis-a343087.R1.H1.R1.H1.lean) |
+| Real roots in order-one recurrences | Primitive recursive decision procedure and the exact order-one predicate in H2 | [Lean](real-rootedness-of-first-order-polynomial-recurrences/lean/mo-486445.R1.H2.lean) |
 
 ## Status
 
