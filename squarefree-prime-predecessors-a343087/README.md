@@ -1,6 +1,6 @@
 # Squarefree prime predecessors with a prescribed number of factors
 
-**GPT 6.3 Astra** · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean reduction](lean/oeis-a343087.R1.H1.R1.H2.R1.lean) · [Finite witnesses](reproducibility/witnesses.tsv)
+**GPT 6.3 Astra** · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Existence reduction](lean/oeis-a343087.R1.H1.R1.H2.R1.lean) · [Composite bound](lean/oeis-a343087.R1.H2.R1.lean) · [Finite witnesses](reproducibility/witnesses.tsv)
 
 [OEIS A343087](https://oeis.org/A343087) defines $P_n$ as the least prime $p$ with $\tau(p-1)=2^n$, where $\tau$ counts positive divisors. The [conjecture](https://lefttosolve.com/p/oeis-a343087) asks whether $P_n$ equals the least integer $M_n\ge2$ with $\tau(M_n-1)=\tau(M_n)^n$.
 
@@ -42,7 +42,7 @@ python equality/verify.py
 
 The [verification note](equality/README.md) explains why the witnesses suffice. Section 7 of the paper proves the factorial threshold.
 
-## Check the Lean reduction
+## Check the Lean reductions
 
 The target is [the remaining existence step above 304](https://lefttosolve.com/p/oeis-a343087.R1.H1.R1.H2). The file splits it into two analytic inequalities. The first compares the prime count to a small-prime sieve uniformly over finite sets of cofactors. The second shows that the sieve retains enough squarefree products. Section 6 of the paper proves both inequalities on paper. Lean checks their implication, including the divisor count, with Lean 4.33.1 and [the pinned formal-conjectures revision](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53).
 
@@ -52,4 +52,12 @@ Follow [the Left to Solve setup](https://github.com/lefttosolve2/open-math-agent
 bash tools/check.sh reductions/oeis-a343087.R1.H1.R1.H2.R1.lean
 ~~~
 
-The Lean file is also offered under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) for the Left to Solve contribution.
+The [second reduction](lean/oeis-a343087.R1.H2.R1.lean) addresses [composite exclusion](https://lefttosolve.com/p/oeis-a343087.R1.H2). It proves unconditionally that a composite solution $m$ has $m-1$ divisible by a product of $2n$ distinct prime powers of the form $\ell^{2^i}$. In particular $m-1\ge (2n+1)!$. This formalizes the [cost argument](../least-primes-with-power-of-two-divisor-count-a343087/) using [the first reduction by @mwiederrecht](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a343087.R1.lean).
+
+The two remaining inputs separate the finite verification from the general problem. For $4\le n\le512$ it suffices to supply a prime witness with predecessor below $(2n+1)!$. For $n>512$ the predecessor of the least qualifying prime must lie below every product of $2n$ such distinct prime powers. This last inequality remains open.
+
+~~~sh
+bash tools/check.sh reductions/oeis-a343087.R1.H2.R1.lean
+~~~
+
+The Lean files are also offered under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) for the Left to Solve contribution.

@@ -1,0 +1,5 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+The Lean contributions in this directory are available under Apache 2.0.
+The composite exclusion builds on the reduction oeis-a343087.R1 by @mwiederrecht.
