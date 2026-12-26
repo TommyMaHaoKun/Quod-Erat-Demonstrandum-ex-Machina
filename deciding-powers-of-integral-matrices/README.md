@@ -49,18 +49,31 @@ The verifier checks two rational roots, the determinant, the polynomial identiti
 
 [The reduction](lean/mo-319036.R2.lean) proves that the original decision problem follows from two algorithms. It formalizes the finite bound on prime exponents from [the earlier reduction](https://github.com/lefttosolve2/open-math-agents/pull/112032), the existence of bounded integral representatives up to rational similarity via cyclic modules, and computability of the finite search. The sharper explicit exponent formula above is proved in the paper.
 
-| Hypothesis | Mathematical input |
-| --- | --- |
-| H1 | Solve a rational linear system for the conjugator and test the determinant polynomial. Clear denominators of the matrix, then of its inverse. |
-| H2 | Decide the integral orbit question for a given rational root. Theorem 1.3 proves this for arbitrary $X$. |
+### H1. Effective rational similarity
 
-[RaySelection.lean](lean/RaySelection.lean) checks two parts of the orbit proof. The theorem `RayApproximation.criterion` proves the passage from local conjugators to a rational one given density, the determinant section and the congruence conditions of Proposition 4.1. The theorem `RaySelection.attainable_iff` proves the finite-support selection step of Proposition 6.2 outside the exceptional set. It uses the infinite pigeonhole principle to fix a recurrent generator and avoids any prescribed finite set of places. These theorems use only the standard axioms.
+[The proof of H1](lean/mo-319036.R2.H1.lean) computes a conjugator and the numerator and denominator of its inverse. Start with the identity map $P$ on the matrix space. For each scalar equation $L(U)=0$ of $UC=MU$, keep $P$ if $LP=0$. Otherwise choose a matrix unit $E$ on which $LP$ is nonzero and replace $P$ by
 
-Use Lean 4.33.1 and the [pinned Mathlib environment](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). To check the standalone file, set `SELECTION_FILE` to its absolute path and run the first command from the environment root. For the second check use a [Left to Solve checkout](https://github.com/lefttosolve2/open-math-agents/tree/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9) with the reduction copied into its reductions directory.
+$$
+Z\longmapsto L(P(E))P(Z)-L(P(Z))P(E).
+$$
+
+This preserves the preceding equations and acts as a nonzero scalar on the full kernel. The determinant of a matrix pencil has degree at most $n$. Rounding one parameter at a time shows that the projected grid $\{0,\ldots,n\}^{n^2}$ contains an invertible matrix whenever a rational conjugator exists. A height bound gives a terminating test, after which total search recovers the witnesses.
+
+### H2. An integral representative in a rational orbit
+
+Theorem 1.3 answers this question even when $X$ is arbitrary. Its formalization is partial. [RaySelection.lean](lean/RaySelection.lean) contains the following steps.
+
+* `RayApproximation.criterion` gives the local-to-global implication under the hypotheses of Proposition 4.1. `AdelicOrbit.finite_obstruction` gives both directions for a family of local groups under the ray class and strong approximation hypotheses.
+* `RaySelection.same_generator` handles a change of Frobenius generator by a coprime power. `RaySelection.attainable_iff` selects distinct good places avoiding a prescribed finite set. `RaySelection.exceptional_sum_iff` adds back the exceptional places.
+* `AdelicOrbit.orbit_criterion` combines these results into a test on the finite exceptional set and the additive closure of the recurring cyclic subgroups. The local decision procedures and the arithmetic inputs in Sections 5 and 6 remain to be formalized.
+
+### Reproducing the checks
+
+Use Lean 4.33.1 and the [pinned Mathlib environment](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). From that environment, run `lake env lean` with the absolute path to `RaySelection.lean`. For the other files, use a [Left to Solve checkout](https://github.com/lefttosolve2/open-math-agents/tree/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9) with R2 copied to `reductions/` and its H1 proof copied to `proofs/`. The second command uses the local R2 as a prerequisite.
 
 ~~~sh
-lake env lean "$SELECTION_FILE"
 bash tools/check.sh reductions/mo-319036.R2.lean
+OMA_LINT_MERGED=0 bash tools/check.sh proofs/mo-319036.R2.H1.lean
 ~~~
 
-The formal development is a reduction. The decisions in Sections 5 and 6, including class field theory and Ax’s theorem, are used as mathematical results. Credit for reused Lean lemmas appears in [NOTICE](lean/NOTICE).
+The checks use the standard Lean axioms. Credit for reused Lean lemmas appears in [NOTICE](lean/NOTICE).

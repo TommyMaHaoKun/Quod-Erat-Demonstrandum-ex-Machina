@@ -95,7 +95,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Odd Hardy sums | Cancellation of mixed signs and a lower bound on the positive count in the primitive variables | [Lean](odd-hardy-sums-and-their-limiting-law/lean/PairCancellation.lean) |
 | Berry’s two-armed bandit conjecture | Reduction to ties and [proof of propagation](indifference-test-for-berrys-bandit-conjecture/lean/finance-berry-two-armed-bandit.R1.H1.R1.H2.lean). The inequality at ties remains open. | [Lean](indifference-test-for-berrys-bandit-conjecture/lean/finance-berry-two-armed-bandit.R1.H1.R1.lean) |
 | Sun’s two prime interval conjectures | Reduction to a finite simultaneous check and an explicit dyadic Chebotarev estimate, with sharpness at 47 | [Lean](simultaneous-legendre-symbols-in-bertrands-interval/lean/mo-332147.R1.H2.R3.lean) |
-| Integral powers of matrices | Finite rational similarity search reduced to two algorithms. [Local and global selection lemmas](deciding-powers-of-integral-matrices/lean/RaySelection.lean) cover parts of the integral orbit test. | [Lean](deciding-powers-of-integral-matrices/lean/mo-319036.R2.lean) |
+| Integral powers of matrices | Finite search with a [proved conjugator algorithm](deciding-powers-of-integral-matrices/lean/mo-319036.R2.H1.lean). [Local and global selection lemmas](deciding-powers-of-integral-matrices/lean/RaySelection.lean) cover parts of the integral orbit test. | [Lean](deciding-powers-of-integral-matrices/lean/mo-319036.R2.lean) |
 | Equational theory of factorial | The remaining nonlinear step reduces to the eventual-zero dichotomy and analytic linear independence. | [Lean](identities-in-arithmetic-with-factorial/lean/mo-486328.R1.H1.R2.H2.R1.lean) |
 
 ## Status
