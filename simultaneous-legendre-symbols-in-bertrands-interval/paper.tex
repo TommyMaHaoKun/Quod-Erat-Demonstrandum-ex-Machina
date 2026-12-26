@@ -20,7 +20,7 @@
 For every $n\ge48$ and every pair of signs $a,b$, there is a prime
 $n<p<2n$ with $(-n/p)=a$ and $(2n/p)=b$, subject only to $b=1$ when
 $2n$ is a square. The threshold $48$ is sharp. We determine all missing
-pairs down to $n=6$, settling two conjectures of Zhi-Wei Sun. For
+pairs down to $n=6$, giving a joint strengthening of two conjectures of Zhi-Wei Sun. For
 $n\ge2^{20}$ we obtain at least $n/(16\log n)$ primes per admissible
 pair using an explicit Chebotarev estimate and the external Lean proof
 of the generalized Riemann hypothesis for Dirichlet $L$-functions.
@@ -178,6 +178,14 @@ Consequently
 \]
 as claimed.
 
+\paragraph{Earlier work on the separate signs.}
+Section A1 of a November 2026 research note \cite{sketch} outlines
+a proof of the individual assertions using three weighted character
+sums and reports a numerical check through $10^7$. The note labels
+the work incomplete. Here a single Frobenius class prescribes both
+signs at once. This gives the optimal joint threshold and the
+quantitative lower bound for each pair.
+
 \clearpage
 \section{Finite check}
 
@@ -229,6 +237,9 @@ and the latter finite test are its two explicit hypotheses.
 \bibitem{sun} Z.-W. Sun.
 \href{https://mathoverflow.net/questions/332147}{Primes $p\in(n,2n)$ with
 $(-n/p)=-1$}, MathOverflow question 332147, May 2019.
+\bibitem{sketch} \texttt{senamakel/conjectures-lean}.
+\href{https://github.com/senamakel/conjectures-lean/blob/6c781d652701ed111cd774803fca1bd4d2c28433/docs/atlas/sweeps/2026-11-26/w3-small-prime-mod-p.md}{Small primes with a multiplicative property mod $p$},
+Section A1, 26 November 2026.
 \bibitem{gm} L. Greni\'e and G. Molteni.
 \href{https://doi.org/10.1016/j.jnt.2018.12.005}{An explicit Chebotarev
 density theorem under GRH}, \emph{Journal of Number Theory} (2019).

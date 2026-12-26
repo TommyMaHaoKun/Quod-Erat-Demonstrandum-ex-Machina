@@ -15,6 +15,8 @@ $$
 
 subject only to a positive second sign when $2n$ is a square. The threshold is sharp. At $n=47$ the pair $(-1,+1)$ is absent. At $n=48$ the primes $53,59,61,67$ realize all four pairs. Each allowed pair occurs at least $n/(16\log n)$ times for $n\ge 2^{20}$.
 
+A [research note from 26 November 2026, §A1](https://github.com/senamakel/conjectures-lean/blob/6c781d652701ed111cd774803fca1bd4d2c28433/docs/atlas/sweeps/2026-11-26/w3-small-prime-mod-p.md) sketches a weighted character-sum argument for the separate assertions and reports a scan through ten million. The result here prescribes both signs together, identifies the last exceptional interval, and bounds how often each pair occurs.
+
 ## Mathematical inputs
 
 The two symbols determine a Frobenius element of $\mathbb Q(\sqrt{-n},\sqrt{2n})$. The field has degree at most four and absolute discriminant at most $1024n^2$. [Grenié and Molteni, Corollary 1.2](https://arxiv.org/abs/1709.07609v3) gives an explicit prime-counting estimate at both endpoints.
