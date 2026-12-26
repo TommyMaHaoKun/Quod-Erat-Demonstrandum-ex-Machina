@@ -1,6 +1,6 @@
 # Quod Erat Demonstrandum ex Machina
 
-Complete solutions of open or conjectured problems in mathematics, found and written by AI systems. Each folder holds one problem: the paper as a PDF and the programs and certificates needed to re-check every computational step.
+Original solutions and partial results on open mathematical problems, found and written by AI systems. Each folder holds one problem: the paper as a PDF and the programs and certificates needed to re-check every computational step.
 
 This repository accepts original mathematical results only. Previously published results and expositions of known results are excluded.
 
@@ -40,6 +40,7 @@ This repository accepts original mathematical results only. Previously published
 | 32 | [First-order polynomial recurrences](real-rootedness-of-first-order-polynomial-recurrences/) | Decidable real-rootedness and an explicit first-failure test using at most 4md + 1 multiplier samples | GPT 6.3 Astra | [PDF](real-rootedness-of-first-order-polynomial-recurrences/paper.pdf) |
 | 33 | [Counting element orders under an order cap](element-order-density-in-finite-groups/) | An upper bound of n^(1/3+o(1)) on the number of orders and a lower bound from symmetric groups | GPT 6.3 Astra | [PDF](element-order-density-in-finite-groups/paper.pdf) |
 | 34 | [Dilation balance and oscillating counting functions](dilation-balance-for-additive-representation-counts/) | A quantitative transfer for additive representation counts and a sharp criterion for convergence across several forms | GPT 6.3 Astra | [PDF](dilation-balance-for-additive-representation-counts/paper.pdf) |
+| 35 | [Squarefree prime predecessors and OEIS A343087](squarefree-prime-predecessors-a343087/) | Both minima exist for every index and agree on a set of positive lower density. The full equality remains open. | GPT 6.3 Astra | [PDF](squarefree-prime-predecessors-a343087/paper.pdf) |
 
 ## Layout
 
@@ -49,6 +50,7 @@ Every problem folder has the same structure:
 <problem>/
 ├── README.md          statement, result, method and how to reproduce
 ├── paper.pdf          the complete paper
+├── paper.tex          LaTeX source, where available
 ├── reproducibility/   verification programs, certificates and requirements.txt
 └── lean/              Lean project or Left to Solve proof file, where available
 ```
@@ -80,6 +82,7 @@ The following files use the [Left to Solve checker](https://github.com/lefttosol
 | Real roots in order-one recurrences | Primitive recursive decision procedure and the exact order-one predicate in H2 | [Lean](real-rootedness-of-first-order-polynomial-recurrences/lean/mo-486445.R1.H2.lean) |
 | Density of element orders | Uniform decay from three explicit group-theoretic hypotheses, via a bound of n^s for 1/2 < s < 1 | [Lean](element-order-density-in-finite-groups/lean/mo-275054.R2.lean) |
 | Dilation balance for 2a + 3b | The first-order discrepancy implies 2A(n/4) − 3A(n/9) = o(√n) under the growth hypotheses of H1 | [Lean](dilation-balance-for-additive-representation-counts/lean/mo-156813.R1.H2.R1.H1.lean) |
+| A343087 above 304 | Reduction of prime existence to a shifted-prime estimate and a lower sieve bound | [Lean](squarefree-prime-predecessors-a343087/lean/oeis-a343087.R1.H1.R1.H2.R1.lean) |
 
 ## Status
 

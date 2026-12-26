@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ctwo}{\mathfrak C_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\li}{li}
+\title{Squarefree prime predecessors with a prescribed number of factors}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed integer $n\ge282$, the number of primes $x<p\le 2x$ for
+which $p-1$ is squarefree with exactly $n$ prime factors has order
+$x(\log\log x)^{n-2}/(\log x)^2$. The lower bound uses the
+shifted-prime comparison in Hughes's December 2026 preprint. We make
+the number of selected prime intervals explicit and combine the result
+with finite certificates to prove that OEIS A343087 is defined at every
+positive index. We also obtain $\log\log P_n=o(n)$ for its least prime $P_n$.
+By a separate argument using primes in arithmetic progressions, we show
+that the conjectured equality of minima holds on a set of positive lower
+density, with gaps $O(\sqrt{\log\log n})$.
+\end{abstract}
+
+\section{The two questions}
+
+Write $\omega(m)$ for the number of distinct prime factors of $m$
+and $\tau(m)$ for its number of positive divisors. Define
+\[
+ P_n=\min\{p\text{ prime}:\tau(p-1)=2^n\},\qquad
+ M_n=\min\{m\ge2:\tau(m-1)=\tau(m)^n\}.
+\]
+The sequence A343087 \cite{oeis} lists $P_n$, starting at $n=1$,
+and asks whether $M_n=P_n$. Before comparing the minima one
+must show that the sets are nonempty.
+
+\begin{theorem}\label{thm:main}
+For each fixed integer $n\ge282$,
+\[
+ N_n(x):=\#\{x<p\le 2x:p\text{ prime},\ p-1\text{ squarefree},\
+             \omega(p-1)=n\}
+ \asymp_n \frac{x(\log\log x)^{n-2}}{(\log x)^2}
+ \qquad(x\to\infty).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:exist}
+For every positive integer $n$ there is a prime $p$ with
+$\tau(p-1)=2^n$. Both minima exist and $M_n\le P_n$.
+\end{corollary}
+\begin{proof}
+For $n\ge282$, use Theorem~\ref{thm:main} and multiply the two
+divisor choices at each prime. For $n=1,2,3$ use $3,7,31$. For
+$4\le n\le281$ use the Lucas certificates in \cite{finite}. These
+certificates construct squarefree predecessors directly. The final
+assertion follows by well-ordering and $\tau(p)=2$.
+\end{proof}
+
+\section{How many prime intervals are needed?}
+
+All logarithms are natural unless a base is indicated. Put
+\[
+ L=\log x,\quad K=280,\quad \theta=\tfrac15,\quad
+ \kappa=\tfrac16,\quad t=(\log_2 x)^{1/6},\quad
+ w_i=16^{i-1}t\log 2,
+ \qquad \log_2 x=\frac{\log x}{\log 2}.
+\]
+Use the intervals $\mathcal P_i=\{p\text{ prime}:e^{w_i}<p\le e^{2w_i}\}$
+for $1\le i\le J$, where $J$ is the largest index with $2w_J\le L^\theta$.
+Then
+\[
+ J=\frac{\theta-\kappa}{\log16}\log L+O(1),\qquad
+ \sum_{p\in\mathcal P_i}\frac1p=\log 2+o(1)
+\]
+uniformly in $i$, by Mertens' theorem. For any $K$-element subset
+$T$ of $\{1,\ldots,J\}$, let $\A_T$ consist of all products of
+one prime from each $\mathcal P_i$ with $i\in T$. For $w\ge 2$ put
+\[
+ c_w=\prod_{\ell\le w}\frac{\ell}{\ell-1},\qquad
+ \Lambda_w(u)=c_w\ind_{\ell\nmid u\ {\rm for\ all\ primes}\ \ell\le w}.
+\]
+Here and below $\ell$ denotes a prime. Write $\Lambda$ for the
+von Mangoldt function.
+
+\begin{lemma}\label{lem:compare}
+There is an absolute constant $B_0$ such that for
+$L^{B_0}\le w\le \exp(L^{1-\kappa})$,
+\begin{equation}\label{eq:compare}
+ \sum_{h\ge 1}
+ \left|\sum_{\substack{a\in\A_T\\x<ah+1\le 2x}}
+                 (\Lambda-\Lambda_w)(ah+1)\right|
+       \ll xL^{-3/2}
+\end{equation}
+uniformly in $T$ and $w$ for all sufficiently large $x$.
+\end{lemma}
+
+\begin{proof}
+We specify the parameters of the \emph{prime} estimate in
+Hughes \cite[Theorems 12 and 36]{hughes}. In his notation take
+$c=2$, $\vartheta=\theta$, $\nu=-1$, $\xi=1$ and $A=3/2$.
+We have $\kappa<\theta$, $2\theta+3\kappa=9/10<1$ and
+$w_1=(\log 2)^{5/6}L^\kappa$, so the starting condition
+$C_\flat\log L\le w_1\le L^\kappa$ holds eventually for every
+fixed $C_\flat$. Since the printed theorem asserts the existence
+of $K_0$, we verify a numerical choice using its proof.
+
+For the bilinear estimate \cite[Theorem 28]{hughes} take
+$C=2$, $D_*=4$. On pp.~35--36 and in Remark~39 the requirements
+on $E_*,A_0,K_0$ are met by
+\[
+  E_*=21>2D_*+2C+8,\quad A_0=23>E_*+1,\quad
+  K_0=280\ge\frac{2E_*+2}{\kappa}=264 .
+\]
+In particular the moment parameter $R=\lceil L^{\theta+2\kappa}\rceil$
+and $J_{\rm amp}=\lfloor L^\kappa\rfloor$ give
+$R(J_{\rm amp}+1)^{-K_0}\ll L^{-2E_*-1}$.
+The subsequent major-arc estimates on pp.~36--38 allow enlargement
+of $C_\flat$ after these choices without increasing $K_0$.
+
+We check explicitly the loss from that bilinear estimate to the
+prime estimate. As in \cite[pp.~22--23]{hughes}, use the second
+part of (2.2) with leading coefficient one. For an arbitrary
+$|\gamma(h)|\le1$ the weight is
+\[
+ F(N)=\sum_{\substack{a\in\A_T\\ah=N}}\gamma(h).
+\]
+Since the $O(xL^{-3/2})$ estimate is uniform in $\gamma$, choosing
+the sign of the inner sum gives \eqref{eq:compare}.
+In the Type~I and model terms on those pages the conductor cutoff
+and the lower limit on $w$ depend on the desired accuracy and the
+fixed coefficient bounds. Lemmas~21--23 there require no lower bound
+on $K_0$. In particular one may take $B_0=2(3A+3C_2+3)$ with
+the fixed Type~I exponent $C_2$ of that argument, increasing it and
+$C_\flat$ if necessary. The number of intervals enters these terms
+only through fixed constants.
+
+For clarity we give the cutoff argument for the remaining term
+$T_3$ of Vaughan's identity. It has the form
+\[
+ \sum_{\substack{m,k>U\\x<mk\le2x}}
+ \mu(m)R_Z(m)\,c_U(k)R_Z(k)F(mk-1),
+ \quad U=x^{1/5},\quad Z=\exp(L^{1-\kappa}),
+\]
+where $R_Z$ indicates integers with no prime factor at most $Z$
+and $c_U(k)=\sum_{d\mid k,\ d>U}\Lambda(d)\le\log k$.
+Partition $m,k$ into dyadic intervals, retaining the cuts $m,k>U$.
+There are $O(L)$ pairs of intervals meeting $x<mk\le 2x$,
+as fixing one scale allows only a bounded number of opposite scales.
+For each pair the lower endpoints $M,N'$ satisfy
+$M,N'\ge U/2\ge x^{1/6}$ for large $x$ and $MN'\asymp x$.
+
+Let $u=\lfloor x\rfloor+1/2$ and $v=\lfloor 2x\rfloor+1/2$.
+For integer $j\asymp x$, truncated Fourier inversion gives
+\[
+ \ind_{x<j\le2x}=
+ \frac1{2\pi}\int_{-x}^x
+ \frac{v^{iy}-u^{iy}}{iy}\,j^{-iy}\,dy
+ +O\left(\frac1{|j-u|}+\frac1{|j-v|}\right).
+\]
+Indeed integration by parts in each tail gives
+$O(1/(x|\log(j/u)|))$ and the corresponding bound at $v$.
+The kernel has $L^1$ norm $O(L)$ by bounding it by
+$\min(\log(v/u),2/|y|)$. The total cutoff error per pair is
+$x^{o(1)}$ by $|F(j-1)|\le\tau(j-1)$, the at most $\tau(j)$
+factorizations of $j$, and the harmonic sum over half-integer
+distances. At each frequency, $\mu(m)R_Z(m)m^{-iy}$ with $m>U$
+is admissible in Theorem~28 by taking its smooth-part weight
+to be $\ind_{s=1}$. The second coefficient is supported on
+$Z$-sifted integers and has size at most $\log k\le L^2$.
+The frequency satisfies $|y|\le x$ and the defining relation is
+$mk-1=ah$. Thus the total Type~II contribution is
+$O(L^2 x L^{-4})+x^{o(1)}\ll xL^{-3/2}$.
+This verifies the claimed choice of $K_0$ for the prime estimate.
+\end{proof}
+
+\section{A lower bound and the squarefree condition}
+
+Fix $n\ge K+2$ and put $s=n-K-2$. For any $w$ with
+$\log w\asymp\log L$ let $\R_s$ be the products of $s$ distinct
+primes in $(w,\exp(w_1/2)]$, taking $\R_0=\{1\}$. Then
+\begin{equation}\label{eq:recip}
+ \sum_{r\in\R_s}\frac1r\sim\frac{(\kappa\log L)^s}{s!}.
+\end{equation}
+For $s>0$ the sum of reciprocals of the individual primes is
+$\log(w_1/2)-\log\log w+o(1)\sim\kappa\log L$. In its $s$-th
+power, tuples with a repeated prime contribute
+$O_s((\log L)^{s-2}\sum_{\ell>w}\ell^{-2})$ if $s\ge2$.
+Each remaining product occurs $s!$ times.
+
+\begin{lemma}\label{lem:sieve}
+Suppose $a\in\A_T$ and $r\in\R_s$. Put $Y=x/(2ar)$ and
+$\Ctwo=\prod_{\ell>2}(1-(\ell-1)^{-2})>0$. Then uniformly in
+$a,r,T$,
+\[
+ \sum_{\substack{q\ {\rm prime}\\ x<2arq+1\le2x}}
+       \Lambda_w(2arq+1)=(2\Ctwo+o(1))\frac{Y}{L}.
+\]
+\end{lemma}
+
+\begin{proof}
+The factors satisfy $ar\le\exp(KL^\theta+sw_1/2)=x^{o(1)}$.
+Thus $Y=x^{1-o(1)}$ and the interval for $q$ has length $Y$
+and endpoints $Y-1/(2ar)$ and $2Y-1/(2ar)$. Every odd prime
+$\ell\le w$ forbids precisely one reduced residue class of $q$,
+namely $-(2ar)^{-1}\bmod\ell$, because $a,r$ have all prime
+factors above $w$. The prime 2 forbids nothing.
+
+Here are details to justify the uniform sieve error. Use the two
+Bonferroni truncations of orders $2b$ and $2b+1$, with
+$b=\lceil\log L\rceil$. By the Chinese remainder theorem every
+intersection of forbidden classes is one reduced class modulo the
+product $d$ of the corresponding primes. These products are
+squarefree, distinct for distinct subsets, and satisfy
+\[
+ d\le w^{2b+1}=\exp(O((\log L)^2))\le Y^{1/3}
+\]
+for large $x$. Bombieri--Vinogradov in the maximal form
+\cite[Theorem 3.4]{ford}, applied at $2Y$ to both endpoints,
+replaces the count for each $d$ by the logarithmic-integral
+increment divided by $\varphi(d)$ with total absolute error
+$O(Y/L^4)$ in each truncation. The omitted terms of the resulting
+Euler product are bounded absolutely by
+\[
+ \sum_{j\ge2b+1}\frac1{j!}
+       \left(\sum_{2<\ell\le w}\frac1{\ell-1}\right)^j=o(L^{-3}),
+\]
+since the sum in parentheses is $O(\log\log L)$.
+The logarithmic-integral increment is $(1+o(1))Y/L$.
+Finally $c_w\ll\log w$ and
+\[
+ c_w\prod_{2<\ell\le w}\left(1-\frac1{\ell-1}\right)
+   =2\prod_{2<\ell\le w}\left(1-\frac1{(\ell-1)^2}\right)
+   \longrightarrow 2\Ctwo .
+\]
+This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the lower bound take $w=L^{B_0}$ with $B_0\ge1$ as in
+Lemma~\ref{lem:compare}, and for each $T$ restrict $h$ to numbers
+of the form $2rq$ with $r\in\R_s$ and $q>x^{2/3}$ prime.
+The restriction on $q$ is automatic in the interval of
+Lemma~\ref{lem:sieve}. Each such $h$ has only one representation,
+because $q$ is its largest prime factor. By
+\eqref{eq:compare}, Lemma~\ref{lem:sieve}, and \eqref{eq:recip},
+\begin{align*}
+ \sum_{\substack{a\in\A_T,\,r\in\R_s,\,q\ {\rm prime}\\
+                     x<2arq+1\le2x}}\Lambda(2arq+1)
+ &= (\Ctwo+o(1))\frac{x}{L}
+       \sum_{a\in\A_T}\frac1a\sum_{r\in\R_s}\frac1r+O(xL^{-3/2})\\
+ &\sim \Ctwo(\log 2)^K\,\frac{(\kappa\log L)^s}{s!}\frac{x}{L}.
+\end{align*}
+All estimates are uniform in $T$. There are $O(\sqrt{x}L)$ proper
+prime powers at most $2x$, each of weight at most $\log(2x)$.
+No multiplicity occurs, even across different $T$. Indeed in
+$2arq$ the prime 2, the factors of $r$, the primes in the selected
+intervals, and the final prime $q$ belong to disjoint size ranges.
+Their product is squarefree and has $1+s+K+1=n$ prime factors.
+Dividing by $L+O(1)$ and summing over the $\binom JK$ sets $T$
+therefore gives
+\[
+ N_n(x)\ \ge\
+ \left(
+  \frac{\Ctwo\,\kappa^s}{s!\,K!}
+  \left(\frac{(\theta-\kappa)\log 2}{\log16}\right)^K+o(1)
+ \right)\frac{x(\log L)^{n-2}}{L^2}.
+\]
+
+For the upper bound write $p-1=2dq$, with $q$ the largest prime
+factor. Then $\omega(d)=n-2$, $q\ge((x-1)/2)^{1/(n-1)}$ and
+$q\le x/d$. For each $d$ that occurs, $\log(x/d)\gg_n L$.
+The upper-bound sieve for the two forms $u,2du+1$
+\cite[Theorem 2.5]{ford} applies since the forms are primitive and
+admissible, with determinant parameter $2d$. The number of possible
+$q$ is
+\[
+ \ll \frac{x/d}{\log^2(x/d)}
+       \prod_{\ell\mid 2d}(1-1/\ell)^{-1}
+ \ll_n \frac{x}{dL^2},
+\]
+as $2d$ has $n-1$ distinct prime factors. Summing over squarefree
+$d$ and using $\sum_{\ell\le x}1/\ell\ll\log L$ proves the upper bound.
+\end{proof}
+
+
+\section{A range of growing factor counts}
+
+\begin{theorem}\label{thm:growing}
+For every fixed $C>0$, all sufficiently large $x$ have
+$N_n(x)>0$ simultaneously for $282\le n\le C\log\log x$.
+In particular,
+\[
+ \log\log P_n=o(n).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $\Delta=C\max(0,\log(2C/\kappa))$ and choose
+$A>1+\Delta$. This time apply \cite[Theorem 36]{hughes} directly
+at accuracy $xL^{-A}$, with its fixed number $K_C$ of intervals.
+Take the first $K_C$ bands and $w=L^{B}$ for a sufficiently large
+fixed $B$. Here $\A_T$ uses $K_C$ in place of $K$ and $\R_s$ uses this $w$. We may assume $K_C\ge1$ and $B\ge1$. The finitely many
+$n$ in our range with $n<K_C+2$ are covered by
+Theorem~\ref{thm:main}, so take $s=n-K_C-2\ge0$.
+
+Since $s\le C\log L$, we have
+$ar\le\exp(K_C L^\theta+s w_1/2)=x^{o(1)}$ uniformly.
+Lemma~\ref{lem:sieve} therefore still applies, since the proof
+depends on $a,r$ only through their product bound and the absence
+of small prime factors. Write $W=\sum_{w<\ell\le\exp(w_1/2)}1/\ell$.
+For large $x$, $W\ge(\kappa/2)\log L$. The repeated-prime fraction
+of $W^s$ is at most $\binom{s}{2}W^{-2}\sum_{\ell>w}\ell^{-2}=o(1)$
+uniformly. Thus
+\[
+ \sum_{r\in\R_s}\frac1r
+ \ \ge\ (1-o(1))\frac{W^s}{s!}
+ \ \ge\ (1-o(1))L^{-\Delta},
+\]
+where the last step uses $s!\le s^s$ for $s\ge1$ and is immediate
+at $s=0$. The model main term is $\gg_C xL^{-1-\Delta}$,
+which dominates $xL^{-A}$ and the sum over proper prime powers.
+The same disjoint ranges as before prove $N_n(x)>0$.
+Setting $x=\exp(\exp(n/C))$ gives
+$\limsup_{n\to\infty}(\log\log P_n)/n\le 1/C$.
+Let $C$ tend to infinity and use $P_n\ge3$.
+\end{proof}
+
+\section{Comparing the two minima on a set of positive density}
+
+The previous argument gives small prime witnesses on a double
+exponential scale. The next argument works directly below the
+threshold for composite solutions, at the cost of allowing a
+short interval of indices.
+
+\begin{theorem}\label{thm:dense}
+There are constants $c_1,c_2>0$ such that for every sufficiently
+large integer $N$,
+\[
+ \#\{n: |n-N|\le c_1\sqrt{\log\log N},\ P_n=M_n\}
+      \ \ge\ c_2\sqrt{\log\log N}.
+\]
+In particular the set of indices where the two minima agree has
+positive lower density.
+\end{theorem}
+
+\begin{proof}
+We give the argument independently of the shifted-prime comparison
+theorem. Its input on primes in progressions is the Dirichlet
+$L$-function theorem of Alp\"oge and Claude \cite{grh} in the
+standard prime-counting form \cite[Corollary 1.1, (2)]{lee}
+\begin{equation}\label{eq:grh}
+ \pi(X;m,1)=\frac{\li(X)}{\varphi(m)}
+             +O(\sqrt X\log^2 X),\qquad 3\le m\le X,\quad X\ge e^{10}.
+\end{equation}
+
+\paragraph{Size of the progression.}
+Let $p_i$ denote the $i$-th prime and $d_k=\prod_{i\le k}p_i$.
+Order the numbers $\ell^{2^j}$ for primes $\ell$ and integers $j\ge0$
+and write $D_r$ for the product of the first $r$.
+As in \cite{finite}, $m-1\ge D_{2n}$ for every composite solution
+$m$ of $\tau(m-1)=\tau(m)^n$. Indeed, $\tau(m)$ is even since
+$m,m-1$ cannot both be positive squares, so $\tau(m)\ge4$ is
+even and $\Omega(\tau(m))\ge2$, with $\Omega$ counting factors
+with multiplicity. For $u=\prod_\ell\ell^{e_\ell}$, put
+$b_\ell=\Omega(e_\ell+1)$. Then $e_\ell\ge2^{b_\ell}-1$, so
+$u\ge\prod_\ell\prod_{0\le j<b_\ell}\ell^{2^j}
+\ge D_{\Omega(\tau(u))}$. Apply this to $u=m-1$.
+
+For a large integer $k$ put
+\[
+ d=d_k,\qquad x=d^2 e^k,\qquad H=x/d,\qquad
+ y=\exp\big(k/(1000\log k)\big).
+\]
+The prime number theorem gives
+$\log d_k=k(\log k+\log\log k-1)+o(k)$ by summing
+$\log p_i=\log i+\log\log i+o(1)$ for $i\ge2$.
+Among the first $2k$ entries defining $D_{2k}$ there are
+$O(\sqrt{p_{2k}}\log\log p_{2k})$ nonprimes, each replacing a
+prime at most $p_{2k}$. Their effect on the logarithm is $o(k)$.
+Consequently
+\begin{equation}\label{eq:window}
+ \log(D_{2k}/d^2)=(2\log 2+o(1))k>k .
+\end{equation}
+Thus $x<D_{2k}$ and $p_k<y$ for large $k$.
+
+\paragraph{Many squarefree cofactors.}
+Let $\mathcal H$ be the set of squarefree positive integers $h$
+with no prime factor at most $y$ for which $p=dh+1$ is prime in
+$(x/2,x]$. We claim
+\begin{equation}\label{eq:lowerh}
+ |\mathcal H|\gg W_k,\qquad
+ W_k=\frac{H}{\log H\,\log y}\frac d{\varphi(d)} .
+\end{equation}
+First drop squarefreeness. Among the primes in the progression
+$1\bmod d$, the event $\ell\mid h$ for $\ell\le y$
+has local density
+$g(\ell)=\varphi(d)/\varphi(d\ell)$, equal to $1/\ell$
+for $\ell\mid d$ and $1/(\ell-1)$ otherwise.
+For squarefree $b$ supported on these primes the intersection
+is precisely the class $1\bmod db$, and
+$\varphi(d)/\varphi(db)=\prod_{\ell\mid b}g(\ell)$.
+By Mertens' theorem,
+\[
+ \prod_{\ell\le y}(1-g(\ell))\asymp\frac1{\log y},\qquad
+ \sum_{\ell\le y}g(\ell)\le2\log k
+\]
+eventually. For the product, all factors agree with $1-1/\ell$
+up to a subproduct of $\prod_{\ell>2}(1-(\ell-1)^{-2})$,
+since $2\mid d$.
+
+Use Bonferroni through the odd order $2\lceil10\log k\rceil+1$.
+The discarded main-term tail in the product is at most
+$\sum_{j\ge20\log k}(2\log k)^j/j!\ll k^{-10}$.
+Every $b$ is at most $y^{2\lceil10\log k\rceil+1}\le e^{k/30}$,
+and each occurs just once. Hence \eqref{eq:grh} applies at both
+endpoints and gives total error
+$O(e^{k/30}\sqrt{x}\log^2 x)=o(W_k)$ since $H/\sqrt{x}=e^{k/2}$.
+The main term is $\asymp W_k$. At most
+$H\sum_{\ell>y}\ell^{-2}=o(W_k)$ integers $h$ have a square factor
+from a prime exceeding $y$. This proves \eqref{eq:lowerh}.
+
+\paragraph{A uniform upper bound.}
+For $1\le a\le\sqrt H$, $2\le v\le H^{1/4}$ put $T=H/a$.
+The number of $b\le T$ with all prime factors above $v$ and
+$dab+1$ prime in $(x/2,x]$ is
+\begin{equation}\label{eq:upperh}
+ \ll\frac{T}{\log H\,\log v}\frac{da}{\varphi(da)} .
+\end{equation}
+Indeed, sieve the integers $b\le T$ at primes $\ell\le\sqrt T$.
+Exclude $0\bmod\ell$ if $\ell\le v$, and $-(da)^{-1}\bmod\ell$
+if $\ell\nmid da$. The two classes, when present, are distinct.
+As $2\mid d$ the local density is at most $\min(2/\ell,2/3)$.
+The upper sieve \cite[Theorem 2.4]{ford} applies uniformly by
+its condition $(\Omega_0)$ with dimension $2$ and $\delta=1/3$. Its
+remainder is bounded by
+$\sum_{j\le\sqrt T}2^{\omega(j)}\ll\sqrt T\log T$ by counting
+residue classes and using $2^{\omega(j)}\le\tau(j)$.
+The sieve product is at most
+\[
+ \prod_{\ell\le v}(1-1/\ell)
+ \prod_{\ell\le\sqrt T}(1-1/\ell)
+ \prod_{\ell\mid da}(1-1/\ell)^{-1}.
+\]
+Here $v\le\sqrt T$ and $\log T\ge\frac12\log H$. Mertens' theorem
+and absorption of the remainder give \eqref{eq:upperh}.
+
+\paragraph{Concentration and the number of distinct indices.}
+Fix a sufficiently large integer $u\ge5$, put $z=H^{1/u}$ and
+write $a(h)=\prod_{y<\ell\le z,\ \ell\mid h}\ell$. For large
+$k$ one has $y<z$. Applying \eqref{eq:upperh} with $a=\ell$ and
+$v=y$ gives
+\[
+ \sum_{h\in\mathcal H}\log a(h)
+ \ll W_k \sum_{y<\ell\le z}\frac{\log\ell}{\ell}
+ \ll W_k\log z
+\]
+with constants independent of $u$. Thus at most $O(W_k/u)$
+members have $a(h)>\sqrt H$. Choose $u$ so that
+$\mathcal H'=\{h\in\mathcal H:a(h)\le\sqrt H\}$ has
+$|\mathcal H'|\gg W_k$.
+
+For $h\in\mathcal H'$ the cofactor $h/a(h)$ has all prime
+factors above $z$, by squarefreeness. Apply \eqref{eq:upperh}
+with $a=a(h)$ and $v=z$. Since $(a,d)=1$, for every
+$I\subseteq\N$,
+\begin{equation}\label{eq:dom}
+ \#\{h\in\mathcal H':\omega(a(h))\in I\}
+ \ll W_k\frac{\log y}{\log z}
+       \sum_{\substack{a\mid\prod_{y<\ell\le z}\ell\\\omega(a)\in I}}
+                \frac1{\varphi(a)}
+ \ll W_k\,\Pr(Y\in I),
+\end{equation}
+where $Y$ is a sum of independent Bernoulli variables of
+parameters $1/\ell$ for $y<\ell\le z$. Indeed the total mass
+of the reciprocal weights is
+$\prod_{y<\ell\le z}(1-1/\ell)^{-1}\asymp\log z/\log y$,
+and normalizing them gives exactly that probability law.
+
+Write $\lambda=\mathbb E Y=\log(\log z/\log y)+o(1)
+=2\log\log k+O_u(1)$. We have
+$\operatorname{Var}Y=\lambda+O(1)$ and
+$\sup_j\Pr(Y=j)\ll1/\sqrt\lambda$.
+For the latter bound, Fourier inversion on $[-\pi,\pi]$ suffices
+since
+\[
+ |\mathbb E e^{i\alpha Y}|
+ \le\exp\big(-2\operatorname{Var}(Y)\sin^2(\alpha/2)\big).
+\]
+By Chebyshev's inequality and \eqref{eq:dom}, for an absolute
+constant $C$ we retain $\gg W_k$ members of $\mathcal H'$ with
+$|\omega(a(h))-\lambda|\le C\sqrt\lambda$. For each such member
+put $n=k+\omega(h)$. The remaining cofactor has at most $u$
+prime factors. Thus $|n-k-\lambda|\le C\sqrt\lambda+u$, and
+each individual $n$ accounts for at most $O_u(W_k/\sqrt\lambda)$
+members by \eqref{eq:dom} applied to at most $u+1$ consecutive
+values. This gives $\gg\sqrt\lambda$ distinct indices.
+For each one, $p-1=dh$ is squarefree with $n$ prime factors and
+$p-1<x<D_{2k}\le D_{2n}$. The composite bound gives $M_n=P_n$.
+
+Finally take $k=\lfloor N-2\log\log N\rfloor$.
+Then $k+\lambda=N+O_u(1)$, as required.
+Packing disjoint intervals of the indicated length in $[N/2,N]$
+gives $\gg N$ indices in that range, proving the density assertion.
+\end{proof}
+
+\section{Integer inequalities for the formal reduction}
+
+Here $t$ is a positive integer, $x=2^{t^6}$, $T=\{1,\ldots,280\}$,
+and $w=t^B$ for an integer $B\ge1$. For any finite $H\subset\N$ let
+$S$ consist of pairs $(a,h)\in\A_T\times H$ with $x<ah+1\le2x$.
+Let $R$ count those pairs for which $ah+1$ has no prime factor at
+most $w$ and $P$ those for which it is prime. The accompanying Lean
+reduction uses the following two statements.
+
+\paragraph{Uniform comparison.}
+There is a $B\ge1$ such that for all sufficiently large $t$, for
+every $H$,
+\[
+ t^8R\le t^{14}P+x.
+\]
+Choose any integer $B>6B_0$. As $L=t^6\log 2$, the cutoff $t^B$
+lies in the admissible range of Lemma~\ref{lem:compare} for large $t$.
+Each proper prime power has at most $|\A_T|\le \exp(KL^\theta)$
+representations, so its total contribution together with the other
+proper prime powers is at most $x^{1/2+o(1)}$. Since $c_w\ge1$ and
+$\log(2x)\le t^6$ eventually, \eqref{eq:compare} gives
+$R\le t^6P+O(x/t^9)+x^{1/2+o(1)}$. This implies the inequality.
+
+\paragraph{Small-prime sieve.}
+Given integers $r_0\ge2$ and $B\ge1$, there are arbitrarily large
+$t$ and finite $H$ such that every $h\in H$ is squarefree with
+$r_0$ distinct prime factors, is coprime to every $a\in\A_T$, and
+$t^8R>x$. Take $H$ to consist of $h=mq$ with $m$ the product of
+the first $r_0-1$ primes and $x^{2/3}<q\le2x$ prime.
+The ranges give all the coprimality conditions for large $t$.
+Repeat the proof of Lemma~\ref{lem:sieve} with $2ar$ replaced by
+$ma$ and $Y=x/(ma)$. Odd primes dividing $m$ now forbid no class,
+so the local product is at least as large as before.
+Summing over $a$ gives $c_w R\gg_{r_0}x/L$, while $c_w\ll_B\log t$. Hence
+$t^8R/x\gg_{r_0,B}t^2/\log t\to\infty$.
+
+Taking $r_0=n-280$ for $n>304$ forces $P>0$. The Lean file
+proves the implication from these two inequalities to the
+requested existence statement, including the divisor count.
+The analytic inequalities are proved above on paper.
+
+\paragraph{The remaining comparison.}
+The integer bound of \cite{finite} excludes every composite
+solution below $1+D_{2n}$, where $D_j$ is the least integer with
+$2^j$ divisors. To finish the original conjecture by this route,
+a prime witness with predecessor below $D_{2n}$ would suffice.
+Theorem~\ref{thm:growing} reaches every fixed multiple of
+$\log\log x$ factors. At $x=D_{2n}$ the required factor count
+is of order $\log x/\log\log x$.
+Theorem~\ref{thm:dense} reaches this scale for many nearby indices.
+The remaining question is whether equality holds for all $n>304$.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. Krizek, following V. Kotesovec.
+\href{https://oeis.org/A343087}{OEIS A343087}, 2021.
+\bibitem{finite} GPT 6.3 Astra.
+\href{https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/66fc7b129a192aa5fe22e58ba5befd64bbc336fa/least-primes-with-power-of-two-divisor-count-a343087}{Two least values in OEIS A343087 through index 304}, 2026.
+See also \href{https://github.com/lefttosolve2/open-math-agents/pull/372327}{Left to Solve PR 372327}.
+\bibitem{hughes} S. D. Hughes.
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative
+functions at shifted primes}, preprint, 9 December 2026. See in particular
+pp.~5, 7--8, 22--23, 28--29, 35--38, 40 and Remark~39.
+\bibitem{ford} K. Ford.
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}{Sieve Methods Lecture Notes},
+Spring 2023, Theorems 2.4, 2.5 and 3.4.
+\bibitem{grh} L. Alp\"oge and Claude.
+\href{https://alpo.ge/remark.pdf}{Announcement on the Riemann hypothesis}, 2026.
+See the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean}{formal statements}
+and the theorem \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean}{\texttt{LFunction\_eq\_zero\_re}}
+in the shorter Lean development released by L. Sernau and collaborators.
+\bibitem{lee} E. S. Lee.
+\href{https://doi.org/10.1093/qmath/haad031}{The prime number theorem for
+primes in arithmetic progressions at large values}.
+\emph{Q. J. Math.} \textbf{74} (2023), 1505--1533.
+\end{thebibliography}
+\end{document}
