@@ -1,0 +1,13 @@
+The Lean file in this directory is distributed under Apache License 2.0.
+
+Its second hypothesis uses the normal form encoding and the indexing of
+the linear and nonlinear arguments from the following reductions.
+
+@deetilya, mo-486328.R1
+https://github.com/lefttosolve2/open-math-agents/blob/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9/reductions/mo-486328.R1.lean
+
+@connoranderson, mo-486328.R1.H1.R2
+https://github.com/lefttosolve2/open-math-agents/blob/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9/reductions/mo-486328.R1.H1.R2.lean
+
+The new reduction extends the evaluations to real arguments and states
+the analytic independence condition for the expanded family.

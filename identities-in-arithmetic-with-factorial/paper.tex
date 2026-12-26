@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pp}{\operatorname{pp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\st}{\widehat U}
+\setlength{\emergencystretch}{2em}
+\title{Identities in arithmetic with factorial}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Identities in arithmetic with factorial}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that all identities of the nonnegative integers in the language of commutative semirings with factorial follow from the semiring axioms and the two defining equations for factorial. This gives a decision procedure. The key is a local statement about poles of polynomials in gamma functions with meromorphic arguments. We separate the formal Stirling factors by comparing their sums across singular directions. We then use oscillatory sums on an arithmetic progression to rule out cancellation at every pole of a chosen gamma factor.
+\end{abstract}
+
+\section{Statement and reduction to one variable}
+
+Write \(\N=\{0,1,\dots\}\).
+\begin{theorem}\label{main}
+The equational theory of \((\N,+,\cdot,!,0,1)\) is decidable.
+It is axiomatized by the commutative semiring axioms together with
+\[
+  0!=1,\qquad (x+1)!=(x+1)x!.
+\]
+\end{theorem}
+
+The question and the proposed basis are from MathOverflow~\cite{MO}. Matt F.'s answer there treats factorials of linear expressions in one variable by recurrences. Here the factorial arguments can themselves have arbitrary nesting depth.
+
+We use the normalization proposed in the question. Work from the inside out, using ordinary polynomials with nonnegative integral coefficients in the variables and the formal factorial symbols introduced so far. If a factorial argument has normalized expression \(R+c\), where \(c\) is its formal constant coefficient and \(R\) has constant coefficient zero, replace its factorial by
+\[
+   \prod_{j=1}^c(R+j)\times
+   \begin{cases}
+    1& R=0,\\
+    Y_R& R\ne 0.
+   \end{cases}
+\]
+Use a single symbol \(Y_R\) for identical arguments. Constants here are formal polynomial constants. In particular the symbol \(Y_R\) itself has zero constant coefficient. Each step is a consequence of the stated axioms. The process is finite by induction on term formation. For the postfix version of the decision problem, reject a pair if either stack computation underflows or ends with a stack size other than one. Otherwise apply the comparison to the two parsed terms. Every term uses finitely many variables, so quantifying over arbitrary assignments indexed by the natural numbers gives the same predicate.
+
+To distinguish two different outputs in several variables it suffices to distinguish outputs in one variable. Choose an integer \(b\ge2\) larger than every exponent of an original variable in the two normalized polynomials and all their recursively used arguments. Replace the original variables \(x_j\), starting at \(j=0\), by \(x^{b^j}\). Base-\(b\) uniqueness preserves distinct monomials, and induction on the nesting depth shows that distinct factorial symbols remain distinct, with nonzero constant-free arguments.
+
+In one variable realize each \(Y_R\) by
+\[
+    Y_R(x)=\Gamma(1+R(x)).
+\]
+These functions are real analytic for \(x>0\), with the intended values on positive integers. The positive real gamma function is definable in an o-minimal expansion of the real field~\cite{DS}. Consequently an identity of the terms on all positive integers holds as an analytic identity on \(x>0\). Indeed its zero set contains an interval by o-minimality, and analytic continuation applies. This one-variable reduction appears in Lemma~3.9 of~\cite{AJ} and was also noted by Will Sawin in~\cite{MO}. Our result answers the factorial subsignature of Question~3.11 in~\cite{AJ}. We will prove that the resulting functions \(Y_R\) are algebraically independent over \(\C(x)\) for every finite family closed under the arguments used in constructing it. This proves Theorem~\ref{main}, with polynomial comparison as the decision procedure.
+
+\section{Separation of the Stirling factors}
+
+Let \(\M\) denote the field of convergent Laurent series in \(z\) at zero with finite principal part. Call a finite list \(g_1,\dots,g_s\in\M\) admissible if each member has a pole at zero, the members are distinct, and for \(j\ne k\)
+\begin{equation}\label{hyp}
+ g_j-a g_k\in\Q,\quad a\in\Q^\times
+ \quad\Longrightarrow\quad a>0\ \text{and}\ g_j=a g_k .
+\end{equation}
+This condition is preserved by a common invertible analytic change of local variable fixing zero, and by taking sublists.
+
+Define the formal series at infinity
+\[
+ S(w)=\sum_{m\ge1}\frac{B_{2m}}{2m(2m-1)}w^{1-2m},
+ \qquad
+ \st(w)=\exp S(w),
+\]
+where \(B_{2m}\) are the Bernoulli numbers. For any pole \(g\), \(\st(g)\) is an ordinary formal power series in \(z\) with constant coefficient one. Its sectorial realizations use the normalized gamma function
+\[
+ U(w)=\frac{\Gamma(1+w)\e^w}{\sqrt{2\pi}\,w^{w+1/2}},
+ \qquad |\arg w|<\pi ,
+\]
+with the principal logarithm.
+
+\begin{lemma}\label{formal}
+Let \(g_1,\dots,g_s\) be an admissible list of distinct meromorphic germs,
+each with a pole at zero, satisfying \eqref{hyp}. Then
+\(\st(g_1),\dots,\st(g_s)\) are algebraically independent over \(\M\).
+\end{lemma}
+
+\begin{proof}
+Write
+\(g_j(z)=a_jz^{-d_j}(1+O(z))\), with \(a_j\ne0\) and \(d_j\ge1\).
+The proof compares analytic sums on the two sides of a direction
+where one or more leading terms become purely imaginary.
+
+\smallskip
+\noindent\emph{Analytic sums.}
+We need the following consequence of the relative Watson lemma of
+Malgrange and Ramis~\cite[Proposition~2.1]{MR}.
+Suppose each of finitely many formal series has a holomorphic sum
+with Gevrey asymptotic expansion of order \(1/d_j\) on a sector
+of opening strictly larger than \(\pi/d_j\), all sectors having the
+same bisecting ray. Then every polynomial identity among the series
+over \(\M\) holds among these sums on a common smaller sector.
+
+Here are details for the case of several distinct levels.
+Call a sectorial germ \(k\)-flat if it is
+\(O(\exp(-c|z|^{-k}))\) for some \(c>0\), locally in angle.
+Two realizations of a Gevrey expansion of order \(1/k\)
+differ by such a germ. Local realizations exist at every angle
+by the Gevrey version of the Borel--Ritt theorem
+\cite[1.3--1.5]{MR}.
+Let \(k_1<\cdots<k_r\) be the distinct levels among the \(d_j\).
+Choose nested closed angular intervals \(I_1\supset\cdots\supset I_r\)
+about the common bisector, of respective lengths slightly larger
+than \(\pi/k_i\), inside the given sectors of the corresponding levels.
+
+Clear coefficient poles by multiplying the polynomial by a power of \(z\).
+On \(I_1\), evaluate it using the given sums at level \(k_1\)
+and local Gevrey realizations for all higher levels.
+The result is locally \(k_1\)-flat because every factor has a Gevrey
+expansion of order \(1/k_1\), and the formal polynomial vanishes.
+At stage \(i<r\), the sums of levels up to \(k_i\) are fixed on \(I_i\)
+and the local polynomial values are \(k_i\)-flat.
+They agree on overlaps modulo \(k_{i+1}\)-flat germs, since only
+higher-level realizations vary and all factors are locally bounded.
+The relative Watson lemma on \(I_i\) says exactly that these local
+values are then \(k_{i+1}\)-flat. Restrict to \(I_{i+1}\) and fix
+the given sums of level \(k_{i+1}\), which changes the values only
+by \(k_{i+1}\)-flat germs. Finally the polynomial in the given sums
+is a single \(k_r\)-flat function on \(I_r\), hence vanishes by
+Watson's lemma~\cite[1.4]{MR}. This proves the implication.
+
+For a ray \(\arg z=\theta\) on which
+\(\Re(a_j\exp(-\mathrm i d_j\theta))\ne0\) for every \(j\),
+let \(\delta_j\in\{1,-1\}\) be the sign of that real part. The
+analytic sum of \(\st(g_j)\) in this direction is
+\[
+ F_{j,\theta}(z)=U(\delta_j g_j(z))^{\delta_j}.
+\]
+To verify this, choose the sector about \(\theta\) of opening
+slightly larger than \(\pi/d_j\) so that \(\delta_j g_j(z)\) stays
+in \(|\arg w|\le\pi-\eta\) for some \(\eta>0\) near zero.
+The logarithmic Stirling expansion and its remainder estimate
+\cite[\S5.11(i)--(ii)]{DLMF} give a Gevrey expansion of order
+one in \(1/w\) for \(\log U(w)\), with formal series \(S(w)\).
+Here the logarithm is the branch that tends to zero. Indeed the
+bound on the omitted Bernoulli term, including the sector factor,
+is at most \(C A^k k! |w|^{-k}\) at order \(k\), after increasing
+the constants for the missing even powers.
+
+For clarity, after substituting \(w=\delta_jg_j(z)\) the bound for
+the error through degree \(N-1\) in \(z\) has the form
+\[
+ C' (A')^N\Gamma(1+N/d_j)|z|^N .
+\]
+Take \(k=\lceil N/d_j\rceil\) in the preceding estimate and use
+\(1/w=z^{d_j}b(z)\) with \(b\) holomorphic. For the retained powers
+\(w^{-r}\), \(0\le r<k\), Cauchy's estimate for \(b(z)^r\) on a
+fixed small circle bounds each Taylor tail, after multiplication
+by \(z^{rd_j}\), by \(C_1^{N+r}|z|^N\) on a disk of half the radius.
+Their coefficients are bounded by \(C A^r r!\), giving the stated
+bound. Since \(S(-w)=-S(w)\), the logarithm of \(F_{j,\theta}\)
+has formal series \(S(g_j)\). Exponentiation preserves summability~\cite[Proposition~2.3]{MR}
+and gives the asserted sum.
+
+\smallskip
+\noindent\emph{The jump.}
+Assume a relation with the least possible number of monomials,
+\begin{equation}\label{stir-minimal}
+ \sum_{\alpha\in E} b_\alpha(z)
+          \prod_{j=1}^s\st(g_j)^{\alpha_j}=0,
+ \qquad 0\ne b_\alpha\in\M,\qquad E\subset\mathbb N^s.
+\end{equation}
+Here \(E\) is finite and has at least two elements, since the
+series have constant term one. The space of relations on this
+support has dimension one over \(\M\), by eliminating any one term.
+
+Fix an exceptional direction \(\theta_0\) and let \(J\) be the
+indices with purely imaginary leading term there. Take two ordinary
+directions immediately to either side, so close that the sectors
+for all sums overlap on a small sector around \(\theta_0\).
+Denote the corresponding sums by \(F_j^-,F_j^+\). The two sums
+coincide for \(j\notin J\). For \(j\in J\) let \(\sigma_j\) be the
+sign of the imaginary part of \(a_j\exp(-\mathrm i d_j\theta_0)\).
+Euler's reflection formula, with the logarithms in the definition
+of \(U\), gives
+\[
+ U(w)U(-w)=\bigl(1-\exp(2\pi\mathrm i\sigma_j w)\bigr)^{-1}
+ \quad\text{when }\sigma_j\Im w>0.
+\]
+The choices of \(\delta_j\) are opposite across the ray. Thus
+\[
+ F_j^+=F_j^- \bigl(1-\exp(2\pi\mathrm i\sigma_jg_j)\bigr)^{\tau_j},
+ \qquad \tau_j\in\{1,-1\}.
+\]
+This is an identity of analytic functions on the overlap.
+
+\smallskip
+\noindent\emph{Separating the exponential terms.}
+For \(j\in J\) let \(v_j\) be the principal part of
+\(2\pi\mathrm i\sigma_jg_j\), consisting of the strictly negative
+powers of \(z\), and put \(c_j=\exp(2\pi\mathrm i\sigma_jg_j-v_j)\).
+Each \(c_j\) is a unit in the ring of holomorphic germs.
+The additive group \(L\) generated by the \(v_j\) is finitely
+generated and torsion free. Use its group algebra \(\M[L]\), writing
+\(X^vX^u=X^{v+u}\). With \(N_j=\max_{\alpha\in E}\alpha_j\), set
+\[
+ D_\alpha=\prod_{j\in J}
+          (1-c_jX^{v_j})^{N_j+\tau_j\alpha_j}
+        =\sum_{v\in L} d_{\alpha,v} X^v .
+\]
+Apply the analytic identity \eqref{stir-minimal} on the plus side,
+substitute the jump, and clear the denominators by the common
+factors with exponents \(N_j\). The result is
+\[
+ 0=\sum_{v} \exp(v(z))\,A_v(z),\qquad
+ A_v(z)=\sum_{\alpha\in E}
+       b_\alpha(z)d_{\alpha,v}(z)\prod_j (F_j^-(z))^{\alpha_j}.
+\]
+There are only finitely many \(v\) here. For each \(v\), replacing
+the minus sums by their formal series defines a Laurent series
+\(\widehat A_v\). If it vanishes, the multisummability implication
+on the minus side makes \(A_v\) identically zero on the overlap
+by analytic continuation. Otherwise \(A_v\) has a nonzero leading
+Laurent term there. Choose a ray in the overlap where the leading
+term of every difference \(v-u\), for distinct exponents in the
+sum, has nonzero real part. Only finitely many directions are
+excluded. If any \(\widehat A_v\) survives, take the one with
+largest real exponential growth on that ray. Every other surviving
+exponential divided by this one tends to zero faster than any
+power of \(z\). This contradicts the leading Laurent term of \(A_v\).
+Thus every \(\widehat A_v\) vanishes.
+
+By the one-dimensionality of the relation space, for each \(v\)
+the coefficient \(d_{\alpha,v}\) is independent of \(\alpha\).
+Consequently \(D_\alpha=D_\beta\) for all \(\alpha,\beta\in E\).
+
+\smallskip
+\noindent\emph{Separating the binomial factors.}
+Extend scalars to an algebraic closure of \(\M\). The group algebra
+is a Laurent polynomial ring because \(L\) is free abelian.
+A binomial \(1-c_jX^{v_j}\) factors into distinct linear factors
+in \(X^u\) for a primitive vector \(u\) on the same rational line
+as \(v_j\). They are prime, since \(u\) extends to a basis of \(L\).
+A binomial on another rational line remains nonzero after setting
+\(X^u\) equal to a nonzero scalar, so it shares none of these factors.
+
+On each rational line we may write \(v_j=m_j u\) with \(m_j>0\)
+integral, since all the \(v_j\) have negative leading real part
+on \(\theta_0\). Two binomials on that line can have a common
+factor only if \(c_j^{m_k}=c_k^{m_j}\). It follows that
+\[
+ m_k\sigma_jg_j-m_j\sigma_kg_k\in\mathbb Z
+\]
+as a constant germ. Hypothesis \eqref{hyp} forces the signs
+\(\sigma_j,\sigma_k\) to agree and \(g_j/m_j=g_k/m_k\).
+
+Group the indices on this line by the common germ
+\(h=\sigma_j g_j/m_j\). Different groups share no prime factors.
+Within one group put \(Y=\exp(2\pi\mathrm i h-u)X^u\).
+The binomials become \(1-Y^{m_j}\), with distinct \(m_j\)
+by admissibility and distinctness of the \(g_j\).
+For the largest \(m_j\), a primitive \(m_j\)-th root of unity gives
+a prime factor occurring in no smaller binomial in this group.
+Comparing multiplicities in \(D_\alpha=D_\beta\) gives
+\(\alpha_j=\beta_j\). Cancel this binomial and continue in descending
+order. Hence \(\alpha_j=\beta_j\) for every \(j\in J\).
+Each index belongs to \(J\) for some exceptional direction, so
+\(\alpha=\beta\) for all \(\alpha,\beta\in E\), contradicting
+\(|E|\ge2\).
+\end{proof}
+
+\section{Sampling expansions on an arithmetic progression}
+
+We will evaluate gamma functions at points approaching a pole of one of their arguments. A sampling lemma allows the phases to agree at all the sampled points, provided identical contributions have first been combined.
+
+Fix positive integers \(d,m\). Put \(t=n^{1/d}\) for positive integers \(n\equiv 1\pmod m\). A phase is a function
+\[
+    \Phi(t)=P(t)+Q(t)\log t,\qquad
+    P,Q\in t\C[t],\qquad \deg P,\deg Q\le d .
+\]
+We identify phases differing by an integral multiple of \(2\pi\ii t^d/m\), whose exponential is constant along the progression. Complex powers of \(t\) are taken with the real logarithm.
+
+\begin{lemma}\label{sampling}
+Consider a nonempty finite sum
+\begin{equation}\label{sample}
+   \sum_\alpha \e^{\Phi_\alpha(t)}t^{c_\alpha} B_\alpha(t),
+\end{equation}
+where the pairs of phase classes and exponent classes \(c_\alpha\bmod\Z\) are distinct. Assume each \(B_\alpha\) has an asymptotic expansion as a Laurent series in \(t^{-1}\) with polynomial coefficients in \(\log t\), bounded below in powers of \(t^{-1}\), and with at least one nonzero coefficient. Then the sum is nonzero at infinitely many sampled points.
+\end{lemma}
+
+\begin{proof}
+Write the first term of each coefficient as
+\(b_\alpha t^{j_\alpha}(\log t)^{k_\alpha}(1+o(1))\)
+with \(j_\alpha\in\Z,\ k_\alpha\in\N,\ b_\alpha\ne0\). Retain terms with largest real phase, then largest \(\Re(c_\alpha)+j_\alpha\), then largest \(k_\alpha\). This is an eventual ordering because a nonzero real phase difference grows faster than \(\log t\) in absolute value. Dividing by the corresponding common positive size gives
+\[
+    \sum_{\alpha\ \mathrm{retained}}
+       b_\alpha \e^{\ii\Im\Phi_\alpha(t)}
+       \e^{\ii\tau_\alpha\log n}+o(1),
+       \qquad \tau_\alpha=\Im(c_\alpha)/d .
+\]
+Within a phase class, normalize the representative by absorbing any constant exponential into \(b_\alpha\). The \(\tau_\alpha\) in that class are distinct, since coincident imaginary parts would force \(c_\alpha\) equal modulo integers.
+
+Average the squared modulus over \(N\le n\le 2N,\ n\equiv 1\pmod m\). For distinct remaining phase classes the mixed average tends to zero. To see this write \(n=1+mh\). The phase difference in the exponential, including any \(\log n\) term, is a real linear combination of
+\[
+   n^{j/d}\log n,\quad n^{j/d}\quad (1\le j\le d),
+   \qquad \log n .
+\]
+If the \(n\log n\) term occurs, the absolute second derivative in \(h\) is comparable to \(1/N\). Otherwise, if the linear coefficient times \(m\) is outside \(2\pi\Z\), the partial sums of the linear exponential are bounded. Partial summation against the remaining exponential gives \(o(N)\), since the remaining phase has variation \(O(N^{1-1/d}\log N+\log N)\). If the linear term is constant in the exponential, discard it. Distinct phase classes then force a leading remaining term \(a n^\theta(\log n)^b\) with \(0<\theta<1,\ b\in\{0,1\}\). Its second derivative and that of the full phase have magnitude comparable to \(N^{\theta-2}(\log N)^b\). In either second-derivative case the bound
+\(O(N\sqrt\lambda+1/\sqrt\lambda)\)
+of van der Corput~\cite[Theorem~2.2]{vdC}, with \(\lambda\) the indicated derivative size, is \(o(N)\).
+
+For a single phase class the average differs by \(o(1)\) from
+\[
+   \int_1^2\left|\sum_{\alpha}
+           b_\alpha N^{\ii\tau_\alpha} y^{\ii\tau_\alpha}\right|^2\,dy .
+\]
+The Riemann-sum error tends to zero uniformly since all coefficients have fixed absolute value. The Gram matrix of the functions \(y^{\ii\tau_\alpha}\) on \([1,2]\) is positive definite by linear independence of exponentials in \(\log y\). The integral is bounded below by a fixed positive constant. This proves the claim.
+\end{proof}
+
+\section{A local pole lemma}
+
+\begin{proposition}\label{poles}
+Let \(g_1,\dots,g_s\) be admissible. For any nonconstant polynomial
+\(P\in\M[Y_1,\dots,Y_s]\), the function
+\[
+     P(\Gamma(1+g_1),\ldots,\Gamma(1+g_s))
+\]
+has infinitely many poles tending to zero.
+\end{proposition}
+
+\begin{proof}
+Discard any unused variables. Choose \(g_1\) of maximal pole order \(d\), and among those of order \(d\) choose one of maximal absolute leading coefficient. After an invertible change of coordinate at zero we may write, with \(t\) the reciprocal of the new coordinate,
+\[
+    g_1=-t^d,\qquad
+    g_j=G_j(t)\in\C\{t^{-1}\}[t]\quad(j>1).
+\]
+Indeed one can use an analytic branch of \((-1/g_1)^{1/d}\) as coordinate. Every \(G_j\) has degree at infinity \(1\le d_j\le d\), and if \(d_j=d\) its absolute leading coefficient is at most one.
+
+Write \(P=\sum_{a=0}^A Y_1^a P_a(Y_2,\ldots,Y_s)\) with \(A>0\) and \(P_A\ne0\). It suffices to find arbitrarily large integers \(n\) such that at \(t=n^{1/d}\) every \(\Gamma(1+G_j)\), \(j>1\), is regular and \(P_A\) evaluated on these factors is nonzero. In that case the degree-\(A\) term has a pole of strictly highest order. All coefficients from \(\M\) are regular at every sufficiently large such \(t\). If \(s=1\) this already proves the proposition.
+
+\paragraph{Reflection and phases.}
+Let \(J\) consist of those \(j>1\) for which \(G_j\) has negative real leading coefficient. Put \(s_j=-1\) on \(J\) and \(s_j=1\) otherwise. Along large positive real \(t\) all \(s_j G_j\) remain in a closed subsector of \(|\arg w|<\pi\). Define
+\[
+  D_j(t)=
+  \begin{cases}
+  \sin(\pi G_j(t))& j\in J,\\
+  1& j\notin J,
+  \end{cases}
+  \qquad
+  V_j(t)=U(s_jG_j(t))^{s_j}.
+\]
+By Stirling's formula and the oddness of \(S\), the expansion of \(V_j\) is \(\st(G_j)\) in both cases. The reflection formula yields the exact identity
+\begin{equation}\label{reflect}
+    D_j\,\Gamma(1+G_j)=
+      b_j V_j
+      \exp\!\left((G_j+1/2)\log(s_j G_j)-G_j\right),
+\end{equation}
+where \(b_j=\sqrt{2\pi}\) off \(J\) and \(b_j=-\sqrt{\pi/2}\) on \(J\). At zeros of \(D_j\) the product on the left is interpreted by continuation. Indeed \(\Gamma(1+w)\Gamma(1-w)=\pi w/\sin(\pi w)\).
+
+Write \(P_A=\sum_\nu a_\nu Y^\nu\) over its nonzero coefficients and put \(b=\deg P_A+1\). Consider the regularized function
+\begin{equation}\label{reg}
+    W(t)=\left(\prod_{j>1}D_j(t)^b\right)
+               P_A\big((\Gamma(1+G_j(t)))_{j>1}\big).
+\end{equation}
+By \eqref{reflect} every summand retains at least one factor of \(D_j\) for each \(j\in J\). Thus a nonzero value of \(W\) at sufficiently large \(t\) ensures regularity of all the factors and nonvanishing of the evaluated \(P_A\).
+
+Since \(\log(s_jG_j)=d_j\log t+\ell_j(1/t)\) for an analytic germ \(\ell_j\), each product of exponentials in \eqref{reflect} is a nonzero analytic unit at \(1/t=0\) times an expression
+\[
+   \exp(\Phi_\nu(t))\,t^{c_\nu}
+        \exp\!\big(H_\nu(1/t)\log t\big),
+   \qquad H_\nu\in z\C\{z\},
+\]
+with \(\Phi_\nu\) a phase as in Lemma~\ref{sampling}. This follows by separating positive powers, the constant and negative powers in the Laurent series multiplying \(1\) and \(\log t\). The remaining factor in this summand is
+\(\prod_j V_j^{\nu_j}\prod_jD_j^{b-\nu_j}\) times a nonzero meromorphic germ. Expand each sine as a sum of two exponentials. Their positive powers add only polynomial phases to \(\Phi_\nu\), leaving \(c_\nu,H_\nu\) unchanged.
+
+\paragraph{Choosing the progression.}
+Use the finitely generated additive subgroup \(L\) of the phase space generated by the \(\Phi_\nu\) and the positive-power parts of \(\pi\ii G_j\) for \(j\in J\). Let
+\[
+  L_0=L\cap(2\pi\ii\Q\,t^d).
+\]
+As a subgroup of a finitely generated free abelian group, \(L_0\) is finitely generated. Choose a positive integer \(m\) with
+\(L_0\subseteq (2\pi\ii/m)\Z\,t^d\).
+Then for \(n\equiv1\pmod m\) the exponential of every element of \(L_0\) is constant. The quotient \(L/L_0\) is torsion free, hence free abelian. Choose an additive section of this quotient by lifting a basis. Every phase now splits as a chosen lift plus an element of \(L_0\), the latter contributing just a nonzero constant on the progression.
+
+For a fixed \(\nu\), grouping the sine factors along the progression amounts to multiplication in the group algebra \(\M[L/L_0]\), with local coordinate \(1/t\). This ring is a Laurent polynomial ring and is an integral domain. The additive section ensures that the constants coming from \(L_0\) multiply correctly. We claim that each sine has nonzero image. If its two classes differ this is immediate. Otherwise
+\[
+      G_j(t)=-a t^d+h(1/t),\qquad a\in\Q,\quad 0<a\le1,
+      \qquad h\in\C\{z\},\qquad ma\in\Z .
+\]
+Here the bound on \(a\) uses the choice of \(g_1\). The two coefficients cancel identically only if \(\exp(2\pi\ii(h-a))=1\) as a germ. This forces \(h\) to be a constant rational number. By \eqref{hyp} applied to \(g_j,g_1\), it must be zero. Then \(a\) must be integral, hence one, contradicting distinctness. This proves the claim. Consequently every monomial of \(P_A\) has at least one nonzero grouped coefficient after expanding its sine factors.
+
+\paragraph{Combining different monomials.}
+Collect all the contributions by phase class and by \(c_\nu\bmod\Z\), absorbing integer powers of \(t\) into the meromorphic coefficients. In each nonempty group the remaining coefficient is of the form
+\begin{equation}\label{sumcoeff}
+     \sum_\nu A_\nu(1/t)\prod_{j>1}V_j(t)^{\nu_j}\,
+                   \exp\!\big(H_\nu(1/t)\log t\big),
+\end{equation}
+with distinct \(\nu\) and nonzero meromorphic germs \(A_\nu\). Indeed contributions of a single \(\nu\) to a given phase class have already been combined. At least one group is nonempty by the preceding paragraph.
+
+Every expression \eqref{sumcoeff} has an asymptotic Laurent expansion in \(1/t\) with polynomial coefficients in \(\log t\). This follows by expanding at each fixed order, since \(H_\nu(1/t)=O(1/t)\) and Stirling's formula applies to the \(V_j\). To see that its expansion is nonzero, put the formal variable \(\log t\) equal to zero in the coefficients. The resulting series is
+\[
+     \sum_\nu A_\nu(1/t)\prod_{j>1}\st(G_j(t))^{\nu_j},
+\]
+which is nonzero by Lemma~\ref{formal}. The admissibility condition holds after the common change of local coordinate. Thus \(W\) has the form in Lemma~\ref{sampling}, which gives nonzero values at arbitrarily large sampled points. This proves Proposition~\ref{poles}.
+\end{proof}
+
+\section{Nested factorials}
+
+Take a finite list of all symbols required by the normalization, including all symbols used inside their arguments. Declare \(x\) to have height zero, and \(Y_R\) to have height one more than the greatest height of the variables occurring in \(R\). There is always such a variable since \(R\) is nonzero and constant-free.
+
+Set \(D_{-1}\) equal to the Riemann sphere, and set \(D_0=\C\). For \(h\ge1\) the symbols of height \(h\) are meromorphic on \(D_{h-1}\), since their arguments are holomorphic there and positive on \(x>0\). Let \(D_h\) be the complement of their poles in \(D_{h-1}\). Each \(D_h\) is connected and contains the positive axis. Indeed the removed set is closed and discrete relative to the preceding domain, and paths can be perturbed around the finitely many points they meet. All identities of the functions on the positive axis therefore extend as meromorphic identities on the common domain.
+
+We prove simultaneously by induction on \(h\) that \(x\) and the symbols of height at most \(h\) are algebraically independent over \(\C\), and that every polynomial in them which involves a variable of height \(h\) has a pole in \(D_{h-1}\). The latter statement concerns the polynomial as a function after evaluation. For \(h=0\) the assertions follow from the coordinate \(x\) and its pole at infinity.
+
+Now let \(h\ge1\). Suppose there is a nonzero polynomial relation and choose one involving the fewest distinct height-\(h\) symbols. By the induction hypothesis there is at least one, say \(Y_R\). The polynomial \(R\) involves a variable of height \(h-1\), so by induction it has a pole \(p\in D_{h-2}\). Use a local coordinate at \(p\) vanishing there. Every lower symbol and every argument of height-\(h\) symbols is meromorphic at \(p\). For any such argument holomorphic at \(p\), its composition with \(w\mapsto\Gamma(1+w)\) is meromorphic there too, since the argument is positive on the positive axis and hence cannot be identically a negative integer.
+
+Take all height-\(h\) symbols of the relation whose arguments have a pole at \(p\). This nonempty list of arguments is admissible. Indeed, by analytic continuation and lower-height independence, equality of two arguments as germs would give equality as formal polynomials. Likewise, if their difference after rational scaling is a rational constant, this holds formally. Comparing constant coefficients gives zero, and nonnegative coefficients force the scaling to be positive.
+
+View the relation as a polynomial in just this list of symbols, evaluating all other variables as meromorphic germs at \(p\). Its nonzero formal coefficients remain nonzero as germs, since a zero germ would give, by continuation, a relation involving fewer height-\(h\) symbols. Thus the polynomial is nonconstant. Proposition~\ref{poles} gives infinitely many poles approaching \(p\). A sufficiently small punctured neighborhood of \(p\) is contained in \(D_{h-1}\), because the points removed from \(D_{h-2}\) are relatively discrete. This contradicts the assumed meromorphic identity on \(D_{h-1}\), proving independence at height \(h\).
+
+Finally take any polynomial involving a height-\(h\) variable \(Y_R\). Repeat the argument at a pole of \(R\). This time the coefficients remain nonzero by the independence just proved, so Proposition~\ref{poles} again gives poles in \(D_{h-1}\). This completes both inductions and proves Theorem~\ref{main}.
+
+\small
+\begin{thebibliography}{9}
+
+\bibitem{MO}
+BPP, \emph{Is the equational theory of \((\mathbb{N},+,\times,\mathrm{factorial}(\cdot),0,1)\) decidable?},
+MathOverflow question 486328, with answers and comments.
+\url{https://mathoverflow.net/questions/486328}
+
+\bibitem{DS}
+L.~van den Dries and P.~Speissegger,
+\emph{The field of reals with multisummable series and the exponential function},
+Proceedings of the London Mathematical Society \textbf{81} (2000), 513--565.
+\url{https://doi.org/10.1112/S0024611500012648}
+
+\bibitem{AJ}
+T.~Alsulami and M.~Jackson,
+\emph{Finite models for positive combinatorial and exponential algebra},
+Bulletin of the London Mathematical Society \textbf{57} (2025), 3380--3400.
+\url{https://arxiv.org/abs/2411.05101v2}
+
+\bibitem{MR}
+B.~Malgrange and J.-P.~Ramis,
+\emph{Fonctions multisommables},
+Annales de l'Institut Fourier \textbf{42} (1992), 353--368.
+\url{https://doi.org/10.5802/aif.1295}
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\S5.11, \emph{Asymptotic Expansions of the Gamma Function},
+especially (5.11.1) and the error estimate in \S5.11(ii).
+\url{https://dlmf.nist.gov/5.11}
+
+\bibitem{vdC}
+S.~W.~Graham and G.~Kolesnik,
+\emph{Van der Corput's Method of Exponential Sums},
+London Mathematical Society Lecture Note Series 126, Cambridge University Press, 1991.
+\url{https://doi.org/10.1017/CBO9780511661976}
+
+\end{thebibliography}
+\end{document}
