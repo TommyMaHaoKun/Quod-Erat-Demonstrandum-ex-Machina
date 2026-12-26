@@ -1,0 +1,10 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+arxiv-2507.05243.R1.lean is distributed under the Apache License 2.0.
+The Kakutani–Kodaira construction and the transfer of coefficients adapt
+parts of SirMacke's reduction for MO 492172 in pull request 367753.
+https://github.com/SirMacke/open-math-agents/blob/bd8b9bc2a42ab3e972ebd1dcdf8100433d26bf7a/reductions/mo-492172.R1.lean
+
+The adapted argument constructs an injectively lifting dense subgroup,
+transfers finite tensors and combines the descent with a moment argument.

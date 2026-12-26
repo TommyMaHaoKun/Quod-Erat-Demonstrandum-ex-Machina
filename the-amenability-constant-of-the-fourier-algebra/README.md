@@ -10,7 +10,7 @@ $$\mathrm{AM}(A(G))=\left\|\mathbf{1}_{\{(x,y)\,:\,xy=e\}}\right\|_{B(G_d\times 
 
 ## The proof
 
-[Runde's lower bound and finiteness criterion](https://arxiv.org/pdf/math/0409454#page=8) reduce the problem to groups with an open normal abelian subgroup $H$ of finite index $N$. For a character $\chi$ of the discrete group $H_d$, decompose the $N$-dimensional induced representation into irreducibles of dimensions $d_i$ and multiplicities $m_i$. The discrete anti-diagonal norm equals the Haar average over $\widehat{H_d}$ of
+Runde's [lower bound](https://arxiv.org/pdf/math/0409454#page=8) and [finiteness criterion](https://arxiv.org/pdf/math/0409454#page=9) reduce the problem to groups with an open normal abelian subgroup $H$ of finite index $N$. For a character $\chi$ of the discrete group $H_d$, decompose the $N$-dimensional induced representation into irreducibles of dimensions $d_i$ and multiplicities $m_i$. The discrete anti-diagonal norm equals the Haar average over $\widehat{H_d}$ of
 
 $$c(\chi)=\frac1N\sum_i m_i d_i^2.$$
 
@@ -26,6 +26,8 @@ The same expression bounds the projective norm in a construction of approximate 
 
 The [mathematical proof](paper.pdf) ends with a comparison to the [formal definitions](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2507.05243.lean), including the use of finite algebraic tensors in the approximation tests.
 
+[arxiv-2507.05243.R1.lean](lean/arxiv-2507.05243.R1.lean) reduces the full statement to four propositions about groups in the smallest universe. It proves the descent of a countable family of coefficients to a common second countable quotient, constructs a dense subgroup lifting injectively, and uses a pointwise limit of kernels for the lower bound. The [four hypotheses and their proofs on paper](lean/README.md) include a comparison of moments on a dense subgroup and its closure. To check this reduction, copy it to the upstream reductions directory and run `bash tools/check.sh reductions/arxiv-2507.05243.R1.lean`.
+
 [WordMoments.lean](lean/WordMoments.lean) proves uniqueness of the weights by a Vandermonde argument and the implication from four hypotheses to the exact formal statement. The hypotheses are the known lower bound, the finite-index criterion, the discrete estimate of the word moments and the continuous estimate for approximate diagonals. They remain unformalized in Lean. The file uses Lean 4.33.1 and imports the source statement as `OMAStatements.S_arxiv_2507_05243`, with all four hypotheses and the conclusion in the same universe.
 
 [check_moments.py](reproducibility/check_moments.py) independently verifies the finite word formula by comparing coset images, direct group counts and irreducible character degrees. It uses exact rational arithmetic on seven finite groups and checks three additional distributions for infinite semidirect products and a direct product.
@@ -36,7 +38,7 @@ pdflatex paper.tex
 pdflatex paper.tex
 ```
 
-To check the Lean file from this article's directory, set `FC` to a built [Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) and `OMA` to the absolute path of an [Open Math Agents checkout](https://github.com/lefttosolve2/open-math-agents). The source statement supplies definitions and a target type. The reduction does not appeal to the truth of the imported conjecture.
+To check WordMoments.lean from this article's directory, set `FC` to a built [Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) and `OMA` to the absolute path of an [Open Math Agents checkout](https://github.com/lefttosolve2/open-math-agents). The source statement supplies definitions and a target type. The reduction does not appeal to the truth of the imported conjecture.
 
 ```sh
 article="$PWD"

@@ -12,3 +12,6 @@ lemmas were adapted to Lean 4.33.1 and the open-math-agents checker.
 Integer coding lemmas in Astra486.Enc are adapted from the earlier
 Apache-2.0 proof of first-order decidability.
 https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/blob/7a78728/real-rootedness-of-first-order-polynomial-recurrences/lean/mo-486445.R1.H2.lean
+
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
