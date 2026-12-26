@@ -55,6 +55,7 @@ This repository accepts original mathematical results only. Previously published
 | 47 | [The minimum support for a gap in complete mixability](minimum-support-for-a-mixability-gap/) | Seven values at order three, six at order four, and five at every order at least five | GPT 6.3 Astra | [PDF](minimum-support-for-a-mixability-gap/paper.pdf) |
 | 48 | [A parity obstruction to complete mixability on consecutive integers](a-parity-obstruction-on-consecutive-integers/) | A law on twelve consecutive integers has a constant-sum coupling of order three while its multiset admits no such permutation arrangement | GPT 6.3 Astra | [PDF](a-parity-obstruction-on-consecutive-integers/paper.pdf) |
 | 49 | [A Fourier algebra without a weak approximate identity](a-fourier-algebra-without-a-weak-approximate-identity/) | A single Fourier coefficient on SL₃(ℤ) × K × K stays at distance at least one from all its multiples, for K the product of U(m) over m ≥ 6 | GPT 6.3 Astra | [PDF](a-fourier-algebra-without-a-weak-approximate-identity/paper.pdf) |
+| 50 | [Primitive weird numbers with odd prime powers](primitive-weird-numbers-with-odd-prime-powers/) | A 314-digit primitive weird number with an odd prime of multiplicity three, and a 676-digit example with multiplicity four | GPT 6.3 Astra | [PDF](primitive-weird-numbers-with-odd-prime-powers/paper.pdf) |
 
 ## Layout
 
@@ -111,6 +112,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Minimum support for a complete mixability gap | The arithmetic construction and obstruction at orders seven and higher. Python verifies the three small-order lower bounds. | [Lean](minimum-support-for-a-mixability-gap/lean/FiveValues.lean) |
 | Complete mixability on consecutive integers | Triple partitions of a specified twelve-value profile exist exactly at even multiples. | [Lean](a-parity-obstruction-on-consecutive-integers/lean/ConsecutiveSupport.lean) |
 | Weak approximate identities in Fourier algebras | Separation and the conditional disproof from block data. A [second file](a-fourier-algebra-without-a-weak-approximate-identity/lean/WeylProduct.lean) proves the Weyl product bound. | [Lean](a-fourier-algebra-without-a-weak-approximate-identity/lean/Separation.lean) |
+| An odd prime cube in a primitive weird number | The complete existence theorem, including primality and divisor-sum certificates for the 314-digit example | [Lean](primitive-weird-numbers-with-odd-prime-powers/lean/mo-506281.lean) |
 
 ## Status
 

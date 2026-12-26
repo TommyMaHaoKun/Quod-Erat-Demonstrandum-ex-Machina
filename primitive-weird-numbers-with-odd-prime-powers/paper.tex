@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A primitive weird number divisible by\\the cube of an odd prime}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={A primitive weird number divisible by the cube of an odd prime}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer a question of Melfi by constructing a 314-digit primitive weird
+number. Its odd part has seven distinct prime factors, one of multiplicity
+three. Two truncated divisor sums certify weirdness, and three large
+divisors with greatest common divisor one certify primitivity. The proof
+uses integer arithmetic throughout. A second example has an odd prime
+of multiplicity four.
+\end{abstract}
+
+\section{The example}
+Write $\sigma(n)=\sum_{d\mid n}d$. A positive integer $n$ is
+\emph{abundant} if $\sigma(n)>2n$. An abundant number is \emph{weird}
+if no set of its proper positive divisors sums to $n$. It is
+\emph{primitive weird} if in addition no proper divisor is weird.
+Amato, Hasler, Melfi and Parton \cite{old} excluded an odd prime cube
+in a primitive weird number with at most seven prime factors counted
+with multiplicity. Melfi \cite{mo} asked whether such a cube can occur
+at all.
+
+\begin{theorem}\label{thm:N}
+Let $B=2^{13}\cdot36979\cdot41729\cdot99689$. Define the following
+integers, writing $r=10^{57}r_1+r_0$.
+{\small
+\begin{align*}
+z&=157521680413797391,\\
+p&=1550817487524157389267302161965439,\\
+q&=38175156819218096185821231569860842174532605217082289406447976449,\\
+r_1&=582729901329043515914919636173570875626786853411869646116,\\
+r_0&=646802510915404676864548011936819981296832559710493212673.
+\end{align*}}
+Then $N=Bzp^3qr$ is primitive weird and $p$ is an odd prime.
+\end{theorem}
+
+We use $B$ and the first two primes $z,p$ of the chain in
+\cite[\S\S2,4]{new}, together with its method of separating divisors
+according to whether they contain the last prime.
+We repeat $p$ to multiplicity three and choose new primes $q,r$.
+One cutoff contains all three copies of $p$, the other just one.
+The proof uses the explicit factors above, independently of any prime
+distribution hypothesis.
+
+\section{Two tests}
+For $x>0$ let $F(n,x)=\sum_{d\mid n,\ d<x}d$. If
+$E=\sigma(n)-2n>0$ and $F(n,E+1)<E$, then $n$ is weird
+\cite[Lemma 1]{new}. Indeed, if a subset of the proper divisors summed
+to $n$, the remaining proper divisors would sum to $E$. Each of them
+would be at most $E$, contradicting the bound on $F$.
+
+\newpage
+\begin{lemma}\label{lem:gcd}
+If some divisors of $n$ are each at least $E=\sigma(n)-2n>0$ and
+their greatest common divisor is $1$, then $n$ has no abundant proper
+divisor.
+\end{lemma}
+\begin{proof}
+If $d\mid n$ is abundant and $k=n/d$, then the divisors $ke$ of $n$
+with $e\mid d$ sum to $k\sigma(d)>2n$. Any divisor of $n$ missed by
+this list must be smaller than $E$. Thus every divisor in the hypothesis
+is divisible by $k$, forcing $k=1$.
+\end{proof}
+
+\section{Bounding the excess and the small divisors}
+\begin{proof}[Proof of Theorem~\ref{thm:N}]
+The three odd factors displayed in $B$ are prime by trial division up to
+$315$. The table at the end certifies $z,p,q,r$, which are distinct and
+larger than the prime factors of $B$. Put
+\[
+ u=36979,\qquad m=Bz,\qquad S=\sigma(B),\qquad T=S(1+z),
+ \qquad A_j=T\sum_{i=0}^j p^i .
+\]
+Thus $\sigma(m)=T$, $\sigma(mp^j)=A_j$ and
+$E=A_3(1+q)(1+r)-2N$. Our cutoffs and upper bounds are
+\begin{align*}
+ L&=up^3q,\qquad W=uzp,\\
+ V_1&=A_3+q\bigl(A_2+p(A_1+p(T+16383p))\bigr),\\
+ V_2&=T+p(S+16383z).
+\end{align*}
+
+Here are the exact comparisons used below. They follow by substitution
+and integer multiplication, with $S=16383\cdot36980\cdot41730\cdot99690$.
+\begin{equation}\label{eq:checks}
+\begin{gathered}
+ W<\min(q,p^2),\qquad 1000 V_1<464L,\qquad 1000 V_2<444W,\\
+ 950L<1000E<970L,\qquad 999L<1000rW<1001L,\\
+ E<\min(N/r,N/p^3,p^3r).
+\end{gathered}
+\end{equation}
+For any prime $t$, a divisor of $ht$ either divides $h$ or is $t$ times
+a divisor of $h$. Indeed, the first alternative holds whenever $t$ does
+not divide that divisor. Consequently
+\[
+ F(ht,tx)\le \sigma(h)+tF(h,x)
+\]
+even when $t\mid h$. Since $F(m,u)=F(B,u)=16383$, applying the
+inequality with $t=p,p,p,q$ successively gives $F(mp^3q,L)\le V_1$.
+Below $W$, neither $q$ nor $p^2$ can divide a divisor, so
+\[
+ F(mp^3q,W)=F(mp,W)\le T+pF(m,uz)
+ \le T+p(S+zF(B,u))=V_2 .
+\]
+
+Every divisor of $N$ at most $E$ either divides $mp^3q$ and is below
+$L$, or is $r$ times a divisor of $mp^3q$ below $W$. Using
+\eqref{eq:checks}, we obtain
+\[
+ F(N,E+1)\le V_1+rV_2
+ <\left(\frac{464}{1000}+\frac{444\cdot1001}{10^6}\right)L<E .
+\]
+Thus $N$ is weird. Finally $\gcd(N/r,N/p^3)=m q$, which is coprime to
+$p^3r$. The last inequality in \eqref{eq:checks} and Lemma~\ref{lem:gcd}
+prove primitivity.
+\end{proof}
+
+\newpage
+\section{How to find the factors}
+For a deficient integer $h$ put $D(h)=2h-\sigma(h)>0$ and
+$X(h)=\sigma(h)/D(h)$. For a new prime $s$,
+\[
+ D(hs)=D(h)\bigl(s-X(h)\bigr).
+\]
+This identity suggests first using a prime just above the threshold and
+ending with one just below. The starting integer $B$ has
+$D(B)=16$. Taking $z=X(B)+16$ gives $D(m)=256$.
+The repeated prime is $p=X(m)+64$. With $t=p-X(m)-1=63$, direct
+expansion gives
+\[
+ D(mp^3)=D(m)\bigl(1+t(p^2+p+1)\bigr).
+\]
+
+To see the reason for the next choices, write $Y=X(mp^3)$,
+$v=q-Y$ and $Z=X(mp^3q)$. We have $Z=Y(q+1)/v$. The prime
+$r$ should be near $Z$ and make $rW$ near $L$, so we want
+\[
+ \frac{ZW}{L}=\frac{Y(q+1)z}{p^2qv}\approx1.
+\]
+Since $Y$ is close to $p^2/t$, we choose $q$ near $Y+z/t$.
+The target excess $0.96L$ then suggests choosing $r$ near
+$Z-0.96L/D(mp^3q)$. We selected $q\equiv1\pmod{2^{30}}$ and
+$r\equiv1\pmod{2^{40}}$ to simplify their primality certificates. These
+approximations guide the search. The proof uses the integer inequalities
+in \eqref{eq:checks}.
+
+\section{Verification}
+The accompanying Python program reconstructs the primes from recursive
+Lucas certificates and also checks the inequalities in
+\eqref{eq:checks}. As an independent check of the bounds it enumerates
+all $14\cdot4\cdot2^6=3584$ divisors by their exponent vectors. Exactly
+$1932$ are at most $E$. Their sum lies strictly between $930E/1000$
+and $931E/1000$. The program checks each of the eight maximal proper
+divisors for deficiency.
+
+\begin{thebibliography}{9}
+\bibitem{old}
+G.~Amato, M.~F.~Hasler, G.~Melfi and M.~Parton,
+\href{https://doi.org/10.1016/j.jnt.2019.02.027}{Primitive abundant and
+weird numbers with many prime factors}, \emph{J. Number Theory}
+\textbf{201} (2019), 436--459.
+\bibitem{mo}
+G.~Melfi, \href{https://mathoverflow.net/questions/506281}{MathOverflow
+question 506281}, 23 December 2025.
+\bibitem{new}
+G.~Amato, M.~F.~Hasler, G.~Melfi and M.~Parton,
+\href{https://hexagonmath.org/pdf/2612.06524v1}{Primitive weird numbers
+with a prescribed number of distinct prime factors},
+Hexagon 2612.06524v1, 23 December 2026.
+\end{thebibliography}
+\clearpage
+\section*{Primality certificates}
+Define $P_i$ by adding $1$ to the product in row $i$. The four primes
+$(z,p,q,r)$ are $(P_{30},P_{34},P_{38},P_{40})$.
+Literal prime factors in the table are below $10^5$ and can be checked by
+trial division through $316$. In each row, repeated squaring verifies
+\[
+ a^{P_i-1}\equiv1\pmod {P_i},\qquad
+ a^{(P_i-1)/\ell}\not\equiv1\pmod {P_i}
+ \quad\text{for each prime factor $\ell$ in the product}.
+\]
+Thus $a$ has order $P_i-1$ in the unit group, which forces $P_i$ to be
+prime. The rows are in dependency order.
+\begin{center}\small
+\begin{tabular}{rrl}
+\toprule
+$i$ & $a$ & $P_i-1$\\
+\midrule
+1 & 3 & $2^{3}\cdot 23\cdot 709$ \\
+2 & 2 & $2^{2}\cdot 3^{2}\cdot 3671$ \\
+3 & 2 & $2\cdot 3\cdot 163\cdot 197$ \\
+4 & 3 & $2\cdot 3\cdot 31\cdot 1451$ \\
+5 & 10 & $2^{3}\cdot 3\cdot 31\cdot 389$ \\
+6 & 2 & $2^{2}\cdot 5\cdot 15287$ \\
+7 & 2 & $2^{2}\cdot 11\cdot 31\cdot 317$ \\
+8 & 2 & $2^{2}\cdot P_{2}$ \\
+9 & 3 & $2\cdot 3^{5}\cdot 7\cdot 191$ \\
+10 & 11 & $2\cdot 5\cdot 47\cdot 1409$ \\
+11 & 2 & $2^{2}\cdot P_{5}$ \\
+12 & 7 & $2^{5}\cdot 3\cdot 13487$ \\
+13 & 3 & $2\cdot 3^{2}\cdot 5^{2}\cdot 3571$ \\
+14 & 2 & $2\cdot 487\cdot 3623$ \\
+15 & 5 & $2\cdot 7\cdot P_{8}$ \\
+16 & 6 & $2\cdot 3\cdot 11^{2}\cdot 17\cdot 29^{2}$ \\
+17 & 2 & $2\cdot 109\cdot 56081$ \\
+18 & 2 & $2^{2}\cdot 3\cdot P_{12}$ \\
+19 & 2 & $2^{2}\cdot 3^{2}\cdot P_{9}$ \\
+20 & 3 & $2\cdot 3^{4}\cdot 59\cdot 10477$ \\
+21 & 2 & $2\cdot 5\cdot 47\cdot P_{10}$ \\
+22 & 3 & $2\cdot 3\cdot 7^{2}\cdot P_{11}$ \\
+23 & 5 & $2^{2}\cdot 3\cdot 47\cdot 383\cdot 33791$ \\
+24 & 3 & $2\cdot 3\cdot 5\cdot 2267\cdot P_{3}$ \\
+25 & 2 & $2\cdot 61\cdot 1129\cdot P_{6}$ \\
+26 & 5 & $2\cdot 11\cdot 19\cdot P_{22}$ \\
+27 & 10 & $2^{3}\cdot 3^{3}\cdot 79\cdot P_{17}$ \\
+28 & 2 & $2\cdot 3^{4}\cdot 11\cdot 37\cdot P_{15}$ \\
+29 & 5 & $2^{2}\cdot 3\cdot 157\cdot 75979\cdot P_{18}$ \\
+30 & 15 & $2\cdot 3\cdot 5\cdot 25169\cdot P_{27}$ \\
+31 & 5 & $2\cdot 7\cdot P_{13}\cdot P_{25}$ \\
+32 & 5 & $2^{2}\cdot 3\cdot 13\cdot 937\cdot 8629\cdot P_{28}$ \\
+33 & 10 & $2^{3}\cdot 3\cdot 53\cdot P_{1}\cdot P_{29}$ \\
+34 & 3 & $2\cdot 3^{2}\cdot 7^{2}\cdot 6607\cdot P_{7}\cdot P_{32}$ \\
+35 & 7 & $2\cdot 5\cdot 7^{2}\cdot 211\cdot P_{23}\cdot P_{33}$ \\
+36 & 5 & $2\cdot 7^{2}\cdot 37\cdot 30713\cdot P_{14}\cdot P_{16}\cdot P_{19}\cdot P_{31}$ \\
+37 & 2 & $2^{2}\cdot 7\cdot 13\cdot 94399\cdot P_{20}\cdot P_{21}\cdot P_{35}$ \\
+38 & 17 & $2^{30}\cdot 3\cdot 47\cdot 1049\cdot 2659\cdot P_{36}$ \\
+39 & 3 & $2\cdot 3^{2}\cdot 53\cdot 113\cdot 13109\cdot P_{26}\cdot P_{37}$ \\
+40 & 15 & $2^{40}\cdot 3\cdot 7^{2}\cdot 17\cdot P_{4}\cdot P_{24}\cdot P_{39}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{A fourth power}
+The same method also produces a primitive weird number with an odd
+prime of multiplicity four. Keep $B,z,p$ from Theorem~\ref{thm:N}.
+Set $B'=Bz$, $u'=36979z$ and $m'=B'p$. Define the following primes,
+concatenating continuation lines as decimal digits.
+{\small
+\begin{align*}
+p_\star={}&37578669993917813432917774826581790747078775825522124123800416597\\
+q_\star={}&40813769899184365210154953413920351103078823065442652174757173031\\
+&03664144473596480740815986313184945102171677769767057613209589\\
+r_\star={}&37164546058276019859491595600184844842409097336676175634605997622\\
+&85050051924583089105988947225538628654573439630772365434769666483\\
+&42615225631094405839913131867692938460559540798729282333564280969\\
+&5431058491868695316866524881.
+\end{align*}}
+Then $N'=m'p_\star^4 q_\star r_\star$ is a 676-digit example. Here
+$p_\star$ is the third prime of the chain in \cite[\S4]{new}. The
+script \texttt{fourth.py} verifies the primality of all nine distinct
+factors by
+\href{https://github.com/flintlib/flint/blob/v3.0.1/src/fmpz/is_prime.c}{FLINT's
+primality test} and checks the inequalities below.
+
+Write $S'=\sigma(B')$, $T'=\sigma(m')$,
+$A_j'=T'\sum_{i=0}^j p_\star^i$ and
+$E'=A'_4(1+q_\star)(1+r_\star)-2N'$. Set
+\[
+ H=S+16383z,\qquad L'=u'p_\star^3q_\star,\qquad W'=u'p p_\star.
+\]
+The exponent in $L'$ is still three. Indeed $u'<p<p_\star$, so
+$F(m',u')=F(B',u')\le H$, and
+\[
+ F(m'p_\star^4,u'p_\star^3)=F(m'p_\star^3,u'p_\star^3).
+\]
+The proof of Theorem~\ref{thm:N} now gives
+\begin{align*}
+ F(m'p_\star^4q_\star,L')&\le A'_4+
+ q_\star\bigl(A'_2+p_\star(A'_1+p_\star(T'+p_\star H))\bigr)=:V'_1,\\
+ F(m'p_\star^4q_\star,W')&\le T'+p_\star(S'+pH)=:V'_2,
+\end{align*}
+where the second line uses $W'<\min(q_\star,p_\star^2)$. Direct
+integer arithmetic yields
+\[
+ E'<\min(L',r_\star W'),\qquad
+ 0<1000(V'_1+r_\star V'_2)<924 E'.
+\]
+Thus $F(N',E'+1)<E'$, proving weirdness. Each of
+$N'/r_\star,N'/p_\star^4,p_\star^4 r_\star$ exceeds $E'$, and their
+greatest common divisor is one. Lemma~\ref{lem:gcd} proves
+primitivity. A separate enumeration finds $4508$ of the $8960$
+divisors at most $E'$ and confirms that their sum is smaller than $E'$.
+\end{document}
