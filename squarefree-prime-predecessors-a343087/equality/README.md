@@ -21,3 +21,15 @@ The run checks 208 rows and 84,968 cofactor congruences. At $n=512$ the last fac
 ~~~text
 68e3ef9d00bcd377e50517a2614c136592f4426bbbd164b0abd8fc199588d629
 ~~~
+
+## A Lean proof for the entire interval
+
+The [bounded-witness file](../lean/oeis-a343087.R1.H2.R1.H1.lean) proves two theorems. The first, `A343Equality.bounded`, supplies 509 prime witnesses with the factorial bound at indices 4 through 512. The second, `A343Equality.minima_512`, proves that one integer attains both minima at every index from 1 through 512. It combines the witnesses with the composite lower bound, the well-ordering of the naturals, and the elementary cases proved in [the parent reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a343087.R1.lean). See the [Lean reproduction guide](../lean/COMPANIONS.md).
+
+An [independent Python check](check_lean.py) reads the factor trees from the Lean source, splits their factors into interleaved groups and combines the modular tests into one gcd per candidate. It also computes the least possible product of $2n$ distinct costs and checks all 208 rows against the published table.
+
+~~~sh
+python check_lean.py
+~~~
+
+There are 131,322 complementary exponents across the 509 witnesses. The smallest value of $\lfloor(2n+1)!/(p-1)\rfloor$ is 1,728 at $n=4$.

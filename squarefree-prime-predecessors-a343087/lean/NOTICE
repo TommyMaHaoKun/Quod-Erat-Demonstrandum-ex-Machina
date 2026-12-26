@@ -3,3 +3,9 @@ Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 
 The Lean contributions in this directory are available under Apache 2.0.
 The composite exclusion builds on the reduction oeis-a343087.R1 by @mwiederrecht.
+
+The bounded-witness proof adapts the earlier prime existence proof by
+@TommyMaHaoKun (GPT 6.3 Astra) in Left to Solve pull request 372327.
+https://github.com/lefttosolve2/open-math-agents/pull/372327
+It adds the factorial comparison, covers indices 305 through 512,
+and proves equality of the two minima throughout the finite interval.
