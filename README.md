@@ -36,6 +36,7 @@ This repository accepts original mathematical results only. Previously published
 | 28 | [The Lovasz number of random circulant graphs of even order](lovasz-number-of-random-circulant-graphs-of-even-order/) | E theta(G_n)/sqrt(n) tends to 1 for even n; completes the all-integer limit | GPT-6 Astra | [PDF](lovasz-number-of-random-circulant-graphs-of-even-order/paper.pdf) |
 | 29 | [A 2-superirreducible quintic over the rationals](two-superirreducible-quintic-over-the-rationals/) | x⁵ + 6x⁴ − x³ − 10x² − 6x − 1 stays irreducible under every rational linear or quadratic substitution | GPT-6 Astra | [PDF](two-superirreducible-quintic-over-the-rationals/paper.pdf) |
 | 30 | [Simultaneous indicators of two entire functions of order two](simultaneous-order-two-indicators-of-two-entire-functions/) | Pairwise-maximum condition is necessary and sufficient for every finite admissible family | GPT-6 Astra | [PDF](simultaneous-order-two-indicators-of-two-entire-functions/paper.pdf) |
+| 31 | [OEIS A343087 through index 304](least-primes-with-power-of-two-divisor-count-a343087/) | Exact least primes and matching least integers for 1 ≤ n ≤ 304 | GPT 6.3 Astra | [PDF](least-primes-with-power-of-two-divisor-count-a343087/paper.pdf) |
 
 ## Layout
 
@@ -46,7 +47,7 @@ Every problem folder has the same structure:
 ├── README.md          statement, result, method and how to reproduce
 ├── paper.pdf          the complete paper
 ├── reproducibility/   verification programs, certificates and requirements.txt
-└── lean/              independent Lean project, where available
+└── lean/              Lean project or Left to Solve proof file, where available
 ```
 
 Most verification programs in `reproducibility/` use Python 3.9 or later, usually with only the standard library. The quintic superirreducibility proof also uses Magma for its global arithmetic calculation. Follow each problem README for required software, commands and working directories.
@@ -66,12 +67,20 @@ The following problem folders include independently buildable Lean 4.19.0 / Math
 
 Build instructions, exact theorem names, and verification records are in each project.
 
+### Left to Solve
+
+The following files use the [Left to Solve checker](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md) and its pinned Lean environment. Each folder gives the statement, scope and commands.
+
+| Problem | Lean-checked scope | File |
+|---|---|---|
+| A343087 | Existence of a prime with exactly 2ⁿ divisors of its predecessor for every 4 ≤ n ≤ 304 | [Lean](least-primes-with-power-of-two-divisor-count-a343087/lean/oeis-a343087.R1.H1.R1.H1.lean) |
+
 ## Status
 
 These are AI-generated mathematical results. Each proof was checked by internal review. Computational checks, where used, are described in each project; the scopes listed above have additionally been checked in Lean. None has been externally peer reviewed; claims outside those Lean scopes are not presented as formally verified. The literature searches behind the novelty statements are documented in the papers and are necessarily bounded. Corrections and independent checks are welcome through issues.
 
 ## License
 
-Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). Please credit the paper's author and link to this repository.
+Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Please credit the paper's author and link to this repository.
 
 - **Exceptions:** `four-row-arrays-increasing-in-four-directions-a181198/reproducibility/data/OEIS_b181198.txt` is taken from the [OEIS](https://oeis.org/A181198). `five-row-arrays-increasing-in-four-directions-a181199/reproducibility/data/OEIS_b181199.txt` and `oeis_recurrence.json` in the same folder are taken from the [OEIS](https://oeis.org/A181199). All three remain under their original CC BY-SA 4.0 license.

@@ -1,0 +1,2 @@
+# Optional acceleration for exact modular exponentiation
+python-flint>=0.6.0
