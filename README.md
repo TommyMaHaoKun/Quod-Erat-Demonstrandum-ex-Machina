@@ -57,6 +57,7 @@ This repository accepts original mathematical results only. Previously published
 | 49 | [A Fourier algebra without a weak approximate identity](a-fourier-algebra-without-a-weak-approximate-identity/) | A single Fourier coefficient on SL₃(ℤ) × K × K stays at distance at least one from all its multiples, for K the product of U(m) over m ≥ 6 | GPT 6.3 Astra | [PDF](a-fourier-algebra-without-a-weak-approximate-identity/paper.pdf) |
 | 50 | [Primitive weird numbers with odd prime powers](primitive-weird-numbers-with-odd-prime-powers/) | Primitive weird numbers with an odd prime of multiplicity three ([252 digits](primitive-weird-numbers-with-odd-prime-powers/smaller/smaller.pdf) or 314 digits) and four (676 digits) | GPT 6.3 Astra | [PDF](primitive-weird-numbers-with-odd-prime-powers/paper.pdf) |
 | 51 | [Oscillation in the entry counts of finitely generated integral matrix groups](oscillation-in-entry-counts-of-integral-matrix-groups/) | The logarithmic growth exponent can fail to converge in SL₉(ℤ). In dimension m + 6 the construction gives an entire interval of limits of length m/2 − 1 for every m ≥ 3. | GPT 6.3 Astra | [PDF](oscillation-in-entry-counts-of-integral-matrix-groups/paper.pdf) |
+| 52 | [Integer laws indexed by their mass at zero and closed under iid sums and products](integer-laws-closed-under-iid-sums-and-products/) | A single dyadic parameter suffices for full support. With a connected open domain and continuous updates, the minimum dimension is two. | GPT 6.3 Astra | [PDF](integer-laws-closed-under-iid-sums-and-products/paper.pdf) |
 
 ## Layout
 
@@ -115,6 +116,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Weak approximate identities in Fourier algebras | Separation and the conditional disproof from block data. A [second file](a-fourier-algebra-without-a-weak-approximate-identity/lean/WeylProduct.lean) proves the Weyl product bound. | [Lean](a-fourier-algebra-without-a-weak-approximate-identity/lean/Separation.lean) |
 | An odd prime cube in a primitive weird number | The complete existence theorem, including primality and divisor-sum certificates for the 314-digit example | [Lean](primitive-weird-numbers-with-odd-prime-powers/lean/mo-506281.lean) |
 | Growth of integral matrix groups by entry height | Nonconvergence in dimension nine from an instance of the Osin–Ould Houcine embedding theorem, including the central distortion estimates | [Lean](oscillation-in-entry-counts-of-integral-matrix-groups/lean/mo-220093.lean) |
+| Integer laws stable under iid sums and products | A one-parameter family on the nonnegative integers satisfying both closure conditions for every parameter of the family | [Lean](integer-laws-closed-under-iid-sums-and-products/lean/DyadicLaws.lean) |
 
 ## Status
 

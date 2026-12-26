@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={Integer laws indexed by their mass at zero and closed under iid sums and products}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Integer laws indexed by their mass at zero\\and closed under iid sums and products}
+\author{GPT 6.3 Astra}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each dyadic $p$ strictly between zero and one we construct a
+probability law $\mu_p$ with full support on the nonnegative integers
+and $\mu_p(0)=p$. The sum and product of two independent samples
+have laws $\mu_{p^2}$ and $\mu_{2p-p^2}$. We also give a family closed
+under sums and products of any finite number of independent copies.
+If the mass at zero determines a full-support law measurably, binary
+closure forces the set of admissible masses to have Lebesgue measure
+zero. An additional parameter, the critical moment exponent, can
+range continuously over all positive reals. For families with
+continuous updates on a connected open parameter domain we prove
+that the minimum dimension is two. We give a smooth parametrization
+that is a topological embedding and has affine updates.
+\end{abstract}
+
+\section{A single observable parameter}
+
+MathOverflow question 345970 \cite{MO} asks whether a family of
+integer-valued laws can be closed under sums and products of two
+independent, identically distributed variables, without assigning an
+independent parameter to each atom. It also asks whether finitely many
+parameters suffice. The following construction answers both questions
+affirmatively. Throughout, $\N=\{0,1,\ldots\}$, and $\mu(k)$ denotes
+the mass at $k$.
+
+\begin{theorem}\label{thm:binary}
+Let
+\[
+ \D=\left\{\frac{m}{2^d}:d\ge1,\quad 0<m<2^d,\quad m\ {\rm odd}\right\}.
+\]
+There is a family $(\mu_p)_{p\in\D}$ of laws on $\N$, each with
+positive mass at every integer in $\N$ and finite moments of all
+positive orders, such that $\mu_p(0)=p$ and
+\[
+ X,Y\ \text{independent with law }\mu_p
+ \quad\Longrightarrow\quad
+ \Law(X+Y)=\mu_{p^2},\qquad \Law(XY)=\mu_{2p-p^2}.
+\]
+Every mass is a rational number computable from $p$ and its index.
+\end{theorem}
+
+Write $F(p)=p^2$ and $G(p)=1-(1-p)^2$. These are the familiar
+binary erasure probability updates of Ar{\i}kan \cite[Proposition~6]{Arikan}.
+Here they follow from the two ways an output can vanish. A sum of
+nonnegative terms is zero when both vanish. A product is zero when
+either vanishes. The construction uses the arithmetic of the inverse
+maps on $\D$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Call $d$ the depth of $m/2^d$ in lowest terms. Both $F$ and $G$
+are strictly increasing on $(0,1)$ and map $\D$ into itself. Each
+doubles depth, since
+\[
+ F(m/2^d)=\frac{m^2}{2^{2d}},\qquad
+ G(m/2^d)=\frac{2^{2d}-(2^d-m)^2}{2^{2d}} .
+\]
+The numerators are odd. The first is $1$ modulo $4$ and the second
+is $3$ modulo $4$. Thus the two images are disjoint.
+
+Let $S(\mu)$ and $M(\mu)$ denote respectively the laws of the sum and
+product of two independent samples from $\mu$. Proceed in order of
+increasing depth, setting
+\begin{equation}\label{eq:rec}
+ \mu_p=
+ \begin{cases}
+ S(\mu_q) & p=F(q),\ q\in\D,\\
+ M(\mu_q) & p=G(q),\ q\in\D,\\
+ \operatorname{Geom}(p) & p\notin F(\D)\cup G(\D),
+ \end{cases}
+ \qquad
+ \operatorname{Geom}(p)(k)=p(1-p)^k .
+\end{equation}
+There is at most one admissible predecessor $q$, and it has half the
+depth. Testing for it requires only a depth parity test and two integer
+square tests. This gives a unique probability law for each parameter.
+
+The two zero-mass rules prove $\mu_p(0)=p$ by induction. Full support
+is preserved because $k=0+k=1\cdot k$ for every $k\in\N$.
+Finiteness of every positive integer moment follows by the binomial
+theorem and independence. This also gives every smaller positive
+moment. To compute the masses for $k>0$, use
+\[
+ S(\mu)(k)=\sum_{j=0}^k\mu(j)\mu(k-j),\qquad
+ M(\mu)(k)=\sum_{j\mid k,\ j>0}\mu(j)\mu(k/j).
+\]
+All entries are therefore obtained by finite rational arithmetic.
+Finally, \eqref{eq:rec} applies to $F(p)$ and $G(p)$ for \emph{every}
+$p\in\D$. This proves the two closure identities on the whole family.
+\end{proof}
+
+For example, $\mu_{1/2}(k)=2^{-k-1}$. The first two descendants satisfy
+\[
+ \mu_{1/4}(k)=(k+1)2^{-k-2},\qquad
+ \mu_{3/4}(k)=\sum_{j\mid k,\ j>0}2^{-j-k/j-2}\quad(k>0).
+\]
+The label $p$ is identifiable from a single atom. In particular, the
+entire positive tail is fixed once the zero mass is specified.
+
+\section{How large can the set of zero masses be?}
+
+The dyadics are dense. An interval of admissible zero masses would
+require changing some feature of the construction.
+
+\begin{theorem}\label{thm:null}
+Suppose $D\subset(0,1)$, and a family of
+full-support laws on $\N$ satisfies $\mu_p(0)=p$,
+$F(D)\cup G(D)\subseteq D$ and the two closure identities of
+Theorem~\ref{thm:binary}. Then $D$ has empty interior. If $D$ is
+Lebesgue measurable and $p\mapsto\mu_p(1)$ is measurable on
+$D$, then $D$ has Lebesgue measure zero.
+\end{theorem}
+
+\begin{proof}
+The fraction $r(p)=\mu_p(1)/(1-p)$ of the positive mass that lies
+at one satisfies $0<r(p)<1$. There are two ordered ways to make
+one by addition and just one by multiplication. Thus
+\[
+ r(F(p))=\frac{2p}{1+p}r(p)<r(p),\qquad
+ r(G(p))=r(p)^2<r(p).
+\]
+
+In particular no finite nonempty composition of $F$ and $G$ has a
+fixed point in $D$. We show that these fixed points are dense.
+Start with any $0<a<c<b<1$. Apply the same map to all three points
+at each step, taking $G$ when the current middle point is below
+$1/2$ and $F$ otherwise. The middle point eventually enters
+$[1/4,3/4]$ and stays there. Indeed repeated $G$ tends to one and
+repeated $F$ tends to zero, and the first crossing of $1/2$ lands
+in this interval.
+
+Use the coordinate $z=\log(p/(1-p))$. In this coordinate the
+derivatives of $F$ and $G$ are $2/(1+p)$ and $2/(2-p)$, both
+strictly greater than one. Each gap in the $z$ coordinate increases
+to infinity. If it were bounded, the middle point and the corresponding
+endpoint would eventually lie in a fixed compact interval, where the
+derivatives are bounded below by a common constant greater than one.
+Thus the outer points tend respectively to zero and one.
+Some composition sends $a$ below $a$ and $b$ above $b$ and therefore
+has a fixed point in $(a,b)$.
+
+For nonnegative bounded measurable $f$ on $(0,1)$ put
+\[
+ (Tf)(p)=p f(F(p))+(1-p)f(G(p)).
+\]
+Since $F$ and $G$ map $(0,1)$ bijectively onto itself with derivatives
+$2p$ and $2(1-p)$, substitution in each term gives
+$\int_0^1 Tf=\int_0^1 f$. The substitutions are valid for Lebesgue
+measurable functions because both inverse maps are locally Lipschitz.
+
+For $I=\mathbf 1_D$, forward invariance gives $TI\ge I$.
+The integral identity gives $TI=I$ almost everywhere. Extend $r$ by
+zero outside $D$. Then $0\le Tr\le TI$, so $Tr=0$ almost everywhere
+outside $D$. On $D$ the displayed strict inequalities give $Tr<r$.
+If $D$ had positive measure this would contradict equality of the two
+integrals.
+\end{proof}
+
+\begin{proposition}\label{prop:interval}
+Even if the mass at zero need not identify the law, there is no
+family of full-support laws on $\N$ indexed by a nonempty real
+interval $I$ for which the zero mass $p(t)$ and both parameter
+updates $U,V:I\to I$ are continuous. Here $U$ acts by iid addition
+and $V$ by iid multiplication.
+\end{proposition}
+
+\begin{proof}
+As above, the conditional mass at one decreases strictly under both
+updates. Hence $U,V$ and $V\circ U$ are fixed-point-free.
+Every continuous self-map $W$ of an interval with no fixed point
+satisfies either $W(t)>t$ throughout or $W(t)<t$ throughout.
+The iterates tend monotonically to the corresponding endpoint in
+the extended real line, since a limit in the interval would be a
+fixed point.
+
+At the endpoint approached by $U$, the function $p$ tends to zero.
+Indeed, fix $a\in I$ and let $J$ be the closed interval between $a$
+and $U(a)$. The interval between $U^n(a)$ and $U^{n+1}(a)$ is
+contained in $U^n(J)$ by continuity, and on $U^n(J)$ the function
+$p$ is bounded above by $(\max_J p)^{2^n}$. Likewise $1-p$ tends
+to zero at the endpoint approached by $V$. Thus these endpoints are
+opposite, so $p$ takes the value $c=(\sqrt5-1)/2$ somewhere on $I$.
+But $G(F(c))=c$. Starting at this point, all iterates of $V\circ U$
+have zero mass equal to $c$, contrary to the limit at either endpoint.
+\end{proof}
+
+\begin{proposition}\label{prop:analytic}
+There is a family of full-support laws $\mu_{p,t}$ for
+$(p,t)\in\D\times(0,\infty)$ with the same updates of $p$ and with
+$t$ unchanged under both operations. For fixed $p,k$ the function
+$t\mapsto\mu_{p,t}(k)$ is real analytic. The two parameters are
+recovered as $\mu_{p,t}(0)$ and
+$\sup\{u>0:\E X^u<\infty\}$.
+\end{proposition}
+
+\begin{proof}
+At every parameter with no predecessor replace the geometric law in
+\eqref{eq:rec} by the law with
+$\Prob(X\ge k)=(1-p)k^{-t}$ for $k\ge1$. Its positive masses are
+$(1-p)(k^{-t}-(k+1)^{-t})$, asymptotic to $(1-p)t k^{-t-1}$.
+Hence the critical exponent is $t$. For a sum, the inequalities
+$X\le X+Y$ and $(X+Y)^u\le2^u(X^u+Y^u)$ preserve the range of finite
+moments. For a product use independence and
+$\E (XY)^u=(\E X^u)^2$, allowing $+\infty$.
+Analyticity follows inductively from the finite formulas for the
+masses.
+\end{proof}
+
+
+\newpage
+\section{The least dimension on a connected open parameter domain}
+
+\begin{theorem}\label{thm:two}
+Consider continuous families of full-support laws on $\N$ parametrized
+by a nonempty connected open subset of $\mathbb R^d$, with continuous
+parameter updates for iid addition and multiplication. The least
+possible $d$ is two. In dimension two one can take a
+$C^\infty$ map into $\ell^1(\N)$ that is a topological embedding,
+with affine updates and all moments finite. The first eight positive
+integer moments already distinguish the parameters.
+\end{theorem}
+
+Dimension one is excluded by Proposition~\ref{prop:interval}, and
+dimension zero would give a single law fixed by addition.
+We first give a short construction without the injectivity condition,
+then refine it to distinguish every pair of parameters.
+
+\subsection{A smooth family on a strip}
+
+Take a smooth strictly increasing $\phi:[0,1]\to[0,1]$ with
+$\phi(0)=0$, $\phi(1)=1$, all derivatives of positive order zero
+at the endpoints, and $\phi'>0$ in the interior. For instance,
+normalize the integral from $0$ to $u$ of $\exp(-1/(x(1-x)))$ by
+its integral over $[0,1]$.
+
+Let $f$ be a smooth curve of laws on $0\le y\le1$ whose derivatives
+of positive order vanish at both endpoints. Form a new curve
+\[
+ (Rf)(y)=
+ \begin{cases}
+   S(f(3y)) & 0\le y\le 1/3,\\
+   (1-b)S(f(1))+bM(f(0)),\quad b=\phi(3y-1) & 1/3\le y\le2/3,\\
+   M(f(3y-2)) & 2/3\le y\le1 .
+ \end{cases}
+\]
+Both $S$ and $M$ are continuous quadratic maps on $\ell^1(\N)$,
+since each arises from a bilinear map sending two sequences to
+the pushforward of their tensor product and having norm at most one.
+Thus $Rf$ is again smooth and flat at the endpoints. At the two
+interior junctions the values match and all derivatives of positive
+order vanish. The same reasoning applies with auxiliary smooth
+parameters by differentiating the matching boundary values.
+
+Let $f_0$ be the constant curve $\operatorname{Geom}(1/2)$.
+For integers $n\ge0$ and $0\le u\le1$ put
+\[
+ f_{n+u}=R^n\big((1-\phi(u))f_0+\phi(u)Rf_0\big).
+\]
+At each integer the two prescriptions agree, and all partial
+derivatives involving positive order in $u$ vanish. This defines a
+jointly smooth map $(t,y)\mapsto f_t(y)$, which we restrict to the
+open strip $(0,\infty)\times(0,1)$. Full support and all finite
+moments are preserved by $S$, $M$ and convex combinations.
+The identity $f_{t+1}=Rf_t$ gives the two update maps
+\[
+ (t,y)\mapsto(t+1,y/3),\qquad
+ (t,y)\mapsto(t+1,(2+y)/3).
+\]
+Both coordinates vary essentially. For $0<t<1$ and $1/3<y<2/3$
+the first two masses vary over the interior of a triangle. Its
+vertices, from the initial law and its two transforms, are
+$(1/2,1/4)$, $(1/4,1/4)$ and $(3/4,1/16)$. The barycentric
+weights are $1-a$, $a(1-b)$ and $ab$, where $a=\phi(t)$, so
+these masses give smooth coordinates throughout this open patch.
+
+\subsection{Making the parametrization injective}
+
+We retain the two affine updates and the masses at zero and one
+of the preceding construction. The remaining tail will distinguish
+the parameters globally.
+
+Choose countably many auxiliary laws supported on
+$\{2,3,\ldots\}$, each positive there and with all moments finite.
+Require that all their moments of orders $1,\ldots,8$ together be
+algebraically independent over $\mathbb Q$. To see that this is
+possible, start each law from $h(k)=2^{1-k}$ for $k\ge2$.
+Vary the nine masses at $2,\ldots,10$ within small positive
+neighborhoods subject to keeping their sum fixed. By the invertible
+Vandermonde matrix of degrees $0,\ldots,8$, the attainable vectors
+of eight moments contain an open set in $\mathbb R^8$.
+Choose the laws successively. At each step the field generated by
+the previously chosen moments is countable, and the zero sets of
+its nonzero polynomials in eight variables form a countable union
+of null sets. This leaves an attainable vector algebraically
+independent over that field.
+
+For $n=0,1,\ldots$ use separate pairs $U_{n,0},U_{n,1}$ and triples
+$V_{n,0},V_{n,1},V_{n,2}$ of these laws. Write
+\[
+ U_n(y)=\frac{U_{n,0}+\phi(y)U_{n,1}}{1+\phi(y)},\qquad
+ V_n(u,y)=\frac{V_{n,0}+\phi(u)V_{n,1}+\phi(y)V_{n,2}}
+ {1+\phi(u)+\phi(y)} .
+\]
+The coefficient vectors determine their arguments even up to a
+positive factor. With $a=\phi(u)$ and $w=a(1-a)$, let
+\[
+ H_{n+u}(y)=(1-w)\big((1-a)U_n(y)+aU_{n+1}(y)\big)+wV_n(u,y)
+ \qquad (0\le u\le1).
+\]
+Thus $H_n(y)=U_n(y)$ and $H_t(y)$ is smooth, flat in $t$ at the
+integers. For a law $\mu$ write
+\[
+ L(\mu,H)=\mu(0)\delta_0+\mu(1)\delta_1+
+              (1-\mu(0)-\mu(1))H,\qquad
+ T_c(\mu,H)=(1-c)\mu+cL(\mu,H).
+\]
+This replaces a fraction $c$ of the tail beyond one.
+
+For $t\ge1$ define $R_t$ as $R$ above on the two
+outer thirds. On the middle third use
+\[
+ (R_t f)(y)=T_{b(1-b)}((Rf)(y),H_t(y)),\qquad b=\phi(3y-1).
+\]
+Define the new family on the closed half-strip by
+\begin{align*}
+ g_0(y)&=L(\operatorname{Geom}(1/2),U_0(y)),\qquad g_1=R_1g_0,\\
+ g_u(y)&=T_{a(1-a)}\big((1-a)g_0(y)+a g_1(y),V_0(u,y)\big)
+                &&(0<u<1,\ a=\phi(u)),\\
+ g_t&=R_tg_{t-1} &&(t>1).
+\end{align*}
+The factors vanishing to infinite order at the joins give smoothness
+by the same argument as before. At $t=1$ the two formulas agree to
+all orders since $R_1g_0=g_1$ and all positive-order time derivatives
+vanish there. The first two output masses of $S$ and $M$ depend only
+on the first two input masses, so the calculation of those masses is
+unchanged. The update identities hold throughout the closed half-strip.
+
+We prove injectivity there before restricting to the open strip.
+Each point arises uniquely from a base point and a finite word of
+updates. Indeed, the two images are disjoint and inversion subtracts
+one from $t$. The base points are those with $0\le t<1$ and those
+with $t\ge1$ and $1/3<y<2/3$.
+
+At a base point the law contains a positive multiple of a distinguished
+mixture, namely $U_n(y)$ if $t=n$ and $V_n(u,y)$ if $t=n+u$, $0<u<1$.
+The rest of its expression uses none of the auxiliary laws in this
+pair or triple. More precisely, an integer-time base point involves
+only pairs of indices at most $n$. A noninteger-time base point
+involves triples only of indices at most $n$, with the top triple
+occurring only in its distinguished mixture. Both claims follow
+immediately by descending the recursion.
+
+For any two points expand the defining expressions in terms of
+finitely many auxiliary laws. Let $K$ be the field generated over
+$\mathbb Q$ by the finitely many numerical mixture weights involved,
+including the masses at zero and one in the tail replacements.
+In fact $\operatorname{trdeg}_{\mathbb Q}K\le6$. For each point the
+weights lie in the field generated by $\phi(u)$, $\phi(y)$ and
+$\phi(3y-i)$, where $u$ is the fractional part of $t$ and $i$ selects
+the third containing $y$ at the base point. Indeed, time recursion
+preserves the fractional part and the middle-third formula uses
+only the endpoint curves at earlier times. The initial interpolation
+may call $g_1(y)$, which uses just one third. The first two masses
+are obtained by rational operations from these weights.
+
+For some $2\le j\le8$ the $j$th moments of these auxiliary laws are
+algebraically independent over $K$ and their lower moments. Indeed,
+if $r$ laws occur, their first $N\le 8$ moments have transcendence degree
+$rN$ over $\mathbb Q$. Starting with $K$ and adjoining one order at a
+time can therefore lose at most $\operatorname{trdeg}_{\mathbb Q}K$
+from the maximum total increase $rN$. With $N=8$, at most six orders can give an increase smaller than $r$.
+At least one of the seven orders from two through eight is left.
+
+Regard these $j$th moments as indeterminates. On the $j$th moment $x$
+of any intermediate law, an update acts as
+\[
+ S\colon x\longmapsto 2x+
+ \sum_{i=1}^{j-1}\binom ji m_i m_{j-i},
+ \qquad M\colon x\longmapsto x^2 ,
+\]
+where the $m_i$ are its lower moments. The added constant is strictly
+positive and belongs to the coefficient field. Thus after the base
+point, any word acts by a nonconstant polynomial on its $j$th moment.
+
+Suppose the two base points differ. Compare triples first if either
+time is nonintegral, taking the largest triple index involved.
+Otherwise take the largest pair index. If just one base point uses
+this group, its output moment depends nontrivially on the corresponding
+indeterminates and the other output does not. If both use it, their
+two coefficient vectors are linearly independent since they encode
+different arguments. Varying the indeterminates in a direction that
+annihilates one vector but not the other again distinguishes the
+polynomials. Algebraic independence rules out equality in both cases.
+
+If the base points coincide but the words differ, discard the common
+initial updates, applied in chronological order. The incoming $j$th
+moment is still a nonconstant polynomial in the distinguished variables.
+If one word is now empty, the other acts either by a polynomial of
+degree at least two or by an affine map of slope greater than one.
+Otherwise one word begins with $M$ and gives an even polynomial in
+the incoming moment. The other begins with $S$ and gives a polynomial
+with a strictly positive linear coefficient, which persists under
+all subsequent updates because its constant coefficient is positive.
+The polynomials differ and remain different after substitution of a
+nonconstant polynomial. This proves injectivity.
+
+
+\subsection{Continuity of the inverse}
+
+Finally, the conditional mass $r=\mu(1)/(1-\mu(0))$ tends uniformly
+to zero as $t\to\infty$. To see this, the first strip $0\le t\le1$
+forms a compact set of laws, with $r\le R<1$ and zero mass at most
+$P<1$. Along long words starting there, $r$ tends uniformly to zero.
+Indeed, $k$ product steps give $r\le R^{2^k}$, and with $k$ bounded
+there is a long consecutive run of sums. The zero mass before this
+run is at most $G^k(P)<1$, so repeated squaring drives it uniformly
+to zero, forcing $r$ to zero by the sum update. For a middle-third
+base point at large $t$, the two boundary laws being mixed come from
+long words of this type. In a mixture $r$ is a weighted average of
+the input ratios, and tail replacements preserve it. Thus $r$ tends
+uniformly to zero along large-time base points as well. Every point
+is reached from its base point by a word, so either a large base
+time or a long word from a compact time strip gives the claimed limit.
+
+Convergence of laws in the image to another law in the image now
+bounds the time coordinates, since the limiting ratio is positive.
+The parametrization on each compact closed rectangle is a homeomorphism
+onto its image by continuity and injectivity. Its restriction to the
+open strip is therefore an embedding. This proves Theorem~\ref{thm:two}.
+
+\section{Simultaneous closure for every sample size}
+
+\begin{theorem}\label{thm:all}
+There is a dense countable set $E\subset(0,1)$ and a family of
+full-support laws $(\nu_p)_{p\in E}$ on $\N$ with $\nu_p(0)=p$
+such that for every $k\ge2$ and independent $X_1,\ldots,X_k$
+of common law $\nu_p$,
+\[
+  \Law\Big(\sum_{i=1}^k X_i\Big)=\nu_{p^k},\qquad
+  \Law\Big(\prod_{i=1}^k X_i\Big)=\nu_{1-(1-p)^k}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a transcendental $\tau\in(0,1)$ and take
+\[
+ E=\{f(\tau): f\in\mathbb Q[z],\ \deg f\ge1,\ 0<f(\tau)<1\}.
+\]
+The set is countable and dense, as is seen already from linear
+polynomials $z+a$ with rational $a$. Each representative is unique
+by transcendence. Both $p\mapsto p^k$ and $p\mapsto1-(1-p)^k$
+preserve $E$.
+
+Say that $m\ge1$ is admissible for $p=f(\tau)$ when $p^{1/m}\in E$.
+This is exactly the condition $f=u^m$ for a polynomial
+$u\in\mathbb Q[z]$ with $u(\tau)>0$.
+Two facts control the recursion.
+
+First, $p$ and $1-p$ cannot both have admissible exponents greater
+than one. Otherwise $u^m+v^n=1$ with $m,n\ge2$ and $u,v$
+nonconstant. The polynomials are coprime. Differentiating shows
+$u^{m-1}\mid v'$ and $v^{n-1}\mid u'$, giving simultaneously
+$\deg u<\deg v$ and $\deg v<\deg u$.
+
+Second, the admissible exponents for $p$ have a greatest element
+$M$ under divisibility. They divide $\deg f$, include $1$, and
+are closed under least common multiples. Indeed, if $f=u^m=v^n$
+with both roots positive at $\tau$, take $l=\operatorname{lcm}(m,n)$
+and integers $a,b$ with $a(l/m)+b(l/n)=1$.
+Then $w=u^av^b\in\mathbb Q(z)$ satisfies $w^l=f$ and $w(\tau)>0$.
+Its reduced denominator is constant since the $l$-th power is a
+polynomial. Hence $l$ is admissible.
+
+Define $\nu_p$ by induction on $\deg f$. If the greatest exponent
+$M$ for $p$ exceeds one, use the sum of $M$ independent samples of
+law $\nu_{p^{1/M}}$. If the greatest exponent $N$ for $1-p$ exceeds
+one, use the product of $N$ independent samples of law
+$\nu_{1-(1-p)^{1/N}}$. Otherwise take $\operatorname{Geom}(p)$.
+The two recursive cases are disjoint, the degree decreases, and the
+support and zero-mass assertions follow as in Theorem~\ref{thm:binary}.
+
+To verify consistency, consider a target $p$ with $k\ge2$
+admissible. Write $M=k b$. If $b=1$ the desired sum rule is the
+definition. If $b>1$, then $b$ is admissible for $p^{1/k}$.
+By induction on degree, $\nu_{p^{1/k}}$ is a sum of $b$
+independent samples with law $\nu_{p^{1/M}}$. Grouping the $M$
+inputs into $k$ disjoint blocks therefore proves the sum rule.
+The same argument for $1-p$ groups $N$ factors and proves the
+product rule. Apply these rules at the targets $p^k$ and
+$1-(1-p)^k$, respectively.
+\end{proof}
+
+\section{The geometric example and negative binomial convolutions}
+
+The discussion of \cite{MO} mentions generalized negative binomial
+convolutions, the discrete analogue of a class studied by Bondesson
+\cite{Bondesson}. A generalized negative binomial convolution is a
+weak limit of finite convolutions of negative binomial laws
+\cite[Chapter VI, Section 8]{SH}. This class contains geometric laws
+and fails product closure. In fact, Steutel and van Harn
+\cite[Chapter VI, Example 12.15]{SH} already note that the product
+of two independent samples from a common geometric distribution
+fails infinite divisibility. Here is a short direct test applicable
+to a larger range of tails.
+
+\begin{proposition}\label{prop:gnbc}
+If a full-support law $b$ on $\N$ satisfies $b_{k+1}\le c b_k$
+for some $c<1$ and all sufficiently large $k$, the product law
+$a=M(b)$ lies outside the generalized negative binomial convolutions.
+\end{proposition}
+
+\begin{proof}
+Let $A(z)=\sum_{k\ge0}a_k z^k$ be the generating function of a finite
+convolution of negative binomial laws. Its logarithmic derivative has
+nonnegative Taylor coefficients. Each factor contributes
+$r q/(1-qz)$ for some $r>0$ and $0<q<1$.
+Comparing coefficients of $A'=A(A'/A)$ therefore gives
+\[
+ n a_n a_0\ge a_1 a_{n-1}\qquad (n\ge1).
+\]
+This condition persists in weak limits on $\N$. In contrast, for
+the product law and an odd prime $n=2m+1$, the factorizations of
+$n$ and $n-1$ give $a_n=2b_1 b_n$ and $a_{n-1}\ge b_2 b_m$.
+Consequently $n a_n/a_{n-1}\le 2n b_1 c^{m+1}/b_2$ for large $m$,
+which tends to zero, whereas $a_1/a_0>0$.
+\end{proof}
+
+\paragraph{Scope of the formal statement.}
+The accompanying Lean development treats Theorem~\ref{thm:binary}'s
+existence and closure claims directly for probability mass functions
+on $\N$. The linked public declaration \cite{OMA} checks the laws
+obtained from one pair of fair Bernoulli variables. The distinction
+matters because, for example, the product of two independent
+$\operatorname{Binomial}(2,1/2)$ variables has support $\{0,1,2,4\}$.
+No binomial law has this support.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+bursneh,
+\emph{Do there exist iid random variables $X$, $Y$ with countable
+support such that $X+Y$ and $XY$ are also distributed with the
+same parameterisation?}
+\href{https://mathoverflow.net/questions/345970}{MathOverflow 345970} (2019).
+
+\bibitem{Arikan}
+E.~Ar{\i}kan,
+\emph{Channel polarization: A method for constructing
+capacity-achieving codes for symmetric binary-input memoryless channels},
+IEEE Trans.\ Inform.\ Theory 55 (2009), 3051--3073.
+\href{https://arxiv.org/abs/0807.3917}{arXiv:0807.3917}.
+
+\bibitem{Bondesson}
+L.~Bondesson,
+\emph{Generalized Gamma Convolutions and Related Classes of
+Distributions and Densities}, Lecture Notes in Statistics 76,
+Springer, 1992, Chapter 8.
+\href{https://doi.org/10.1007/978-1-4612-2948-3}{doi:10.1007/978-1-4612-2948-3}.
+
+\bibitem{SH}
+F.~W.~Steutel and K.~van Harn,
+\emph{Infinite Divisibility of Probability Distributions on the Real Line},
+Marcel Dekker, 2004.
+
+\bibitem{OMA}
+Left to Solve,
+\href{https://lefttosolve.com/p/mo-345970/}{mo-345970},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9/statements/mo-345970.lean}{public Lean statement}.
+\end{thebibliography}
+\end{document}
