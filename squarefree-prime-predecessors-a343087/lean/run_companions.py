@@ -12,7 +12,7 @@ def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("oma", type=Path, help="open-math-agents checkout")
     cli.add_argument("--source", type=Path, default=Path(__file__).resolve().parent,
-                     help="folder containing the signed reduction and both companions")
+                     help="folder containing the signed reduction and all companion modules")
     cli.add_argument("--proof", type=Path,
                      help="optional complete file oeis-a343087.R1.H2.R1.H1.lean")
     cli.add_argument("--out", type=Path, required=True, help="new build directory")
@@ -31,6 +31,7 @@ def main() -> None:
         "OMAReductions/R_oeis_a343087_R1_H2_R1": args.source / "oeis-a343087.R1.H2.R1.lean",
         "MinimaOfBounded": args.source / "MinimaOfBounded.lean",
         "SharpCostComparison": args.source / "SharpCostComparison.lean",
+        "LayeredThreshold": args.source / "LayeredThreshold.lean",
         "CheckCompanions": args.source / "CheckCompanions.lean",
     }
     if args.proof:

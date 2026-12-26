@@ -21,6 +21,10 @@ $$
 
 It also gives the frequency of each leading exponent $Qr-1$ for prime $r\mid k$.
 
+## Lean verification
+
+The [formal proof](../lean/LayeredThreshold.lean) gives the simultaneous divisibility statement in Theorem 1 and both numerical bounds in Corollary 2, including $m-1\ge D_{2n}D_n$ for $\tau(m)>4$. The [verification guide](../lean/COMPANIONS.md) explains how to run the kernel checks. The sharper comparison with $A(6^n)$ and the asymptotics are proved in the paper.
+
 ## Reproduction
 
 Use Python 3.9 or later with its standard library.
