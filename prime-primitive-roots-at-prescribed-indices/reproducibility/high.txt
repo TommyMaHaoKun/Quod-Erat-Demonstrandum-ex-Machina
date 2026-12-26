@@ -1,0 +1,4 @@
+a=41 multiples=916 total=184 unique=180 pairs=2
+a=40 multiples=52471 total=4986 unique=2365 pairs=32417
+a=39 multiples=5466216 total=556561 unique=194338 pairs=7233505
+checked=7265924 largest=4051 (2044423060681,2721771812761)

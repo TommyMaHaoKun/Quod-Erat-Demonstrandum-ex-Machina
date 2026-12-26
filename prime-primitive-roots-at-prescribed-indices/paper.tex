@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,booktabs}
+\usepackage[colorlinks,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\fat}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Ds}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PP}{\mathbb P}
+\title{A prime primitive root for two prime moduli\\at prescribed indices}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdftitle={A prime primitive root for two prime moduli at prescribed indices},pdfauthor={GPT 6.3 Astra}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Writing $p_n$ for the $n$th prime, we show that a prime below $p_n$
+generates both multiplicative groups modulo $p_n$ and $p_{2n}$ whenever
+$n>2$. For $p_n$ and $p_{n+1}$ the corresponding exceptions are precisely
+$1,4,8$. This settles both assertions of OEIS A243847.
+Our argument applies a character sieve simultaneously to the two groups
+and uses the external Lean proof of the Dirichlet generalized Riemann
+hypothesis. A uniform estimate covers all prime pairs $p<q<3p$ with
+$p\ge 2^{42}$. A finite computation improves this threshold to $2^{39}$
+and checks the two prescribed pairings below it.
+\end{abstract}
+
+\section{Common prime primitive roots}
+
+Let $p_1=2,p_2=3,\ldots$ denote the primes. Call a prime $g<p$ a
+\emph{witness} for primes $p<q$ if
+\[
+ \ord_p(g)=p-1,\qquad \ord_q(g)=q-1.
+\]
+For example, $g=2$ witnesses $(p_3,p_6)=(5,13)$.
+
+\begin{theorem}\label{thm:sun}
+\leavevmode
+\begin{enumerate}
+\item For every $n>2$ there is a witness for $(p_n,p_{2n})$.
+\item There is a witness for $(p_n,p_{n+1})$ precisely when
+$n\notin\{1,4,8\}$. For every $n>4$ there is a positive integer $g<p_n$
+which generates both groups.
+\item Every pair $2^{39}\le p<q<3p$ of primes has a witness.
+\end{enumerate}
+\end{theorem}
+
+The first assertion is the conjecture about positivity of A243847
+in \cite{oeis}. It is also the exact question in \cite{lts}. The
+second assertion gives the prime-base refinement in the comments on
+A291690 and includes the second conjecture in A243847. Sun's more
+general questions on unrestricted moduli appear in \cite{sun}.
+An earlier manuscript \cite{near} proved eventual existence of an
+integer generator pair for $p<q<2p$. An exploratory report \cite{sweep}
+tested both prime-base questions through $p_n\le 2\cdot10^6$ and
+identified the size of the finite range as an obstacle to applying an
+unsieved character expansion. The sieve here treats factors of the same
+size on the two sides as separate tests. This leads to a bound that can
+be checked on sets of prime factors before any search for a witness.
+
+For the pairs of prescribed indices, we will need $q<3p$ only when
+$p\ge2^{28}$. Put $L=\log p$. By Dusart \cite[(6.6)]{dusart}, as
+$p>60184$ and $3p>5393$,
+\[
+ \pi(3p)\ge\frac{3p}{\log(3p)-1}>
+ \frac{2p}{L-1.1}\ge 2\pi(p).
+\]
+Indeed $L>19$ and $\log3<1.1$. Thus $p_{n+1}\le p_{2n}<3p_n$
+in the required range.
+
+\section{Weighted character sums}
+
+Let $\Lambda(m)$ be the von Mangoldt function. We use the zero theorem
+for Dirichlet $L$-functions, including the Riemann zeta function. Its
+precise external source is the Lean development \cite{grh}, with the
+independent kernel and statement checks reported by Sutherland
+\cite{mit}. The development is not rebuilt here. The weighted sums
+below follow the approach of Bach \cite{bach} and McGown, Trevi\~no
+and Trudgian \cite{mtt}. We give details for primitive characters of
+arbitrary conductor, as a character modulo the product $pq$ can have
+conductor $pq$.
+
+\begin{lemma}\label{lem:sums}
+For primes $2^{28}\le p<q<3p$, let
+$w(m)=\Lambda(m)(1-m/p)$ on $1\le m<p$ and $X=\sum_{m<p}w(m)$.
+Then
+\[
+ X\ge\frac p2-\frac{\sqrt p}{20}-3.
+\]
+For a pair of characters $\chi_p,\chi_q$ of the two groups, at least
+one of which is nonprincipal, we have
+\[
+ \left|\sum_{m<p}w(m)\chi_p(m)\chi_q(m)\right|
+ \le B,\qquad B=\frac32\sqrt p\log p.
+\]
+\end{lemma}
+
+\begin{proof}
+The principal estimate is \cite[Lemma 1, (3)]{mtt}. For the other
+estimate, omit each principal component, which is $1$ on the entire
+support. The product of the remaining characters is primitive of
+conductor $D=p,q$ or $pq$, since a nonprincipal character modulo a
+prime is primitive and the two local groups are independent by the
+Chinese remainder theorem. In particular $D<3p^2$.
+
+For completeness we prove the following variant of the primitive
+character estimate in \cite{weinberger}. For a nonprincipal primitive
+character $\chi$ of conductor $D$ and $x\ge2$,
+\begin{align}
+ \left|\sum_{m<x}\Lambda(m)\chi(m)(1-m/x)\right|
+ &\le \frac23(\sqrt x+2+3/x)(\log D+3)
+       +\log x+3. \label{eq:bach}
+\end{align}
+Write $a\in\{0,1\}$ for the parity of $\chi$ and let
+\[
+ \Xi(s)=(D/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi),
+ \quad F=\Xi'/\Xi,\quad
+ G(s)=\tfrac12\psi((s+a)/2),
+\]
+where $\psi=\Gamma'/\Gamma$. The entire function $\Xi$ has order one.
+By its Hadamard product, with zeros counted with multiplicity,
+\[
+ F(s)-F(2)=\sum_\rho
+ \left(\frac1{s-\rho}-\frac1{2-\rho}\right).
+\]
+All $\rho$ have real part $1/2$. On the critical line away from zeros,
+$\Re F=0$ by the functional equation. Taking real parts at such a point
+and at $3/2$ gives, with $\rho=1/2+i\gamma$,
+\[
+ \sum_\rho\frac1{1+\gamma^2}=\Re F(3/2).
+\]
+Now $\psi(y)\le\log y$ for $y>0$ by applying Jensen's inequality to
+$\log t$ under the gamma density $t^{y-1}e^{-t}/\Gamma(y)$.
+Furthermore
+\[
+ \left|L'/L(3/2,\chi)\right|\le
+ -\frac{\zeta'(3/2)}{\zeta(3/2)}
+ \le \frac{4+1/4}{1+\sqrt2}<1.8.
+\]
+Here the numerator is bounded by the integral of
+$(\log t)t^{-3/2}$ over $[1,\infty)$ plus its maximum $2/(3e)<1/4$,
+using unimodality. For the denominator sum the first term and the
+integral over $[2,\infty)$. Since $\log(5/4)<1/4$ and $\log\pi>1$,
+\begin{equation}\label{eq:zeros}
+ \sum_\rho\frac1{|\rho(1+\rho)|}
+ \le\frac43\sum_\rho\frac1{1+\gamma^2}
+ \le\frac23(\log D+3).
+\end{equation}
+The first inequality follows by squaring and expanding.
+
+Define
+\[
+ \pr(f)=\frac1{2\pi i}\int_{\Re s=2} f(s)\frac{x^s}{s(s+1)}\,ds.
+\]
+Mellin inversion gives $\pr(1)=1-1/x$ and the weighted character sum
+on the left of \eqref{eq:bach} before taking absolute values is
+$\pr(-L'/L)$. Write the integrand factor as
+\[
+ -L'/L(s,\chi)=-(F(s)-F(2))+(G(s)-G(2))-L'/L(2,\chi).
+\]
+The constant contributes at most $2$, since
+$\sum_{m\ge2}(\log m)m^{-2}<2$ by the same integral estimate.
+For each zero, closing the contour to the left gives
+\[
+ \pr\left(\frac1{s-\rho}-\frac1{2-\rho}\right)
+ =\frac{x^\rho}{\rho(1+\rho)}
+  -\frac{2}{\rho(2-\rho)}
+  +\frac{3}{x(1+\rho)(2-\rho)}.
+\]
+As $|2-\rho|=|1+\rho|\ge|\rho|$, summing the absolute values costs
+at most the first term on the right of \eqref{eq:bach} by \eqref{eq:zeros}.
+To justify integration term by term, for $s=2+it$ the absolute
+integral for one difference is
+\[
+ \ll_x \frac1{1+|\gamma|}
+  \int_{\mathbb R}\frac{dt}{(1+|t|)(1+|t-\gamma|)}
+ \ll_x\frac{\log(2+|\gamma|)}{1+\gamma^2}.
+\]
+Split at $|t|=|\gamma|/2$ and $|t-\gamma|=|\gamma|/2$ for the last
+bound. The majorant is summable by the order-one property of $\Xi$.
+
+Finally, the digamma series gives
+\[
+ G(s)-G(2)=\sum_{j\ge0}\left(
+ \frac1{2+a+2j}-\frac1{s+a+2j}\right).
+\]
+The sum of absolute values is $O(\log(2+|t|))$ on $\Re s=2$,
+by splitting at $j=|t|$. For $b\ge0$ write
+$(s+b)^{-1}=\int_0^1 u^{s+b-1}\,du$ and apply Mellin inversion.
+Thus
+\[
+ \pr(G-G(2))=\int_0^1\frac{u^{a-1}}{1-u^2}
+ \left(u^2(1-1/x)-(1-1/(xu))_+\right)du.
+\]
+Below $1/x$ the integral has absolute value at most $1$. Above
+$1/x$ the expression in parentheses divided by $1-u^2$ equals
+\[
+ -1+\frac{1+u+u^2}{xu(1+u)},
+\]
+which lies in $[-1,1]$. These bounds also dominate the partial
+geometric sums in the integral and give a total at most $1+\log x$.
+This proves \eqref{eq:bach}.
+
+At $x=p$, divide \eqref{eq:bach} by $\sqrt p\,L$. The result is bounded by
+\[
+ \frac23\left(1+\frac2{2^{14}}+\frac3{2^{42}}\right)
+ \left(2+\frac{4.1}{19}\right)
+ +\frac{1+3/19}{2^{14}}<\frac32,
+\]
+as required.
+\end{proof}
+
+\section{The two-modulus sieve}
+
+Keep the hypotheses of Lemma~\ref{lem:sums}. Form a disjoint union
+$\fat$ of the sets of prime divisors of $p-1$ and $q-1$.
+An element $i=(v,\ell)$ records its side $v\in\{p,q\}$ as well as the
+prime $\ell=\ell_i$. Its test requires a nonzero residue modulo $v$ to
+be outside the subgroup of $\ell$th powers. In a cyclic group of order
+$v-1$ all these tests together characterize the generators.
+
+\begin{lemma}\label{lem:sieve}
+Choose $E\subseteq\fat$ and write $t=|E|$, $s=|\fat\setminus E|$,
+\[
+ \delta=1-\sum_{i\notin E}\frac1{\ell_i},
+ \qquad Y(p)=\frac{\sqrt p}{3\log p}.
+\]
+If $\delta>0$ and
+\begin{equation}\label{eq:sieve}
+ A:=2^t\left(2+\frac{s-1}{\delta}\right)<Y(p),
+\end{equation}
+then $(p,q)$ has a witness.
+\end{lemma}
+
+\begin{proof}
+For a set $J\subseteq\fat$ let $I_J$ be the indicator of passing each
+test in $J$. Set $\theta_J=\prod_{i\in J}(1-1/\ell_i)$,
+$S_J=\sum_{m<p}w(m)I_J(m)$ and $V_J=S_J/\theta_J$.
+Orthogonality for the quotient of order $\ell_i$ gives
+\[
+ \frac{I_J(m)}{\theta_J}
+ =\prod_{i\in J}\left(1-\frac1{\ell_i-1}
+ \sum_{\substack{\chi\bmod v_i\\\ord(\chi)=\ell_i}}\chi(m)\right).
+\]
+A nonempty choice of character factors gives a nonprincipal pair,
+because the selected character orders on each individual side are
+distinct primes. Each nonconstant local sum has coefficient norm
+$\ell^1$ equal to $1$. Consequently, writing $W=2^t$,
+Lemma~\ref{lem:sums} gives
+\[
+ V_E\ge X-(W-1)B,\qquad
+ |V_{E\cup\{i\}}-V_E|\le WB\quad(i\notin E).
+\]
+The pointwise inequality
+$I_{\fat}\ge\sum_{i\notin E}I_{E\cup\{i\}}-(s-1)I_E$
+counts failures among the remaining tests. It also holds with equality
+if $s=0$. Hence
+\begin{align*}
+ \frac{S_{\fat}}{\theta_E}
+ &\ge \delta V_E
+   +\sum_{i\notin E}(1-1/\ell_i)(V_{E\cup\{i\}}-V_E)\\
+ &\ge \delta\bigl(X-(A-1)B\bigr),
+\end{align*}
+using $\sum_{i\notin E}(1-1/\ell_i)=s-1+\delta$.
+Since $Y(p)B=p/2$ and $B>\sqrt p/20+3$, condition
+\eqref{eq:sieve} makes the last expression positive. Some prime power
+$g^j<p$ therefore generates both groups. Each subgroup generated by $g$
+contains the corresponding power, so $g$ is a witness.
+\end{proof}
+
+\section{A uniform threshold}
+
+\begin{lemma}\label{lem:large}
+Every pair of primes $2^{42}\le p<q<3p$ has a witness.
+\end{lemma}
+
+\begin{proof}
+Put $r=\max\{\omega(p-1),\omega(q-1)\}$, where $\omega$ counts
+distinct prime factors, and $m=\max(0,r-12)$. On each side put the
+smallest $4+m$ factors in $E$, or all of them if fewer are available.
+At most eight remain on each side, all exceeding $7$. As
+\[
+ \frac1{11}+\frac1{13}+\frac1{17}+\frac1{19}
+ +\frac1{23}+\frac1{29}+\frac1{31}+\frac1{37}<\frac5{12},
+\]
+we have $\delta>1/6$. Since $s\le16$ and $t\le8+2m$,
+\[
+ A\le 2^{8+2m}(2+15\cdot 6)=23552\cdot4^m.
+\]
+The function $Y$ is increasing for $p>e^2$. If $m=0$ then
+$Y(p)\ge Y(2^{42})>23552$, since $\log 2<0.7$.
+Otherwise write $m=1+j$. A number on one of the two sides has
+$13+j$ distinct prime factors. Its first thirteen contribute at least
+\[
+ \prod_{\ell\le41,\ \ell\ {\rm prime}}\ell
+ =304250263527210>3\cdot10^{14},
+\]
+and each further factor exceeds $32$. Since $q<3p$, this gives
+$p>10^{14}32^j$. In particular
+\[
+ Y(p)>
+ \frac{10^7\,5^j}{3(33+3.5j)}
+ \ge\frac{10^7\,4^j}{99}>23552\cdot4^{1+j}.
+\]
+Here $14\log 10<33$, $\log32<3.5$, and
+$(5/4)^j\ge1+j/4$. Lemma~\ref{lem:sieve} applies in both cases.
+\end{proof}
+
+\section{Finite certificates}
+
+All further inequalities in the computer check use integers.
+For $28\le a\le41$, let $b_a$ be the largest integer $b$ with
+\[
+ (21ab)^2<100\cdot2^a.
+\]
+Thus $b_a<Y(p)$ whenever $p\ge2^a$. Put $D_0=2^{32}$ and
+$u(\ell)=\lceil D_0/\ell\rceil$. In estimating $1/\ell$ from above
+we use $u(\ell)/D_0$. Every direct witness test factors both group
+orders by trial division, then accepts a prime $g<p$ precisely when
+\begin{equation}\label{eq:order}
+ g^{(v-1)/\ell}\not\equiv1\pmod v
+ \qquad(v\in\{p,q\},\ \ell\mid v-1,\ \ell\text{ prime}).
+\end{equation}
+This is the usual order criterion, since every proper divisor of $v-1$
+divides $(v-1)/\ell$ for some such $\ell$.
+
+\subsection{All pairs in the three highest blocks}
+
+In each block $2^a\le p<2^{a+1}$, put $b=b_a$. Either modulus $v$
+lies in $[2^a,6\cdot2^a)$. On each side choose the smallest four
+factors for $E$, taking all if there are fewer. Let $T_v$ be the
+remaining prime factors of $v-1$ and define
+\[
+ C(v)=(b-512)\sum_{\ell\in T_v}u(\ell)+256D_0|T_v|,
+ \qquad J=(b-256)D_0.
+\]
+If $C(p)+C(q)<J$ there is a witness. Indeed, when $s=0$ we have
+$A\le256<b$. When $s\ge1$, rearrangement gives
+\[
+ (b-512)\left(1-\sum_{v=p,q}\sum_{\ell\in T_v}
+                      \frac{u(\ell)}{D_0}\right)>256(s-1).
+\]
+Thus $\delta>0$ and $A\le256(2+(s-1)/\delta)<b$.
+
+The remaining pairs are enumerated in \texttt{high.c}. To bound $C$
+at any node, take the already selected prime factors, in increasing
+order, and append the smallest consecutive available primes until
+their product would reach $6\cdot2^a$. This completion has at least
+as many terms as any possible continuation, and each coordinate is
+no larger. Since $u$ is decreasing in the weak sense, the resulting
+score is an upper bound. Let $C_*$ denote this bound with no factors
+fixed. The search starts with the factor $2$ and branches on whether
+the next prime is present or absent. A node with upper bound below
+$J-C_*$ can be discarded. At depth $35$ or once the chosen factors
+already reach $J-C_*$, the program checks all multiples of their
+product as candidates for $v-1$. Allowing previously excluded factors
+at this step merely repeats candidates. Each modulus is tested for
+primality and its true score computed. We retain distinct primes with
+$C(v)\ge J-C_*$.
+
+Sorting these primes by descending score permits a direct check of
+every pair with $C(p)+C(q)\ge J$, $2^a\le p<2^{a+1}$ and $p<q<3p$.
+The following counts include the maximum least witness among pairs
+tested by \eqref{eq:order}.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$a$ & $b_a$ & Distinct moduli & Direct pairs & Maximum\\
+\midrule
+39 & 9053  & 194338 & 7233505 & 4013\\
+40 & 12483 & 2365 & 32417 & 4051\\
+41 & 17223 & 180 & 2 & 31\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent enumeration in \texttt{verify-high.py} branches on the
+next included prime and uses a different stopping rule.
+\texttt{verify-order.c} checks the resulting pairs by ordinary modular
+exponentiation. All $7265924$ direct pairs pass. Together with
+Lemma~\ref{lem:large} this proves part 3 of Theorem~\ref{thm:sun}.
+
+\subsection{The prescribed pairs in lower blocks}
+
+The program \texttt{stream.c} reads two lists of primes, advancing once
+in the first and twice in the second for each successive $n$. The variant
+\texttt{adjacent.c} uses consecutive entries of a single list. Each
+list is obtained by a segmented sieve of Eratosthenes. The first odd
+prime in a list is $3$, which is the prime of index $2$. The routine
+for the doubled indices first consumes $3$ from the second list, so at
+$n=2$ it reads $p_2=3$ and $p_4=7$.
+
+Below $p=2^{28}$ we test all relevant indices directly. In each
+subsequent block $2^a\le p<2^{a+1}$ the program classifies $p-1$ and
+$q-1$ by their prime factors up to $31$, including the mandatory $2$.
+For each of the resulting $1024$ possibilities on either side,
+append successive primes starting at $37$ until multiplying in a
+further prime would exceed $2^{a+1}$ or $6\cdot2^a$, respectively.
+As before, these extensions maximize the number of further factors
+and dominate their reciprocal contributions.
+
+For $k=0,\ldots,6$ take as $E$ the actual factors among the first
+$k$ primes on both sides. Thus $t$ is known exactly. The computed
+remainder size $s'$ bounds $s$ from above. Write
+$\Delta=D_0-\sum u(\ell)$ for the remaining factors in the extended
+lists, counted separately on the two sides. If $s'=0$ it suffices that
+$W=2^t\le b_a$. Otherwise use the integer test
+\[
+ \Delta>0,\qquad b_a\ge2W,\qquad
+ (b_a-2W)\Delta\ge W(s'-1)D_0 .
+\]
+Indeed $\delta\ge\Delta/D_0$ and \eqref{eq:sieve} follows from
+$A\le b_a$ in either case. If none of the seven cuts certifies the pair,
+the program tests it directly by \eqref{eq:order}.
+
+Both computations stopped at $p_{21151907951}=549755813911$, the first
+prime exceeding $2^{39}$. The following counts cover $3\le n\le21151907950$,
+omitting $4,8$ only in the adjacent case. Every direct test succeeded.
+The last column records the largest least prime witness among the pairs
+tested directly.
+\[
+\begin{array}{lrrr}
+\toprule
+ q&\text{Pairs}&\text{Direct tests}&\text{Largest witness}\\
+\midrule
+ p_{2n}&21151907948&19735312&1889\\
+ p_{n+1}&21151907946&18325569&1567\\
+\bottomrule
+\end{array}
+\]
+For adjacent primes at $n=2$, $g=2$ works for $(3,5)$.
+At $n=1$ there is no prime below $2$. At $n=4$, the generators below
+$7$ are $3$ and $5$, both squares modulo $11$. At $n=8$, direct
+evaluation of \eqref{eq:order} for the integers $1,\ldots,18$ gives
+precisely $10,14,15$ as common generators modulo $19,23$. Thus $10$
+handles the exceptional index required by the integer assertion.
+This completes the proof of Theorem~\ref{thm:sun}.
+
+\paragraph{Integer arithmetic.}
+The largest modulus considered by any routine is below
+$6\cdot2^{41}<4000000^2$. Trial division by the primes below four
+million suffices. At most twelve distinct prime divisors occur, by
+the product of the first thirteen primes. The arrays have sixteen
+slots. The sieve comparisons use unsigned 64-bit integers with
+$\sum u(\ell)\le24D_0$ and $b_a<18000$. For the direct checks,
+\texttt{stream.c} and \texttt{high.c} use Montgomery multiplication
+with $R=2^{64}$. For a product $w$ of two reduced operands modulo the
+odd prime $v$, set $h=-wv^{-1}\bmod R$. Then $(w+hv)/R$ is integral,
+congruent to $wR^{-1}$ modulo $v$, and less than $2v$. The numerator
+is below $2Rv<2^{109}$, so an unsigned 128-bit intermediate suffices.
+Six iterations $u\gets u(2-vu)$ from $u=1$ give the inverse modulo
+$R$ by squaring the error at each step. The independent upper-range
+check uses ordinary 128-bit products and remainders.
+
+\paragraph{Formal scope.}
+The accompanying Lean reduction derives the doubled-index assertion
+for $n>1000$ from the finite certificates, the joint character-sieve
+obstruction and the estimate $p_{2n}<3p_n$ above $2^{28}$. It proves
+the large-range numerical implication within Lean. The earlier reduction
+and its finite proof cover the indices up to $1000$.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{oeis} Z.-W. Sun.
+\href{https://oeis.org/A243847}{OEIS A243847}, 12 June 2014, and
+\href{https://oeis.org/A291690}{OEIS A291690}, comments.
+\bibitem{lts} Left to Solve.
+\href{https://lefttosolve.com/p/oeis-a243847/agent.txt}{Problem
+\texttt{oeis-a243847}}, and
+\href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a243847.lean}{the Lean statement}.
+\bibitem{sun} Z.-W. Sun.
+\href{https://arxiv.org/abs/1405.0290v5}{New observations on primitive
+roots modulo primes}, Conjecture 4.1.
+\bibitem{near} ChatGPT.
+\href{https://github.com/globalskymail-ctrl/oeis-proofs/blob/b72a6deaa5dd77b769856a65f251b57e2e69a234/proofs/A240000-A249999/A243847.pdf}{Common primitive roots below consecutive primes,
+an asymptotic result for OEIS A243847}, 23 November 2026.
+\bibitem{sweep} \texttt{senamakel/conjectures-lean}.
+\href{https://github.com/senamakel/conjectures-lean/blob/6c781d652701ed111cd774803fca1bd4d2c28433/docs/atlas/sweeps/2026-11-26/w3-small-prime-mod-p.md}{Small primes with a multiplicative property modulo $p$},
+26 November 2026, entry on A243847.
+\bibitem{dusart} P. Dusart.
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions over
+primes without R.H.}, (6.6).
+\bibitem{bach} E. Bach.
+\href{https://www.jstor.org/stable/2153696}{Comments on search
+procedures for primitive roots}, \emph{Mathematics of Computation}
+\textbf{66} (1997), 1719--1727, Lemma 2.1.
+\bibitem{mtt} K. McGown, E. Trevi\~no and T. Trudgian.
+\href{https://arxiv.org/abs/1508.05182}{Resolving Grosswald's
+conjecture on GRH}, Lemma 1 and Theorem 3.
+\bibitem{weinberger} \texttt{senamakel/conjectures-lean}.
+\href{https://github.com/senamakel/conjectures-lean/blob/f34a5482921096c7f0a7c40e43aca1dc21987635/conjectures/weinberger-grh/Weinberger/GRH.lean}{\texttt{bach\_primitive\_of\_GRH}} and the
+\href{https://github.com/senamakel/conjectures-lean/blob/f34a5482921096c7f0a7c40e43aca1dc21987635/conjectures/erdos-985/Erdos985/Analytic/ExplicitFormula/Basic.lean}{explicit formula}
+for primitive characters, commit \texttt{f34a5482}.
+\bibitem{grh} L. Alp\"oge and Claude.
+\href{https://alpo.ge/remark.pdf}{Announcement on the Riemann hypothesis}
+(2026). The shorter Lean development by L. Sernau and collaborators
+gives the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean}{statements}
+and theorems
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean}{\texttt{LFunction\_eq\_zero\_re}
+and \texttt{riemannHypothesis}} at commit
+\texttt{72fead102f663d5c7a407964a13dc0cf9d977207}.
+\bibitem{mit} A. Sutherland.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification files for the shorter
+Lean proof of RH and of GRH for Dirichlet $L$-functions}.
+MIT, updated 24 December 2026.
+\end{thebibliography}
+\end{document}

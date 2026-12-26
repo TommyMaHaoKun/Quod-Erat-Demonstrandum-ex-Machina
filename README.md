@@ -48,6 +48,7 @@ This repository accepts original mathematical results only. Previously published
 | 40 | [Simultaneous Legendre symbols in Bertrand’s interval](simultaneous-legendre-symbols-in-bertrands-interval/) | Both of Sun’s conjectures follow. Every admissible sign pair occurs from 48 onward, with at least n/(16 log n) witnesses per pair for n ≥ 2²⁰. | GPT 6.3 Astra | [PDF](simultaneous-legendre-symbols-in-bertrands-interval/paper.pdf) |
 | 41 | [Deciding polynomial equations and powers of integral matrices](deciding-powers-of-integral-matrices/) | A uniform decision procedure for integral matrix powers and for polynomial preimages over rings of integers | GPT 6.3 Astra | [PDF](deciding-powers-of-integral-matrices/paper.pdf) |
 | 42 | [Identities in arithmetic with factorial](identities-in-arithmetic-with-factorial/) | A decision procedure and a finite equational basis for arbitrary nesting of factorials in the nonnegative integers | GPT 6.3 Astra | [PDF](identities-in-arithmetic-with-factorial/paper.pdf) |
+| 43 | [A prime primitive root for two prime moduli at prescribed indices](prime-primitive-roots-at-prescribed-indices/) | For every n > 2 a prime below the nth prime generates the multiplicative groups at indices n and 2n. The consecutive case has exactly three prime-base exceptions. | GPT 6.3 Astra | [PDF](prime-primitive-roots-at-prescribed-indices/paper.pdf) |
 
 ## Layout
 
@@ -97,6 +98,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Sun’s two prime interval conjectures | Reduction to a finite simultaneous check and an explicit dyadic Chebotarev estimate, with sharpness at 47 | [Lean](simultaneous-legendre-symbols-in-bertrands-interval/lean/mo-332147.R1.H2.R3.lean) |
 | Integral powers of matrices | Finite search with a [proved conjugator algorithm](deciding-powers-of-integral-matrices/lean/mo-319036.R2.H1.lean). [Local and global selection lemmas](deciding-powers-of-integral-matrices/lean/RaySelection.lean) cover parts of the integral orbit test. | [Lean](deciding-powers-of-integral-matrices/lean/mo-319036.R2.lean) |
 | Equational theory of factorial | The remaining nonlinear step reduces to the eventual-zero dichotomy and analytic linear independence. | [Lean](identities-in-arithmetic-with-factorial/lean/mo-486328.R1.H1.R2.H2.R1.lean) |
+| A common prime primitive root for two primes | A joint sieve reduction with explicit primorial and reciprocal-sum estimates for the infinite range | [Lean](prime-primitive-roots-at-prescribed-indices/lean/oeis-a243847.R1.H2.R2.lean) |
 
 ## Status
 
