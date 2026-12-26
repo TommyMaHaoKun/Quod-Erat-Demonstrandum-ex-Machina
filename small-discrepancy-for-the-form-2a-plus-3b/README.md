@@ -18,6 +18,16 @@ $$
 
 This is a counterexample to the [classical-rate statement at Left to Solve](https://lefttosolve.com/p/mo-156813). The question originates in [MathOverflow 156813](https://mathoverflow.net/questions/156813) and [Sárközy and Sós, Problem 7.2](https://real.mtak.hu/110610/1/10.1007978-3-642-60408-911.pdf#page=17). The optimal error for these coefficients remains open.
 
+## Power saving
+
+The [addendum](power/power-saving.pdf) improves the error for every pair of distinct positive integers $p,q$ and every prescribed slope $C>0$ to
+
+$$
+P_{p,q;A}(x)=Cx+O_{p,q,C}(x^{499/2000}).
+$$
+
+It uses the notation and numbered equations of the main paper. The [source and checks](power/) include an exact test of 74 exponent inequalities and a Lean proof of the sensitivity estimate used in selecting points.
+
 ## Classification for two coefficients
 
 For fixed positive integers $p,q$ put $P_{p,q;A}(x)=\#\{(a,b)\in A^2:pa+qb\le x\}$. Corollary 4 gives the following classification at the classical Erdős–Fuchs rate.

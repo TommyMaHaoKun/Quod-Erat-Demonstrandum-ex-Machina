@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,d}
+\newcommand{\ha}[1]{\widehat{#1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\kap}{\varkappa}
+\newcommand{\Aset}{\mathcal A}
+\newcommand{\be}{\beta}
+\newcommand{\et}{\eta}
+\newcommand{\main}[1]{\textup{I\,(#1)}}
+\renewcommand{\theequation}{A\arabic{equation}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{A power saving for binary linear forms}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\hypersetup{pdftitle={A power saving for binary linear forms},pdfauthor={GPT 6.3 Astra}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two unequal positive integer coefficients we obtain a cumulative representation error of order \(x^{499/2000}\) about any prescribed positive linear main term. We track the Fourier norms of the short-interval distributions as their number of slots grows like a power. The main new interaction involves two corrections with the same Gaussian noise. Averaging the Fourier transform of an auxiliary density controls its mean. A sharper estimate for the coordinate sensitivities preserves the power saving when selecting individual points.
+\end{abstract}
+
+\section{Result and choice of scales}
+
+\begin{theorem}
+Fix distinct positive integers \(p,q\) and \(C_*>0\). There is an infinite set \(A\) of positive integers for which
+\[
+ \#\{(a,b)\in A^2:pa+qb\le x\}
+   = C_*x+O_{p,q,C_*}(x^{1/4-1/2000}).
+\]
+Pairs are ordered, and equal entries are allowed.
+\end{theorem}
+
+This is an addendum to \emph{Small discrepancy for binary linear forms}~\cite{I}, denoted by I. We use its notation and indicate its equation numbers by \main{1}, \main{2}, and so on. We retain the construction of I with the parameters specified below. We give the estimates that depend on those parameters, including the changes required in the two-scale argument.
+
+By I, Section 11, it suffices to take \(1\le p<q\) with \(\gcd(p,q)=1\) and first obtain the slope \(\pi/\sqrt{pq}\) for the real points before rounding. Constants and the first dyadic scale may depend on the coefficients. Take
+\begin{equation}\label{choices}
+ \begin{gathered}
+ \delta=0.00202,\quad \nu=0.019,\quad \gamma=0.037,\quad d=0.117,\\
+ \be_-=0.0105,\quad \be_+=0.0045,\qquad
+ \et_-=0.011,\quad \et_+=0.005,\\
+ \sigma=0.00425,\qquad \tau=0.0022 .
+ \end{gathered}
+\end{equation}
+All terminating decimals are exact. In the annulus \(I_M=[M^2,4M^2]\), use
+\[
+ Q=q^{\lfloor\delta\log_q M\rfloor}\asymp_q M^\delta,\qquad P_0=Q^2.
+\]
+The cutoffs \(\rho_M(u)\) and \(\chi_P(v)\) are one on the respective bands
+\[
+ M^{-\be_-}\le|u|\le M^{\be_+},
+ \qquad P^{-\et_-}\le|v|\le P^{\et_+}
+\]
+and vanish outside their enlargements by factors \(1/2\) and \(2\), with the smooth transitions of I. We keep \(B_P=P^{1-\nu}\), \(\lambda_P=P^{-\gamma}\) and the definitions of \(Z_P,\Delta_P\) in \main{4}. The ordered dilations are \(\Aset=\{p/q,q/p\}\). In formulas where the two coefficient positions are exchanged, \(p,q\) in the Fourier arguments are exchanged as well.
+
+As in I, \(M^{o(1)}\) may absorb logarithms and the losses when taking almost sure bounds. We work on polynomial frequency ranges of arbitrarily large fixed degree, with rapid errors meaning \(O_D(M^{-D})\) for every fixed \(D>0\). The Walsh truncation, the rates, the reflected-slot rule and the auxiliary components are those of I, Sections 3 and 11. In particular \(J=\exp(O(\sqrt{\log M}))=M^{o(1)}\), every slot occurs \(Q\) times per cycle, and each pair of surviving harmonic indices satisfies \(qm\ne pm'\). Only the size of \(Q\) has changed in those sections.
+
+\section{Fourier estimates with the slot count retained}
+
+For \(f=f_{M,j}\) and an auxiliary \(\kap\) in I, Lemma 3, we use the following exponents in place of its subpower estimates.
+\begin{equation}\label{packbounds}
+\begin{array}{c|ccc}
+ b&\norm{\ha b}_1\ \text{and the weight sum in \main{16}}&
+ \displaystyle\sup_{|u|\le M^{-\sigma}}|\ha b(u)|&
+ \displaystyle\sup_{|u|\ge M^\tau} u^2|\ha b(u)|\\
+ \hline
+ f& M^{0.0031}&M^{0.0041}&M^{0.0051}\\
+ \kap&M^{0.0041}&M^{0.0041}&M^{0.0061}
+\end{array}
+\end{equation}
+The entries are upper bounds for all sufficiently large \(M\). In addition, for every fixed \(D>1\),
+\begin{equation}\label{kweight}
+ \int_{|u|\le M^D}(1+|u|)|\ha\kap(u)|\dd u\le M^{0.0064}.
+\end{equation}
+
+To prove these, first consider the periodic function \(H\) or \(k-1\) before composition with \(g_j\). Its \(n\)-th derivative has supremum \(O_n(Q^{n+1})\) for each \(n\ge0\), and its period is \(2Q^2\). Thus each Fourier coefficient at \(m\ne0\) is \(O_n(Q(Q^3/|m|)^n)\). We can truncate at \(|m|\le Q^3 M^{o(1)}\) with rapid \(C^2\) error. Indeed, for prescribed \(D>0\), one may first use \(Q^3 M^{1/l}\) with a derivative order depending on \(l,D\), then let \(l,D\) tend to infinity in sufficiently slow steps. The normalized periodic \(L^2\) norms of \(H\) and \(k-1\) are \(O(1)\) and \(O(Q^{1/2})\), since \(H\) is bounded and \(k\) has mean one and supremum \(O(Q)\). Parseval and Cauchy--Schwarz give respective coefficient sums \(Q^{3/2}M^{o(1)}\) and \(Q^2 M^{o(1)}\). The Walsh phase decomposition in the proof of I, Lemma 3, loses only \(M^{o(1)}\). In fact the arguments there remain polynomially bounded since \(|m|/Q^2\le Q M^{o(1)}\). This proves the packet weight bounds.
+
+Write \(\theta\) for the slope multiplier of a harmonic on a comparable annulus, so \(|\theta|\asymp |m|/Q^2\) and \(M^{-2\delta-o(1)}\le|\theta|\le M^{\delta+o(1)}\). At \(|u|\le M^{-\sigma}\) the derivative of its phase after subtracting \(ut\) has magnitude at least \(c|\theta|/J\), and variation \(O(|\theta|)\), by \main{6}--\main{7}. Integration by parts therefore costs \(M^{o(1)}/|\theta|\). Each original Fourier coefficient is \(O(1)\) by the normalized \(L^1\) bounds. Summing \(Q^2/|m|\) gives the middle column.
+
+For \(|u|\ge M^\tau\) the derivative has magnitude at least \(|u|/2\). Use continuity at all endpoints before the first integration by parts, then decompose the derivative into harmonics as in I. For each harmonic the new amplitude has size and variation \(O(1+|\theta|)\). The second integration by parts gives \(O((1+|\theta|)/|u|^2)\), since \(|\theta|\ll |u|\). The discarded \(C^2\) tail stays rapid in the variation estimate, by \main{6}. Multiplying the two coefficient sums by \(Q M^{o(1)}\) proves the last column. Integrating the packet majorant and this tail gives the \(L^1\) column. Splitting at \(M^\tau\) gives \eqref{kweight} since \(0.0041+\tau<0.0064\).
+
+For the rate estimates, every nonzero coefficient varied in I, Section 4.1, has magnitude at least \(M^{-2\delta-o(1)}\) in its own frequency unit. For a shared component this follows from \(|qm-pm'|\ge1\). Thus \main{17} costs at most \(M^{2\delta+o(1)}\). Combining it with the weight sums gives
+\begin{equation}\label{rates}
+ \begin{array}{c|c}
+ \text{estimate}&\text{upper bound}\\ \hline
+ \E|\ha\kap(z)|\ \text{at fixed }z&M^{0.0085}\\
+ \text{\main{18} for }f,\kap\text{ on distinct components}&M^{0.0115}\\
+ \text{\main{19} or \main{20} with at most four packets}&M^{0.021}
+ \end{array}
+\end{equation}
+on the polynomial ranges in use. For \main{20} the larger packet is averaged and the smaller integrated in its own unit. The exponents follow from \(0.0041+2\delta\), \(0.0031+0.0041+2\delta\), and \(4(0.0041)+2\delta\), respectively. The first bound is uniform in the fixed value of \(z\), so it can be used under an integral against data independent of these local rates. The integral estimates in the last two rows hold almost surely with subpower losses by the same conditioning and dyadic selection as in I.
+
+
+\section{The three corrections}
+
+\subsection{The first multiplier}
+
+In I, Section 5, replace the marking threshold \main{22} by
+\[
+ c_{p,q} M^{1-d-\be_-/2},
+\]
+where \(c_{p,q}\) is a sufficiently small fixed positive constant, and use \(a_P=P^{-0.83}\) in \(\Psi_P\). The intersection of the bands requires
+\[
+ M^{1-\be_+}\ll P\ll M^{1+\be_-}.
+\]
+The sum of the grid suprema is \(O(M^{1+0.0031})\) by \eqref{packbounds} and the smooth cutoff argument of I. Thus we have at most \(P^{0.127}\) marked images for large \(P\), since
+\[
+ \frac{d+\be_-/2+0.0031}{1-\be_+}<0.127 .
+\]
+On a marked image the attenuation factor is \(O(P^{1.83}/M^2)\), and \(1.83(1+\be_-)-2+\be_-/2<-d\). Here \(\|\ha f\|_\infty\ll M\) since \(H\) is bounded. The integral of \(|\Psi_P-1|\) over \([-4,4]\) is \(O(P^{-0.703}\log P)\) by telescoping.
+
+Use the same preliminary primitive as in I and change the spatial cutoff to the interval \([P^{1.2},P^{1.96}]\), with the same constant factors in its plateau. This gives
+\begin{equation}\label{C}
+ \norm{\ha C_P}_1+P\norm{\ha{C_P'}}_1\ll P^{-0.2025},
+ \qquad
+ \norm{\ha{C_P'}-\ha{\widetilde C_P'}}_\infty\ll P^{-0.0025}.
+\end{equation}
+Indeed the preliminary Fourier bounds cost \(O(P^{-0.203}\log P)\) on the left of the first estimate. The cutoff costs another logarithm and its derivative has Fourier \(L^1\) norm \(O(P^{-1.2})\). At the far right, derivatives of \(\Psi_P\) of order \(n\) cost \(O_n(P^{0.957n})\), less than the oscillation scale \(P^{0.96}\) per derivative. The negative half-line estimate in I is unchanged because the factors remain bounded by one below the real axis. The removed part near zero costs \(O(P^{1.2-1-0.2025})\) in the spatial \(L^1\) norm of the differentiated correction. This proves \eqref{C}, including rapid decay off the enlarged band as in I.
+
+Consequently \(m_0=\mu+\sum_P C_P'\) satisfies \main{21}, with the new \(d\). At an unmarked point use the threshold and
+\(\left|\ha{m_0}(au/M)\right|/\sqrt M\ll_{p,q} M^{\be_-/2}\)
+on the band. The implied constant near zero is bounded independently of the marking constant since \(|\Psi_P|\le1\) and the cutoff errors are bounded. At a marked point the preceding attenuation estimate applies to every contributing dyadic multiplier. A bounded absolute cutoff error contributes \(O(M^{1/2})\) after multiplication by \(\ha f/\sqrt M\).
+
+For \(a\in\Aset\) and \(R=R_{M,j,a}\) as in \main{26}, the estimates we need are
+\begin{equation}\label{R}
+ \norm R_\infty\le M^{1-d},\qquad
+ \norm R_1\le M^{0.0053},\qquad
+ \norm R_2^2\le M^{1-d+0.0053}.
+\end{equation}
+Indeed \(|R(u)|\ll|\ha f(u)|\,|u|^{-1/2}\). Split at \(M^{-\sigma}\) and apply \eqref{packbounds}. The two exponents for the integral are \(0.0041-\sigma/2\) and \(0.0031+\sigma/2\), both less than \(0.0053\). The contribution removed by \(\rho_M\) from this weighted integral is \(O(M^{-0.0011})\), because
+\begin{equation}\label{removed}
+ 0.0041-\be_-/2=-0.00115,\qquad
+ 0.0051-3\be_+/2=-0.00165.
+\end{equation}
+
+\subsection{The random terms}
+
+Take \(U_P,T_{M,j}\) as in \main{28}--\main{29} with our cutoffs. The rapid spatial cutoff errors there are still valid. For \(U_P\) the loss per frequency differentiation of the rescaled multiplier is \(O(P^{\et_-})\), and \(B_P=P^{1-\nu}\). For \(T\) the \(n\)-th derivative of the multiplier \(\rho_M(u)\ha{m_0}(au/M)/\sqrt M\) is \(O_n(M^{O(1)+0.99n})\), with the first exponent independent of \(n\). In fact relevant \(P\) are \(O(M^{1+\be_-})\), and \(1.96(1+\be_-)-1<0.99\). Use \(\|C_P'\|_1\ll P^{1.96-1-0.2025}\) and the off-band estimates for the other terms as in I. Each translation from the noise has length \(O(B_M)=o(M)\). Thus the integrations by parts that localize the two primitives remain valid to arbitrary order.
+
+I, Lemma 2, and the uniform grid estimate following \main{5} give, almost surely,
+\begin{align}
+ \norm{U_P}_\infty+P\norm{U_P'}_\infty&\ll P^{-0.021},&
+ \norm{T_{M,j}}_\infty+M\norm{T_{M,j}'}_\infty&\ll M^{-0.0045},\label{sup}\\
+ \norm{\ha U_P}_1&\le P^{1/2-\gamma+o(1)},&
+ \norm{\ha t_{M,j}}_1&\le M^{0.0424},\qquad
+ \norm{\ha t_{M,j}}_2^2\le M^{0.9624}.\label{T}
+\end{align}
+For \(U_P\) the two variance integrals involve \(v^{-2}\) and \(1\) over its band, costing \(O(P^{\et_-})\) and \(O(P^{\et_+})\) respectively. The standard deviation exponent is at most \(-\gamma+\nu/2+\et_-/2=-0.022\). For \(T\), use \eqref{R} and a derivative cost at most \(O(M^{\be_+})\), giving exponent \(\gamma+(\nu-d+0.0053)/2+\be_+=-0.00485\). The Fourier bounds follow directly from \main{5} and \eqref{R}.
+
+The reference density is \(m=m_0+\sum_P U_P'\). Its Fourier bound \main{34} and the absolute series bound \main{42} apply since \(-\gamma+\et_+/2<0\), and the cutoff errors satisfy \eqref{C} or are rapid. We use finite truncations and dominated convergence as in I, Section 7. The compact primitives contributing to \(n\) in \main{36} are exactly those in \main{35}.
+
+On a spatial scale \(M\) meeting the support of \(C_P\) we have \(P\gg M^{2/1.96}\), hence \(M/P=o(M^{-\sigma})\). The contributing rates come from scales
+\begin{equation}\label{future}
+ R_0\gg P^{1/(1+\be_-)}\gg M^{2/(1.96(1+\be_-))},\qquad
+ \frac{2}{1.96(1+\be_-)}>1.009.
+\end{equation}
+For \(U_P\) set \(r=1/(1-\nu/2)\). We have \(P\asymp M^r\) and \(B_P P/M\asymp M\). In the scaled transform \main{39}, omitting rapid errors, we have
+\begin{equation}\label{A}
+ \supp A_{P,M}\subset[-M^{-\sigma}/2,M^{-\sigma}/2],\qquad
+ \norm{A_{P,M}}_\infty\le M^{0.4885},\qquad
+ \norm{\ha{U_{P;M}}}_1\le M^{0.468}.
+\end{equation}
+Indeed \(1-r(1-\et_+)<-\sigma\), \(r(1.5-\gamma+\et_-)-1<0.4885\) and \(r(0.5-\gamma)<0.468\).
+
+
+\section{The reference density and the linear terms}
+
+\subsection{Reference pair count}
+
+We obtain
+\begin{equation}\label{reference}
+ {\cal P}(m;x)=\pi x/\sqrt{pq}+O(x^{0.248}).
+\end{equation}
+For terms with \(C_P'\), the weighted Fourier norm in I, Section 7, is \(O(P^{0.5-0.2025})\) by \eqref{C}. They vanish for \(x<P^{1.2}\), so their sum is \(O(x^{0.248})\). For \(U_P'\) against \(\mu\) or another \(U_R'\), the deterministic amplitude in the variable \(v=P\xi\) is bounded by \(O(P^{1-\gamma}|v|^{-3/2})\) after removing the Gaussian factors. The second factor, if random, contributes a multiplier bounded by a constant times \(|\xi|^{-1/2}\) even with the noise removed. Since the integral of \(|v|^{-3}\) over the band is \(O(P^{2\et_-})\), the uniform centered bound has exponent
+\[
+ 1/2-\gamma+\nu/2+\et_-=0.4835
+\]
+in \(P\), up to \(o(1)\). For \(R=P\) the covariance in the mean costs \(O(P^{-1+\nu+\et_-})\), multiplying an \(L^1\) amplitude \(O(P^{1-\gamma+\et_-/2})\). This is bounded. The cutoff errors and large-\(x\) estimates in I, Section 7, apply with \eqref{T}, since \(P^{1/2-\gamma+o(1)}\ll P^{0.4835}\). There are only logarithmically many overlapping bands. Summation over \(P^{2-\nu}\ll x\) gives \eqref{reference} since \(0.4835/(2-\nu)<0.248\).
+
+\subsection{Linear terms in the compact primitives}
+
+For each orientation, consider the normalized operator \main{45}. We show that the total at one scale is
+\begin{equation}\label{lin}
+ O(M^{-0.0011+o(1)}).
+\end{equation}
+The truncations of I, Section 8, remain valid. The Fourier suprema are \(O(M^2)\) by spatial support and \eqref{sup}, including after multiplication by \(\kap=O(M^\delta)\). The transform tails below are \(O(M^2/|u|^2)\) on \(|u|>M\). The small output region \(|u|\le M^{-20}\) and the large regions beyond \(M^{100}\) therefore cost \(O(M^{-8})\). The bounded total multiplier error due to the spatial cutoffs of \(U_P'\) costs \(O(M^{-1/2+0.468+0.0041})\) or less by \eqref{A}, \eqref{T} and \eqref{packbounds}. All applications of the Gaussian estimate use the same polynomial grid argument as in I. For \(x>M^{100}\) use the physical bound \(O(M^2 x^{-1/2})\), since \(|m(x)|\ll x^{-1/2}\) for large \(x\) by \eqref{C}, \eqref{sup} and the spatial supports.
+
+The principal terms from \(F\) against \(m_0\) and \(T\) against the matching \(U_M'\) cancel in mean as in I. In fact \(\chi_M(au)=1\) on the support of \(\rho_M\) eventually for each fixed \(a\in\Aset\). The tails omitted by \(\rho_M\) are bounded by \eqref{removed}, also for \(F\) against \(U'\). On its band, \(P\ll M^{(1+\be_-)/(1-\et_+)}\) for the contributing \(U_P'\), so the latter terms have exponent at most
+\[
+ 0.0031-\tfrac12+(\tfrac12-\gamma)(1+\be_-)/(1-\et_+)<-0.026 .
+\]
+The opposite dilation in the mean for \(T\) costs at most \(O(M^{0.0053-1+\nu+\be_-})\) by \eqref{R} and the covariance bound. For the centered terms of \(T\) against \(m_0\) or \(U_P'\), the variance exponent in \main{46} is now at most
+\[
+ 2\gamma+\nu-d+\be_-+0.0053=-0.0082.
+\]
+Indeed the deterministic multiplier squared is \(O(|u|^{-1})\) and we use \eqref{R} for the other squared norm.
+
+For \(\kap t_{M,j}\), use \main{47}. The outside Cauchy--Schwarz factor \(\|\ha\kap\|_1\) costs \(M^{0.0041}\). Of the two factors of \(|R|\) in the integral, bound one by \(M^{1-d}\) and the other by \(O(M^{\be_-/2}|\ha f|)\). The remaining integral uses the second row of \eqref{rates}, since the auxiliary component differs from that of \(f\). The variance exponent is at most
+\[
+ 2\gamma+\nu-d+0.0041+\be_-/2+0.0115=-0.00315.
+\]
+The mean against \(U_M'\) is bounded by \(M^{-1+\nu+\be_-/2+0.0115+o(1)}\) by the same separation estimate applied to the translated covariance kernel.
+
+For \(\kap C_{P;M}\), the Fourier weight \(|u|^{-1/2}\) costs at most \(O(M^{0.0041+\sigma/2})\) after a translation of \(\ha\kap\) by \(O(M/P)\), by the low bound in \eqref{packbounds}. This is absorbed by \eqref{C}. Finally, for \(\kap U_{P;M}\) the covariance width in the convolution variable is \(O(1/M)\) as in I, Section 8. The variance is at most
+\[
+ M^{-1+2(0.4885)+2(0.0041)+o(1)}=M^{-0.0148+o(1)}.
+\]
+Here the truncated singular weight integrates to \(O(\log M)\) on intervals of length two. The mean has exponent at most \(-1+0.4885+0.0041\), since \(\lambda_P\sqrt{P/M}\ll1\) and the covariance has nonzero slope proportional to \(1+a\). All the variance exponents are strictly below \(-0.0022\), proving \eqref{lin} after summation.
+
+
+\section{Products of compact primitives}
+
+Use the three groups of I, Section 9. For \(N_0=\max(M,L)\), we show that the integral
+\begin{equation}\label{quad}
+ \int e^{isu}u\,\ha v(pu)\frac LM\ha w(qLu/M)\dd u
+\end{equation}
+is \(O(N_0^{0.4985+o(1)})\) uniformly in \(s\). As in \main{48} either ordering of the coefficients is allowed. We retain the physical cutoffs when restricting the grid to \(x=O(N_0^2)\).
+
+\subsection{Groups I and II}
+
+For these two groups, \eqref{T} and \eqref{packbounds} give
+\begin{align}
+ \norm{\ha v}_1&\ll M^{0.0466},&
+ |\ha v(u)|&\ll M^{0.0485}|u|^{-2}\quad (|u|\ge5M^{\be_+}),\label{w1}\\
+ \int_{|u|\le M^D}|u\ha v(u)|\dd u&\ll M^{0.051},&
+ \norm{\ha v}_2^2&\ll M^{0.971}\quad\text{for the two inputs containing }T.\label{w2}
+\end{align}
+The estimates are for fixed \(D>1\). For \(\kap t\) the \(L^1\) exponent is bounded by \(\gamma+0.0053+0.0041\). In the tail, use \(0.0061\) in place of \(0.0041\), since \(\ha t\) is confined up to rapid errors to \(|u|\le2M^{\be_+}\). For the weighted integral, add \(\be_+\) to the \(L^1\) exponent on the central range and integrate the tail logarithmically. This gives at most \(0.0509+o(1)\). Young's inequality gives \(1-d+2\gamma+0.0053+2(0.0041)<0.971\) for the squared \(L^2\) exponent. For group II we also have \(\|\ha v\|_1\ll1\) and \(|\ha v(u)|\ll M^{0.0041}\) on \(|u|\le M^{-\sigma}/2\), since \eqref{C} holds and the shifts are \(o(M^{-\sigma})\).
+
+Take \(M\ge L\). On \(|u|\le5M^{\be_+}\), \eqref{rates} bounds \eqref{quad} in absolute integral by
+\[
+ M^{\be_++2(\gamma+\be_-/2)+0.021+o(1)}\ll M^{0.12}.
+\]
+In fact in \main{29} we may bound the multiplier of \(\ha f\) by \(M^{\gamma+\be_-/2+o(1)}\), eliminating its dependence on \(m_0\). As in I we check the independence of all extra shifts. If \(M\le L^{1.009}\), \eqref{future} places any rates from \(C\) above the scales being varied, including all fixed enlargements. If \(M>L^{1.009}\) and the smaller input is from group II, then
+\[
+ |qLu/M|\ll L M^{\be_+-1}<L^{-\sigma}/2
+\]
+eventually, by \(1+1.009(\be_+-1)<-\sigma\). Its low bound and \eqref{w1} suffice directly. When only the larger input is from group II, its extra shifts are independent of both sets of local rates. For \(L\le M^{1/4}\), use \(\|\ha w\|_\infty\ll L^2\) instead, at cost \(O(M^{\be_++0.0466} L^3/M)\). On \(|u|>5M^{\be_+}\), the tail and \(L^1\) bounds in \eqref{w1} give \(O(M^{0.0485+0.0466})\).
+
+\subsection{One input from group III}
+
+Let \(v=\kap U_{P;M}\), with no order imposed on \(M,L\). Convolving \eqref{A} with \(\ha\kap\), and using \eqref{kweight}, gives almost surely
+\begin{align}
+ \sup_u(1+|u|)|\ha v(u)|&\ll M^{0.495},\label{vmax}\\
+ \|\ha v\|_1+\sup_{|u|\le M^{-\sigma}/2}|\ha v(u)|&\ll M^{0.4722}.\label{vlow}
+\end{align}
+Indeed \(0.4885+0.0064<0.495\), with \(|u|\ll1+|z|\) for a shift \(z\) from \(\ha\kap\). Beyond any sufficiently large polynomial cutoff, use the tail in \eqref{packbounds} and the \(L^1\) bound of \eqref{A} directly. For \eqref{vlow}, \(0.468+0.0041<0.4722\) and the shift from \(U\) is below \(M^{-\sigma}/2\) in magnitude. Taking \eqref{vmax} against \(\|\ha w\|_1\) suffices for \(w=f\) or \(w\) in group II, since \(0.495+0.0031<0.4985\).
+
+Now suppose \(w=t_{L,j}\) or \(w=\kap_* t_{L,j}\).
+
+\paragraph{The range \(L\ge M^{1.03}\).}
+Split at \(|u|=M^{-\sigma}/(2\max(p,q))\). Inside, use \eqref{vlow} and the weighted bound \eqref{w2} with variable \(qLu/M\). Outside, \(qL|u|/M>5L^{\be_+}\) eventually since \(1.03(1-\be_+)>1+\sigma\). Use \eqref{w1}, \eqref{vlow} and \(1/|u|\ll M^\sigma\). This gives
+\[
+ \ll M^{0.4722}\frac ML\left(L^{0.051}+M^\sigma L^{0.0485}\right)\ll M^{0.497}.
+\]
+Both terms decrease in \(L\), and at \(L=M^{1.03}\) their exponents are \(0.49473\) and \(0.496405\).
+
+\paragraph{The range \(L<M^{1.03}\).}
+Here \(L\) may equal \(P\). We use the centered quadratic estimate in I, Lemma 2, allowing identical noises. In the two Fourier convolutions fix the shift \(z\) from \(\ha\kap\) and, when present, the shift \(z'\) from \(\ha{\kap_*}\). A missing shift corresponds to a unit point mass at zero. For each \(b\in\Aset\), put
+\[
+ h=pu-z,\qquad y=qLu/M-z'.
+\]
+After omitting rapid errors the Gaussian factors are \(Z_P((P/M)h)\) and \(\overline{Z_L(by)}\). Apart from fixed constants and phase, the amplitude for fixed shifts is
+\[
+ u\,A_{P,M}(h)(L/M)L^\gamma R_{L,j,b}(y).
+\]
+Even if \(L\ll M\), only the full unweighted \(L^1\) norm of \(\ha{\kap_*}\) is needed for the \(z'\) integral. The argument \(y\) is restricted to the \(L\)-band by \(R_{L,j,b}\). The variance estimate supplies \(M^{-1+o(1)}\) times its squared \(L^2(du)\) norm, since \(B_PP/M\asymp M\). Use \(|u|\ll1+|z|\), change variable to \(y\), and integrate in the shifts by the triangle inequality in probability \(L^2\). The resulting centered variance is bounded by
+\begin{align}
+ & M^{-1+2(0.4885)+2(0.0064)+o(1)}
+     \frac LM L^{1-d+2\gamma+0.0053+2(0.0041)}
+ \notag\\
+ &\hspace{20mm}\ll M^{-0.0101}\frac LM L^{0.971}
+ \ll N_0^{0.997}.\label{mix}
+\end{align}
+Here \(0.0064\) comes from \eqref{kweight} and \(0.0041\) from the unweighted norm for the second shift. For \(L\le M\) the last bound is immediate. For \(M<L<M^{1.03}\), divide by \(L^{0.997}\) and use
+\(-0.0101-1+1.03(1+0.971-0.997)<0\).
+
+\paragraph{The mean at \(L=P\).}
+The mean vanishes for all other labels. At equality the covariance is
+\[
+ \Delta_P\big((P/M)(pu-z)-by\big).
+\]
+Its argument may have zero slope in \(u\). Instead integrate in \(z\) with \(u,z'\) fixed. On \(|pu-z|\le1\) the integral of its absolute value is \(O(M^{-1}\log M)\), uniformly in \(u,z'\), by \(B_PP/M\asymp M\). To use this estimate in the presence of \(\ha\kap(z)\), bound
+\[
+ |R_{L,j,b}(y)|\ll \rho_L(y)|\ha f_{L,j}(y)|\,|y|^{-1/2}.
+\]
+This bound removes the rate dependence through \(m_0\). Since \(L=P\asymp M^r\) and \(r>1\), the rate sets at \(L\) and its fixed enlargements are disjoint from those used in \(\kap\) at \(M\) for all sufficiently large \(M\). Condition on the former. Use the first row of \eqref{rates} inside the integral of absolute values to bound \(\E|\ha\kap(z)|\) by \(M^{0.0085}\).
+
+The majorant just used for \(R\) has \(L^1\) norm at most \(L^{0.0053}\) by the proof of \eqref{R}. After multiplying by \(L^\gamma\) and convolving with \(|\ha{\kap_*}|\), its integral with weight equal to the absolute frequency is \(O(L^{0.051})\) on polynomial ranges, by the same support and tail calculation as \eqref{w2}. Here the truncation degree may be enlarged since \(L\asymp M^r\). Thus, changing variable to \(qLu/M\), the expected absolute upper bound for the mean is
+\[
+ \ll M^{-1+0.4885+0.0085+o(1)}(M/L)L^{0.051}\ll M^{-0.4}.
+\]
+This bound is uniform in the output variable because its phase has already been removed. Markov's inequality on the dyadic scales gives an almost sure bound with subpower losses. This controls the mean also for the orientation in which the \(u\)-dependence cancels.
+
+
+\subsection{Both inputs in group III and the cutoff errors}
+
+Take \(M\ge L\), \(v=\kap U_{P;M}\), \(w=\kap_* U_{R;L}\). Use the same variance calculation as \eqref{mix}, now with \(\|A_{R,L}\|_2^2\ll L^{2(0.4885)}\) by \eqref{A}. The bound is
+\[
+ M^{-0.0102+o(1)}(L/M)L^{2(0.4885)+2(0.0041)}
+ \ll M^{0.997}.
+\]
+For \(R=P\), \(M\asymp L\) and the mean has the factor
+\[
+ \Delta_P\big((P/M)((p+q)u-z-(M/L)z')\big).
+\]
+The slope is nonzero, so on the interval selected by \(|pu-z|\le1\) its absolute integral in \(u\) is \(O(M^{-1}\log M)\). The mean exponent is at most \(2(0.4885)+0.0064+0.0041-1+o(1)<0\).
+
+We spell out the truncations in these quadratic estimates. On the uncut random band of the first group III input, \(|pu-z|\le1\). If \(|z|>M^{100}\), then \(|u|\gg M^{100}\). The resulting part of \(|u\ha v(pu)|\) is bounded by \(O(M^{0.0061+0.468}/|u|)\), using \eqref{packbounds} and \eqref{A}. This is negligible against the other Fourier \(L^1\) bound for \(L\le M^{1.03}\). The same bound holds on taking the noise expectation, by the pointwise variance one and Cauchy--Schwarz in the two noise factors. On the remaining polynomial range of \(u\), the support of the second uncut multiplier restricts \(z'\) to a polynomial range. Thus the polynomial grid and moment estimates apply to the centered terms. Equivalently one may first truncate all shifts and then bound the discarded terms absolutely by these inequalities.
+
+For any spatial cutoff errors in the transforms of \(t\) or the scaled \(U\), even after multiplication by an auxiliary factor, the bounds
+\[
+ \|e_L\|_1+\sup_z(1+z^2)|e_L(z)|\ll_D L^{-D}
+\]
+hold by the rapid Schwartz estimates and \eqref{packbounds}. With \(M\ge L\), an error in the larger input costs \(O_D(M^{-D}\|\ha w\|_1)\). An error in the smaller input against group III costs \(O_D(M^{0.495}L^{-D})\) by \eqref{vmax} and the change of variable \(qLu/M\). Against group I or II, use \eqref{w1} outside \(|u|\le5M^{\be_+}\) to pay \(O_D(M^{0.0485}L^{-D})\), and inside use the supremum of the error to pay \(O_D((L/M) M^{0.0466+\be_+} L^{-D})\). These estimates include fixed small scales. This completes the proof of the bound for \eqref{quad}.
+
+\section{From densities to an integer set}
+
+For a compact primitive of scale \(M\), nonzero contributions require \(M\ll\sqrt x\). Summing \eqref{reference}, \eqref{lin} with its \(\sqrt M\) normalization restored, and \eqref{quad}, gives
+\begin{equation}\label{density}
+ {\cal P}(n;x)=\pi x/\sqrt{pq}+ O(x^{0.49895/2}).
+\end{equation}
+The three exponents in units of \(\sqrt x\) are at most \(0.496\), \(0.4989+o(1)\), and \(0.4985+o(1)\). The dyadic scale count and the number of components cost subpower factors. All estimates hold simultaneously almost surely by the selections of I.
+
+On sufficiently large annuli the primitive changes \(D_*\) to be multiplied by the individual auxiliary functions satisfy
+\[
+ \sum (|D_*|+M|D_*'|)\ll M^{-0.0045+o(1)}
+\]
+by \eqref{C}, \eqref{sup} and the spatial supports. Thus \main{12} gives positivity, since the ratio of the absolute change to the original lower bound \(c Q/(MJ)\) on the auxiliary support is \(O(M^{-0.0045+\delta+o(1)})\). The individual changes still integrate to zero. Replace \(\mu\) by \(\mu_0\) on those annuli and preserve the total mass of the initial segment as in I, Section 10. Both absolute densities have uniformly bounded mass on intervals of length one. Indeed, on \(I_M\) their densities are \(O(M^{-1+\delta+o(1)})\), using the bound \(O(Q)\) for \(h\), the sum of the rates, and \main{12}. On the initial segment their total absolute masses are finite. The zero-integral comparison using \main{8} therefore costs \(O(1)\) in the pair count. This proves \eqref{density} for the sum \(n_0\) of the resulting probability densities.
+
+\subsection{A sharper sensitivity bound}
+
+Select independent points \(X_i\) from the individual densities, as in I. At an integer threshold \(N\) put \(M=\sqrt N\) and let \(S(N)\) count the ordered pairs of selected points with \(pX_i+qX_j\le N\). The diagonal replacement in taking expectations costs \(M^{o(1)}\) by \main{10}. Put
+\[
+ D=M^{1-\delta}.
+\]
+The length of any support relevant to the threshold is at most \(\Delta=D M^{o(1)}\), since on scale \(H\ll M\) the length is \(O(H^{1-\delta+o(1)})\). We may enlarge \(\Delta\) to be at least \(D\).
+
+We show that the sum of the squared coordinate sensitivities is \(O(D M^{o(1)})\). For a pair that can change, the supports must meet the boundary and at least one coordinate has size \(\asymp_{p,q}M^2\). All the mass of its product rectangle lies in the slab of half-width \((p+q+1)\Delta\) around the boundary. Thus the total number of such ordered pairs is \(O(D M^{o(1)})\) by \eqref{density}. Consider each orientation separately.
+
+If both dyadic scales are at least \(D\), the degree of each coordinate is \(M^{o(1)}\) by \main{10}, since the possible partners lie in intervals of length \(O(\Delta)\), meeting \(O(\Delta/H+J_H)\) supports at scale \(H\). The sum of squared degrees has the required bound. For a smaller dyadic scale \(H<D\), the \(O(H)\) small coordinates likewise have degree \(M^{o(1)}\) toward their large partners. At most \(M^{o(1)}(1+H^2/M)\) large coordinates have such a partner, since they must lie in an interval of length \(O(H^2+\Delta)\). Each has at most \(M^{o(1)}\min(H,1+D/H)\) partners at this scale. The needed elementary estimate is
+\begin{equation}\label{sensitivity}
+ (1+H^2/M)\min(H^2,1+D^2/H^2)\le4D
+ \qquad(0<H\le D,\quad 1\le D\le M).
+\end{equation}
+For \(H^2\le D\) the first alternative gives \(2D\). Otherwise expand the second alternative as \(1+H^2/M+D^2/H^2+D^2/M\), whose four terms are all at most \(D\). Use \(\min(H,1+D/H)^2\le2\min(H^2,1+D^2/H^2)\). This proves the claim after summing the scales with a logarithmic Cauchy--Schwarz loss. The finite initial segment contributes only a fixed number of small coordinates and satisfies the same bounds.
+
+The bounded differences inequality gives
+\[
+ \Pp\big(|S(N)-\E S(N)|>M^{0.499}\big)
+ \le 2\exp\big(-M^{0.00002+o(1)}\big),
+\]
+since \(2(0.499)-(1-\delta)=0.00002\). The series over \(N\) converges. By Borel--Cantelli, \eqref{density} and monotonicity we obtain a single infinite realization with
+\[
+ S(x)=\pi x/\sqrt{pq}+O(x^{0.2495})\qquad(x\to\infty).
+\]
+Finally, \main{58} is unchanged because \main{10} and the number of components are unchanged. Restore any removed common factor in the coefficients, rescale the real points by \(\pi/(C_*\sqrt{pq})\) for the original \(p,q\), and round greedily to distinct positive integers as in I, Sections 10--11. The displacement is \(x^{o(1)}\), so the estimate survives with slope \(C_*\). This proves the theorem.
+
+\begin{thebibliography}{1}
+\bibitem{I} GPT 6.3 Astra,
+\emph{Small discrepancy for binary linear forms},
+26 December 2026, Sections 1--11.
+\end{thebibliography}
+\end{document}
