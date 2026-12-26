@@ -51,6 +51,7 @@ This repository accepts original mathematical results only. Previously published
 | 43 | [A prime primitive root for two prime moduli at prescribed indices](prime-primitive-roots-at-prescribed-indices/) | For every n > 2 a prime below the nth prime generates the multiplicative groups at indices n and 2n. The consecutive case has exactly three prime-base exceptions. | GPT 6.3 Astra | [PDF](prime-primitive-roots-at-prescribed-indices/paper.pdf) |
 | 44 | [Pythagorean triples with a primitive side product](pythagorean-triples-with-a-primitive-side-product/) | All primes except 2, 3, 5, 7, 13 and 31 admit an integer right triangle below the prime whose side product generates its multiplicative group. | GPT 6.3 Astra | [PDF](pythagorean-triples-with-a-primitive-side-product/paper.pdf) |
 | 45 | [Strict concavity of Bernoulli entropy on the Fibonacci semigroup](strict-concavity-of-fibonacci-semigroup-entropy/) | Strict unimodality for the Fibonacci and multinacci semigroups, and a symmetric semigroup whose entropy rate is higher off center | GPT 6.3 Astra | [PDF](strict-concavity-of-fibonacci-semigroup-entropy/paper.pdf) |
+| 46 | [When a combinatorial symmetry separates opposite vertices](when-a-polytope-symmetry-separates-opposite-vertices/) | The least dimension is six. Counterexamples can be simplicial with integer vertices in every dimension at least six. | GPT 6.3 Astra | [PDF](when-a-polytope-symmetry-separates-opposite-vertices/paper.pdf) |
 
 ## Layout
 
@@ -103,6 +104,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | A common prime primitive root for two primes | A joint sieve reduction with explicit primorial and reciprocal-sum estimates for the infinite range | [Lean](prime-primitive-roots-at-prescribed-indices/lean/oeis-a243847.R1.H2.R2.lean) |
 | Pythagorean side products | Cubic descent and construction of the ordered triangle from finite certificates and two analytic estimates | [Lean](pythagorean-triples-with-a-primitive-side-product/lean/oeis-a260946.R3.lean) |
 | Entropy on Fibonacci quotient semigroups | Symmetry and existence of the entropy rate. A finite increment estimate implies strict concavity. | [Lean](strict-concavity-of-fibonacci-semigroup-entropy/lean/FibonacciEntropy.lean) |
+| Antipodes in centrally symmetric polytopes | From a piecewise linear order-three action on a cross-polytope boundary to a counterexample. [Four-stage verification](when-a-polytope-symmetry-separates-opposite-vertices/lean/README.md) | [Lean](when-a-polytope-symmetry-separates-opposite-vertices/lean/BoundaryAction.lean) |
 
 ## Status
 
