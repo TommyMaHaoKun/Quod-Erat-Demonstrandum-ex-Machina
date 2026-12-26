@@ -53,6 +53,7 @@ This repository accepts original mathematical results only. Previously published
 | 45 | [Strict concavity of Bernoulli entropy on the Fibonacci semigroup](strict-concavity-of-fibonacci-semigroup-entropy/) | Strict unimodality for the Fibonacci and multinacci semigroups, and a symmetric semigroup whose entropy rate is higher off center | GPT 6.3 Astra | [PDF](strict-concavity-of-fibonacci-semigroup-entropy/paper.pdf) |
 | 46 | [When a combinatorial symmetry separates opposite vertices](when-a-polytope-symmetry-separates-opposite-vertices/) | The least dimension is six. Counterexamples can be simplicial with integer vertices in every dimension at least six. | GPT 6.3 Astra | [PDF](when-a-polytope-symmetry-separates-opposite-vertices/paper.pdf) |
 | 47 | [The minimum support for a gap in complete mixability](minimum-support-for-a-mixability-gap/) | Seven values at order three, six at order four, and five at every order at least five | GPT 6.3 Astra | [PDF](minimum-support-for-a-mixability-gap/paper.pdf) |
+| 48 | [A parity obstruction to complete mixability on consecutive integers](a-parity-obstruction-on-consecutive-integers/) | A law on twelve consecutive integers has a constant-sum coupling of order three while its multiset admits no such permutation arrangement | GPT 6.3 Astra | [PDF](a-parity-obstruction-on-consecutive-integers/paper.pdf) |
 
 ## Layout
 
@@ -107,6 +108,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Entropy on Fibonacci quotient semigroups | Symmetry and existence of the entropy rate. A finite increment estimate implies strict concavity. | [Lean](strict-concavity-of-fibonacci-semigroup-entropy/lean/FibonacciEntropy.lean) |
 | Antipodes in centrally symmetric polytopes | From a piecewise linear order-three action on a cross-polytope boundary to a counterexample. [Four-stage verification](when-a-polytope-symmetry-separates-opposite-vertices/lean/README.md) | [Lean](when-a-polytope-symmetry-separates-opposite-vertices/lean/BoundaryAction.lean) |
 | Minimum support for a complete mixability gap | The arithmetic construction and obstruction at orders seven and higher. Python verifies the three small-order lower bounds. | [Lean](minimum-support-for-a-mixability-gap/lean/FiveValues.lean) |
+| Complete mixability on consecutive integers | Triple partitions of a specified twelve-value profile exist exactly at even multiples. | [Lean](a-parity-obstruction-on-consecutive-integers/lean/ConsecutiveSupport.lean) |
 
 ## Status
 

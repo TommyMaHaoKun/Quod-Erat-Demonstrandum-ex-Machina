@@ -1,0 +1,3 @@
+The 12 witness triples have profile 2p.
+Of 21 admissible triples, 9 have score zero.
+Every such triple has an even count of 2.
