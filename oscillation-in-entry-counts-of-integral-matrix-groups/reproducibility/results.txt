@@ -1,0 +1,16 @@
+Central model: 225 commutators and both initial sparse powers passed.
+Free representation: 13121 reduced words per scale at three scales.
+Diagonal connectors: 5868 distinct outputs across three length pairs.
+Quadratic block: 600 product and height identities passed.
+Single-pair counts in dimension three
+ B       shift 0       shift -(B/2)^2
+   4           33                93
+   8           93               404
+  16          257              1612
+  32          751              6428
+  64         2109             25876
+ 128         6043            102944
+ 256        17077            412028
+ 512        48501           1646192
+1024       137065           6593456
+2048       387959          26351096

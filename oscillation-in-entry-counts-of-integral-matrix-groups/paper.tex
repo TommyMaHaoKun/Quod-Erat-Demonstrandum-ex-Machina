@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,91,98}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\htm}{\operatorname{ht}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Oscillation in the entry counts of finitely generated\\integral matrix groups}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There exists a finitely generated subgroup of \(\SL_9(\Z)\) for which the logarithmic growth exponent of the entry count fails to converge. Its set of subsequential limits is a closed interval of length \(1/2\). More generally, in dimension \(m+6\) we obtain intervals of length \(m/2-1\) for every \(m\ge3\). A distorted central cyclic subgroup supplies large negative shifts of a quadratic form at selected heights. These shifts change the lattice count in a unipotent block from the scale of a ball of radius \(\sqrt B\) to that of a shell of radius comparable with \(B\).
+\end{abstract}
+
+\section{The entry growth question}
+For a matrix \(g\), put \(\htm(g)=\max_{i,j}|g_{ij}|\). For a subgroup \(\Gamma\le\GL_n(\Z)\), define
+\[
+ E_\Gamma(B)=\#\{g\in\Gamma:\htm(g)\le B\},
+ \qquad \eta_\Gamma(B)=\frac{\log E_\Gamma(B)}{\log B}
+ \quad (B\in\Z,\ B\ge2).
+\]
+Kohl~\cite{kohl} asked whether \(\eta_\Gamma(B)\) always has a limit when \(\Gamma\) is finitely generated and, if so, which values can occur. The answer to the first question is negative.
+
+\begin{theorem}\label{th:main}
+For every \(\varepsilon>0\) there is a number \(0<\delta<\varepsilon\) such that for every integer \(m\ge3\) there exists a finitely generated subgroup
+\(\Gamma_m\le\SL_{m+6}(\Z)\) for which the set of subsequential limits of \(\eta_{\Gamma_m}\) is precisely
+\[
+          [\,m/2+\delta,\ m-1+\delta\,].
+\]
+\end{theorem}
+
+For \(m=3\) and \(\varepsilon=1/4\), the lower limit is less than \(7/4\) and the upper limit exceeds \(2\). All counts in the theorem are counts of distinct matrices. Word lengths below use finite generating sets and their inverses.
+
+Relative subgroup growth for word balls can oscillate, as in Olshanskii~\cite[Remark~3.1]{olsh}. See also the realization theorem of Davis and Olshanskii~\cite[Theorem~2.1(3)]{do}. Here the ambient constraint is the simultaneous bound on the integer matrix entries. We use the center-preserving embedding theorem of Osin and Ould Houcine~\cite[Theorem~3.2]{ooh} to carry sparse central exponents into a homomorphism on a finitely generated subgroup of two free groups. The two free groups admit integral representations with arbitrarily small entry growth rates, as suggested by YCor in the discussion of~\cite{kohl}. A final quadratic block turns the size of that homomorphism into a change of counting exponent.
+
+\section{Sparse central powers}
+
+Set \(N_1=2\), \(N_{j+1}=N_j^8\), and \(R_j=2^{N_j^2}\). Define a computable function \(f:\Z\to\Z\) by
+\[
+ f(N_j)=R_j^2,\qquad f(s)=0 \quad\text{for }s\notin\{N_j:j\ge1\}.
+\]
+
+\begin{lemma}\label{lem:central}
+There is a finitely presented group \(Q\) with a finite generating set \(S\) and a central element \(z\) of infinite order with the following properties.
+\begin{enumerate}
+\item \(|z^{R_j^2}|_S\le 4N_j+4\).
+\item If \(|z^e|_S\le L\) for an integer \(L\ge1\), then
+\[
+             |e|\le L^2+L^4\max_{|s|\le 2L^2} f(s).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write \(a_i=t^iat^{-i}\) and \(b_i=t^ibt^{-i}\) for \(i\in\Z\). Let \(G\) have generators \(A=\{a,b,t,z\}\), with \(z\) central and the recursively enumerable relations
+\[
+ [a_i,a_k]=[b_i,b_k]=1,\qquad
+ [a_i,b_k]=z^{f(i-k)}
+ \quad(i,k\in\Z),
+\]
+where \([x,y]=xyx^{-1}y^{-1}\).
+
+To see that \(z\) has infinite order, write \(U=\bigoplus_{\Z}\Z\) and define the bilinear map
+\(F(u,v)=\sum_{i,k}u_i v_k f(i-k)\). On \(U\times U\times\Z\) use the product
+\[
+ (u,v,h)(u',v',h')=(u+u',v+v',h+h'+F(u,v')) .
+\]
+Bilinearity gives associativity. Simultaneous translation of the two indices preserves \(F\), so we may extend by an infinite cyclic group acting by the shift \(i\mapsto i+1\). Map \(a,b\) to the respective coordinate vectors at zero, \(z\) to the last unit vector and \(t\) to the shift. All the relations hold, and the image of \(z\) has infinite order.
+
+In this model, processing a word of length at most \(M\) changes the shift index by at most \(M\). Each crossing contribution to its central coordinate comes from an earlier \(a^{\pm1}\) and a later \(b^{\pm1}\), and equals \(\pm f(i-k)\), where the corresponding shift indices satisfy \(|i-k|\le 2M\). There are at most \(M^2\) such ordered pairs and at most \(M\) direct contributions from \(z^{\pm1}\). Thus
+\[
+ |z^e|_A\le M\quad\Longrightarrow\quad
+ |e|\le M+M^2\max_{|s|\le2M} f(s).
+\]
+On the other hand \([t^{N_j}at^{-N_j},b]=z^{R_j^2}\) has an expression of length \(4N_j+4\).
+
+By Osin and Ould Houcine~\cite[Theorem~3.2(a)--(c)]{ooh}, the finitely generated recursively presented group \(G\) embeds in a finitely presented group \(Q\) with a finite generating set \(S\), with centers identified and
+\(\sqrt{|g|_A}\le |g|_S\le |g|_A\) for \(g\in G\). Apply the two bounds just proved with \(M=L^2\) for the second assertion.
+\end{proof}
+
+Let \(F_r\) be free on the \(r=|S|\) formal generators, and \(\pi:F_r\to Q\) the resulting epimorphism. We have \(r\ge2\), since \(G\) is nonabelian. Form the fiber product
+\[
+ P=\{(u,v)\in F_r^2:\pi(u)\pi(v)^{-1}\in\langle z\rangle\}
+\]
+over \(Q/\langle z\rangle\). There is a unique map \(\chi:P\to\Z\) satisfying
+\[
+                   \pi(u)\pi(v)^{-1}=z^{\chi(u,v)}.
+\]
+It is additive under multiplication, since
+\(\pi(uu')\pi(vv')^{-1}=\pi(u)z^{\chi(u',v')}\pi(v)^{-1}\) and \(z\) is central.
+
+The group \(P\) is finitely generated. Indeed \(Q/\langle z\rangle\) is finitely presented on \(S\), by adjoining a word for \(z\) to a finite list of relators for \(Q\) on \(S\). Use the diagonal pairs \((s,s)\) for the free generators and the pairs \((w,1)\) for those finitely many relators. Conjugation by diagonal elements supplies every conjugate of a relator in the first factor, and
+\((u,v)=(uv^{-1},1)(v,v)\).
+Here and below \(1\) in a free factor is the empty word.
+
+
+\section{Counting the free factors}
+
+Choose an integer \(\Lambda\ge2\) so large that
+\[
+                     \frac{2\log(2r)}{\log\Lambda}<\varepsilon.
+\]
+We first construct an explicit faithful representation \(\rho:F_r\to\SL_2(\Z)\) and a constant \(K>1\) with
+\begin{equation}\label{eq:free}
+    \Lambda^{|u|}\le \htm(\rho(u))\le K^{|u|}
+    \qquad(u\in F_r),
+\end{equation}
+where \(|u|\) is reduced word length. Assign distinct positive multiples \(c_s\) of \(\Lambda+1\) to the \(2r\) signed letters \(s\). Write \(\bar s\) for the inverse letter and \(\epsilon_s=1\) on generators, \(\epsilon_s=-1\) on inverse generators. Put
+\[
+ \rho(s)=\epsilon_s
+ \begin{pmatrix}
+       c_s & -1-c_s c_{\bar s}\\
+       1   & -c_{\bar s}
+ \end{pmatrix}.
+\]
+Each determinant is one, and \(\rho(\bar s)=\rho(s)^{-1}\).
+
+Apply a reduced word to \((1,0)^{\mathsf T}\), starting at the right. After \(d\ge1\) letters, with \(s\) the last applied letter, the resulting column satisfies
+\[
+        |x-c_s y|\le |y|,\qquad |y|\ge\Lambda^{d-1}.
+\]
+This holds after one letter. For the next letter \(t\ne\bar s\), we have
+\[
+ |y'|=|x-c_{\bar t}y|
+   \ge \big(|c_s-c_{\bar t}|-1\big)|y|\ge\Lambda |y|,
+ \qquad |x'-c_t y'|=|y|.
+\]
+Hence \(|x|\ge(c_s-1)|y|\ge\Lambda^d\), giving the lower bound in~\eqref{eq:free} and faithfulness. For the upper bound take \(K\) at least the largest Euclidean operator norm among the signed generator images.
+
+Put \(H(u,v)=\max(\htm(\rho(u)),\htm(\rho(v)))\) and, for real \(T\ge1\), define
+\[
+ D(T)=\#\{p\in P:H(p)\le T\},\qquad
+ D_0(T)=\#\{p\in\ker\chi:H(p)\le T\}.
+\]
+The two quantities have the same exponent. We include the proof because it permits an exact determination of the oscillation interval.
+
+\begin{lemma}\label{lem:delta}
+There is a number \(0<\delta<\varepsilon\) with
+\[
+ \lim_{T\to\infty}\frac{\log D(T)}{\log T}
+ =\lim_{T\to\infty}\frac{\log D_0(T)}{\log T}=\delta .
+\]
+\end{lemma}
+\begin{proof}
+Set \(h_T=\lfloor\log T/\log\Lambda\rfloor\). Both words of a pair counted by \(D(T)\) have length at most \(h_T\). Thus \(D(T)\le (2r)^{2(h_T+1)}\) by counting words, giving an upper exponent less than \(\varepsilon\). The diagonal contains all pairs \((u,u)\), even in \(\ker\chi\). The upper bound in~\eqref{eq:free} puts every word of length at most \(\lfloor\log T/\log K\rfloor\) on this diagonal inside the ball, giving a positive lower exponent.
+
+Fix \(T>1\). Among the pairs counted by \(D(T)\), choose a set \(E\) of one ordered pair of lengths \((s,t)\) with
+\[
+                        |E|\ge D(T)/(h_T+1)^2.
+\]
+Let \(M_T=\max_{p\in E}|\chi(p)|\). Any two pairs of words can be joined without cancellation in either coordinate by inserting a diagonal pair \((w,w)\) with \(|w|=2\). Choose the first letter avoiding at most two forbidden inverses at the preceding ends. For the second letter avoid at most two inverses at the following starts and the inverse of the first letter. There are \(2r\ge4\) choices before these exclusions. If an intervening coordinate word is empty, use the end of the full prefix constructed so far. This left-to-right procedure gives a reduced concatenation even in that case.
+
+For \(k\ge1\), group the \(k\)-tuples from \(E\) by the sum of their \(\chi\)-values. There are at most \(2kM_T+1\) sums. By Cauchy--Schwarz at least
+\[
+                          |E|^{2k}/(2kM_T+1)
+\]
+ordered pairs of \(k\)-tuples have equal sums. Concatenate the first tuple followed by the elementwise inverses of the second, inserting the diagonal separators just described between successive pairs. Choose all separators deterministically. The result belongs to \(\ker\chi\). Distinct inputs give distinct results, since each coordinate is a reduced word with the successive original block lengths fixed and the intervening lengths always two. Cutting it at those positions recovers the inputs.
+
+The inverse of a determinant-one \(2\times2\) matrix has the same entry height as the original matrix. Operator norm submultiplicativity therefore gives each output height at most \((C T)^{2k}\), with \(C=2K^2\) independent of \(T,k\). Therefore
+\[
+       D_0\big((CT)^{2k}\big)\ \ge\ \frac{|E|^{2k}}{2kM_T+1}.
+\]
+Monotonicity between successive terms of this geometric sequence gives
+\[
+ \liminf_{X\to\infty}\frac{\log D_0(X)}{\log X}
+ \ \ge\ \frac{\log |E|}{\log(CT)}
+ \ \ge\ \frac{\log D(T)-2\log(h_T+1)}{\log(CT)} .
+\]
+Take the upper limit on the right as \(T\to\infty\), and use \(D_0\le D\).
+\end{proof}
+
+\section{A quadratic block}
+
+For \(x\in\Z^m\), a column vector, and \(e\in\Z\), let
+\[
+ U(x,e)=
+ \begin{pmatrix}
+  1&2x^{\mathsf T}&x^{\mathsf T}x+e\\
+  0&I_m&x\\
+  0&0&1
+ \end{pmatrix}.
+\]
+Multiplication gives \(U(x,e)U(y,h)=U(x+y,e+h)\). The cross term \(2x^{\mathsf T}y\) precisely accounts for the square of the sum. Define
+\begin{equation}\label{eq:matrix}
+ \Gamma_m=\left\{
+ \operatorname{diag}\big(\rho(u),\rho(v),U(x,\chi(u,v))\big):
+ (u,v)\in P,\ x\in\Z^m
+ \right\}.
+\end{equation}
+This is the image of an injective homomorphism \(P\times\Z^m\to\SL_{m+6}(\Z)\). The free blocks determine \(u,v\), and the last column determines \(x\). A finite generating set is obtained by using \(x=0\) with the generators of \(P\) above and the identity pair with the \(m\) standard basis vectors. Inverses correspond to \((u^{-1},v^{-1},-x)\).
+
+Write \(E_m(B)=E_{\Gamma_m}(B)\). For each pair \(p\) with \(H(p)\le B\), its contribution is exactly the number of integer vectors satisfying
+\begin{equation}\label{eq:shell}
+     2\|x\|_\infty\le B,\qquad
+                 \big|\|x\|_2^2+\chi(p)\big|\le B.
+\end{equation}
+The first bound is needed because both \(x\) and \(2x^{\mathsf T}\) occur as entries.
+
+\begin{lemma}\label{lem:shell}
+For fixed \(m\ge3\) and all sufficiently large \(B\),
+\[
+             B^{m/2}D_0(B)\ \ll_m\ E_m(B)\
+                         \ll_m\ B^{m-1}D(B).
+\]
+If \(B=2R\) for an integer \(R\ge1\), each pair with \(\chi(p)=-R^2\) and \(H(p)\le B\) contributes \(\gg_m B^{m-1}\).
+\end{lemma}
+\begin{proof}
+For \(\chi(p)=0\), the cube \(\|x\|_\infty\le\sqrt{B/m}\) is admissible for large \(B\). For the upper bound place disjoint half-open unit cubes centered at the admissible lattice points. On these cubes \(\|y\|_2\ll_m B\) and
+\(\big|\|y\|_2^2+\chi(p)\big|\ll_m B\), since each center has norm at most \(\sqrt m B/2\). Thus the squared radii lie in an interval of length \(O_m(B)\) within \([0,O_m(B^2)]\). The volume up to squared radius \(s\) equals \(v_m s^{m/2}\), for \(v_m\) the unit ball volume. Its derivative is \(O_m(B^{m-2})\) throughout this range. This bounds the total cube volume by \(O_m(B^{m-1})\), uniformly in the shift.
+
+For the final claim, choose the first \(m-1\) coordinates arbitrarily among the integers in \([0,R/m]\). Put
+\[
+         x_m=\left\lfloor\sqrt{R^2-\sum_{i<m}x_i^2}\right\rfloor .
+\]
+Then \(\|x\|_\infty\le R\) and \(0\le R^2-\|x\|_2^2\le2R\), as required.
+\end{proof}
+
+
+\section{Two sequences of heights}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemmas~\ref{lem:delta} and~\ref{lem:shell} give
+\[
+ m/2+\delta\ \le\ \liminf_{B\to\infty}\eta_{\Gamma_m}(B)
+ \ \le\ \limsup_{B\to\infty}\eta_{\Gamma_m}(B)\ \le\ m-1+\delta .
+\]
+
+First take \(B_j=2^{N_j^3}\). If \(p=(u,v)\in P\) satisfies \(H(p)\le B_j\), then
+\[
+ |z^{\chi(p)}|_S\le |u|+|v|\le 2h_{B_j}=O(N_j^3)
+\]
+by~\eqref{eq:free}. For \(L=\max(1,2h_{B_j})\) we have
+\(2L^2=O(N_j^6)<N_{j+1}\) for all sufficiently large \(j\).
+Lemma~\ref{lem:central} then gives, uniformly over these pairs,
+\[
+       |\chi(p)|\le L^2+L^4 R_j^2
+                 \le \exp\big(O(N_j^2)\big)=B_j^{o(1)} .
+\]
+The second condition in~\eqref{eq:shell} forces \(\|x\|_2^2\le 2B_j\) eventually, so each pair contributes \(O_m(B_j^{m/2})\). This gives the asserted lower limit.
+
+For the upper limit take \(T_j=2R_j\). By Lemma~\ref{lem:central}, a word \(w_j\) of length at most \(4N_j+4\) maps to \(z^{-R_j^2}\).
+The pair \(p_j=(w_j,1)\) is in \(P\). Put
+\[
+           X_j=\frac{T_j}{2K^{4N_j+4}} .
+\]
+Then \(X_j\to\infty\) and \(\log X_j/\log T_j\to1\).
+Left multiplication by \(p_j\) sends the \(D_0(X_j)\) pairs in the kernel ball injectively to pairs with \(\chi=-R_j^2\) and height at most \(T_j\). Indeed, the operator norm of \(\rho(w_j)\) is at most \(K^{4N_j+4}\), and each block of a pair from that ball has operator norm at most \(2X_j\).
+By Lemma~\ref{lem:shell},
+\[
+            E_m(T_j)\gg_m T_j^{m-1}D_0(X_j)
+                         = T_j^{m-1+\delta+o(1)} .
+\]
+This attains the upper limit.
+
+Finally, \(E_m(B)\) is nondecreasing and \(\eta_{\Gamma_m}(B)\) is bounded. Hence
+\[
+ \eta_{\Gamma_m}(B+1)
+ \ \ge\ \eta_{\Gamma_m}(B)\frac{\log B}{\log(B+1)}
+ \ =\ \eta_{\Gamma_m}(B)-o(1).
+\]
+For every number strictly between the two limits there are arbitrarily late downward crossings. Both values at such crossings approach that number. This proves the assertion on subsequential limits.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{do}
+T.~C. Davis and A.~Yu. Olshanskii.
+\emph{Relative subgroup growth and subgroup distortion}.
+\href{https://arxiv.org/abs/1212.5208}{arXiv:1212.5208}, 2012.
+\bibitem{kohl}
+S.~Kohl.
+\emph{Number of matrices with `small' entries in integer matrix groups}.
+\href{https://mathoverflow.net/q/220093}{MathOverflow question 220093}, 2015.
+\bibitem{olsh}
+A.~Olshanskii.
+\emph{Subnormal subgroups in free groups, their growth and cogrowth}.
+\href{https://arxiv.org/abs/1312.0129v2}{arXiv:1312.0129v2}, 2014.
+\bibitem{ooh}
+D.~Osin and A.~Ould Houcine.
+\emph{Finitely presented groups with infinitely many non-homeomorphic asymptotic cones}.
+\href{https://arxiv.org/abs/1108.2100v4}{arXiv:1108.2100v4}, 2011.
+\end{thebibliography}
+\end{document}
