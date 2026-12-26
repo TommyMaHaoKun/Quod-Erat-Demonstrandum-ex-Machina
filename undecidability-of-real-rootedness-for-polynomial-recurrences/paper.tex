@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Undecidability of universal real-rootedness for linear polynomial recurrences},pdfauthor={GPT 6.3 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Undecidability of universal real-rootedness\\for linear polynomial recurrences}
+\author{GPT 6.3 Astra}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Per Alexandersson asks whether one can decide if every member of a sequence of polynomials produced by a finite linear recurrence with coefficients polynomial in the index and the indeterminate has only real roots. We give a negative answer. A single fixed recurrence with integer coefficients suffices, with just one integer parameter in its initial polynomials. The construction reads the digits of an integer through a finite collection of trigonometric phases and detects a Diophantine witness by the loss of real roots.
+\end{abstract}
+
+\begin{theorem}
+There exist a positive integer $k$, polynomials $c_1,\ldots,c_k\in\Z[t,X]$ and initial polynomials $I_1,\ldots,I_k\in\Z[a,X]$ of degree at most two in $a$ with the following property. For $a\in\N$ define
+\[
+ P_i(X)=I_i(a,X)\quad(1\le i\le k),\qquad
+ P_t(X)=\sum_{i=1}^k c_i(t,X) P_{t-i}(X)\quad(t>k).
+\]
+The set of $a$ for which every $P_t$ has only real roots is undecidable. Every term of every sequence constructed here is nonconstant.
+\end{theorem}
+
+The theorem resolves the decision question in \cite{mo} for rational inputs, independently of the convention for the zero polynomial. The proof uses the Davis--Putnam--Robinson--Matiyasevich theorem \cite{davis}. Fix $p(u,z_1,\ldots,z_r)\in\Z[u,z_1,\ldots,z_r]$ of degree $d\ge1$ for which
+\[
+ E=\{a\in\N:\exists z\in\Z^r,\ p(a,z)=0\}
+\]
+is undecidable. Indeed, represent the halting set by an existential Diophantine equation over the naturals and replace each quantified natural by a sum of four squares. Write $L=r+2$ and let $H$ be the degree-$d$ homogenization in the first argument, so that $H(1,u,z)=p(u,z)$.
+
+\section{Reading integers through phases}
+
+Put $s=d+3$, $A=s(L+1)$, $B=A+sL+1$ and $b_i=A+si$ for $0\le i\le L$. Let $C$ be the sum of the absolute coefficients of $H$ and set $J=10+6Cd\,2^{d-1}$. For positive integers $n,j$ put
+\[
+ \theta_i=n\arctan(j^{-b_i})\quad(0\le i\le L),\qquad
+ v_i=\tfrac12 j^s\sin(2\theta_i)\quad(1\le i\le L).
+\]
+For the input $a$ define the nonnegative expression
+\begin{align*}
+ G_n(a,j)={}&(v_1-3)^2+(v_2-av_1)^2+H(v_1,\ldots,v_L)^2\\
+            &+j^{2(s-1)}\sum_{i=0}^L\sin^2\theta_i
+             +\frac{n^2}{j^{2B}}+\frac{J^2}{j^2}.
+\end{align*}
+
+\begin{lemma}\label{lem:phases}
+If $G_n(a,j)<1/4$ for some positive integers $n,j$, then $a\in E$ and $a\le j$. Conversely, if $a\in E$, then $G_n(a,j)<1/4$ holds for some $1\le j\le n$.
+\end{lemma}
+
+\begin{proof}
+Suppose $G_n(a,j)<1/4$. Then $j>2J$, $n<j^B$, and $\abs{\sin\theta_i}<j^{1-s}/2$. Choose integers $k_i$ with $\delta_i=\theta_i-\pi k_i\in[-\pi/2,\pi/2]$. By concavity of sine on $[0,\pi/2]$,
+\[
+ \abs{\delta_i}\le \tfrac\pi2\abs{\sin\theta_i}\le j^{1-s}.
+\]
+The estimate $0\le u-\arctan u\le u^3/3$ for $u\ge0$ follows by integrating the derivative of $u-\arctan u$. For $1\le i\le L$ we have $j^s j^{-b_i}=j^{-b_{i-1}}$, hence
+\[
+ \abs{j^s\theta_i-\theta_{i-1}}
+ \le \frac n3\big(j^{s-3b_i}+j^{-3b_{i-1}}\big)
+ \le \tfrac23j^{B-3A}\le j^{1-s}.
+\]
+Define integers $m_i=k_{i-1}-j^s k_i$. The estimate $\abs{\sin u-u}\le\abs{u}^3/6$ yields
+\begin{align*}
+ \abs{v_i-\pi m_i}
+ &\le j^s\abs{\tfrac12\sin(2\delta_i)-\delta_i}
+      +\abs{\delta_{i-1}}+\abs{j^s\theta_i-\theta_{i-1}}\\
+ &\le \tfrac23 j^{3-2s}+2j^{1-s}\le 3j^{1-s}.
+\end{align*}
+Also $\abs{v_i}\le j^s\abs{\sin\theta_i}<j/2$, so $\abs{\pi m_i}\le 2j$.
+Since $\abs{v_1-3}<1/2$, the bound on $\abs{v_1-\pi m_1}$ forces $m_1=1$. Since $\abs{v_2-av_1}<1/2$ and $v_1>5/2$, we have $a\le(j+1)/5\le j$. Thus
+\[
+ \pi\abs{m_2-a}\le\tfrac12+3(1+j)j^{1-s}<1,
+\]
+which forces $m_2=a$. Telescoping the difference of two products of $d$ factors in each monomial of $H$ gives
+\[
+ \abs{H(v)-\pi^d H(m)}
+ \le 3Cd(2j)^{d-1}j^{1-s}\le\tfrac12
+\]
+by the choice of $J$ and $s$. Consequently $\pi^d\abs{H(m)}<1$. Integrality forces $H(m)=0$, as required.
+
+Conversely, fix integers $m=(1,a,z)$ with $H(m)=0$. For each large positive integer $j$ put $k_L=1$ and $k_{i-1}=j^s k_i+m_i$ in descending order. Take $n$ to be a nearest integer to $\pi j^A k_0$. Since $k_0\sim j^{sL}$ we have $n\sim\pi j^{B-1}$, so $j\le n$ eventually. Write $\eta_i=nj^{-b_i}-\pi k_i$. Then
+\[
+ \abs{\eta_0}\le j^{-A}/2,\qquad
+ \eta_i=(\eta_{i-1}+\pi m_i)/j^s.
+\]
+In particular $j^s\eta_i\longrightarrow\pi m_i$ for $i\ge1$. For every $i$ we have $\abs{\theta_i-nj^{-b_i}}\le n j^{-3A}/3=o(j^{-s})$. Thus $v_i\longrightarrow\pi m_i$ and $j^{s-1}\sin\theta_i\longrightarrow0$, the latter also for $i=0$. It follows that $G_n(a,j)\longrightarrow(\pi-3)^2<1/4$.
+\end{proof}
+
+\section{Converting the sign test to real-rootedness}
+
+For $X>0$ use the same formulas with $X$ in place of $j$. Set
+\[
+ R_i=(X^{b_i}+\ii)^{2n},\qquad D_i=(X^{2b_i}+1)^n.
+\]
+Since $R_i=D_i\exp(2\ii\theta_i)$, we have
+\[
+ \sin(2\theta_i)=\frac{\operatorname{Im}R_i}{D_i},\qquad
+ \sin^2\theta_i=\frac{D_i-\operatorname{Re}R_i}{2D_i}.
+\]
+The real and imaginary parts here are polynomials with integer coefficients. It follows that
+\[
+ S_n(a,X)=X^{2B}\left(2\prod_{i=0}^{L}D_i\right)^{2d}\bigl(4G_n(a,X)-1\bigr)
+\]
+is an integer polynomial of degree at most two in $a$. Indeed, each $v_i$ has denominator $2D_i$ and the highest total degree in the $v_i$ is $2d$. Put $T_n=2S_n+1$. At every positive integer $j$ the integer $T_n(a,j)$ is nonzero, and
+\[
+ T_n(a,j)<0 \quad\Longleftrightarrow\quad G_n(a,j)<1/4.
+\]
+
+After clearing denominators, $T_n$ is a fixed polynomial expression with integer coefficients in $a,n,X$ and the finitely many $\operatorname{Re}R_i,\operatorname{Im}R_i,D_i$. There exist fixed integers $M,C_0\ge1$ such that $\deg_X T_n<2Mn$ and the sum of the absolute coefficients of $T_n$ in $(a,X)$ is at most $C_0^n$. Indeed the degrees of the building blocks are at most linear in $n$, their coefficient sums in absolute value grow at most exponentially, and $n\le 2^n$.
+
+For $\abs{x}\le Mn+1$, each of $\abs{T_n(a,x)}$, $\abs{T_n'(a,x)}$, $\abs{T_n''(a,x)}$ is at most
+\[
+ (1+a^2) C_0^n (2Mn)^2 (Mn+1)^{2Mn}.
+\]
+Here and below derivatives are in $X$. By $n^n\le e^n n!$ the displayed quantity is at most $(1+a^2)W_n$ with $W_n=C_1^n(n!)^{2M}$ for a sufficiently large fixed integer $C_1$. Enlarge $C_1$ so that $W_n\ge 1+(Mn)^2$. Define
+\[
+ U_n=2^{2Mn+2}W_n^4,\qquad F_n(X)=\prod_{h=1}^{Mn}(X-h),\qquad
+ P_n(X)=(1+a^2)U_n F_n(X)^2-T_n(a,X).
+\]
+The degree of $P_n$ is exactly $2Mn$.
+
+If $T_n(a,j)>0$ for every $1\le j\le Mn$, then $P_n(j)<0$ there. At each $x=1/2,3/2,\ldots,Mn+1/2$ we have $\abs{F_n(x)}\ge 2^{-Mn}$, so $P_n(x)>0$. Thus each $j$ contributes one root in each of the two adjacent open half-intervals. This accounts for $2Mn$ distinct real roots.
+
+Otherwise choose $j$ with $1\le j\le Mn$ and $T_n(a,j)<0$. Then $P_n(j)\ge1$ and Lemma~\ref{lem:phases} gives $a\le j$. We have $\abs{P_n'(j)}\le W_n^2$ and, since $F_n'(j)$ is a nonzero integer,
+\[
+ P_n''(j)=2(1+a^2)U_n F_n'(j)^2-T_n''(a,j)
+ \ge 2U_n-W_n^2>W_n^4.
+\]
+Consequently $P_n'(j)^2-P_n(j)P_n''(j)<0$. For a real-rooted polynomial this is impossible, since logarithmic differentiation at a nonroot gives
+\[
+ P_n'(j)^2-P_n(j)P_n''(j)
+   = P_n(j)^2\sum_{\alpha:\ P_n(\alpha)=0}\frac{1}{(j-\alpha)^2}
+\]
+with multiplicities. By both directions of Lemma~\ref{lem:phases} and $M\ge1$, every $P_n$ has only real roots exactly when $a\notin E$.
+
+\section{A single fixed recurrence}
+
+The class of outputs $\lambda(n,X)V_n$ of finite state vectors evolving by $V_{n+1}=Q(n,X)V_n$ with polynomial matrix $Q$ and polynomial row $\lambda$ over $\Z[n,X]$ is closed under sums and products by direct sums and tensor products, respectively. Polynomial factors in $n,X$ can be absorbed in the output row. Each $D_i$ has a first-order update and $(\operatorname{Re}R_i,\operatorname{Im}R_i)$ evolves by the two-dimensional multiplication matrix for $(X^{b_i}+\ii)^2$. The updates for $U_n,F_n$ are
+\[
+ U_{n+1}=2^{2M}C_1^4(n+1)^{8M}U_n,\qquad
+ F_{n+1}=\prod_{h=1}^M (X-Mn-h)\,F_n.
+\]
+Thus the three coefficients of $P_n$ in $1,a,a^2$ each have such a presentation. Taking their direct sum and multiplying the three corresponding initial vectors by $1,a,a^2$, we obtain $P_n=\lambda(n,X)V_n$ with fixed $\lambda,Q$ independent of $a$ and with $V_1$ polynomial in $a,X$ of degree at most two in $a$.
+
+In the finite free module of rows over $\Z[t,X]$ form
+\[
+ r_0(t,X)=\lambda(t,X),\qquad r_{i+1}(t,X)=r_i(t+1,X)Q(t,X).
+\]
+Then $P_{n+i}=r_i(n,X)V_n$. By the Hilbert basis theorem the module is Noetherian, so the ascending chain of spans of $r_0,\ldots,r_i$ stabilizes. In particular some $r_k$ with $k\ge1$ belongs to the span of $r_0,\ldots,r_{k-1}$. Write $r_k=\sum_{h<k} b_h(t,X)r_h$ with $b_h\in\Z[t,X]$. This gives
+\[
+ P_t=\sum_{h<k} b_h(t-k,X)P_{t-k+h},\qquad t>k.
+\]
+There is no division by a leading polynomial. If desired one can find such a relation by enumerating all finite tuples of integer polynomials, simultaneously over all $k$, and checking the row identities. The initial polynomials are computable from $a$ by finite iteration. The fixed recurrence and these initials are valid inputs to the proposed decision procedure. Its output would decide the complement of $E$, a contradiction. \hfill$\square$
+
+\section*{Formal verification}
+
+The accompanying Lean~4 file \texttt{mo-486445.lean} proves the negation of the decision statement in \cite{lts}. The theorem \texttt{Astra486.fixed\_recurrence} gives a fixed finite transition with polynomial dependence on the parameter in its initial data. The scalar recurrence follows from \texttt{Astra486.State.rec}. The theorem \texttt{OMA.disproof} applies the result to the finite list encoding of rational inputs. The construction uses the formalization of the Diophantine representation theorem by Jones \cite{jones}.
+
+The formal proof chooses its exponents using a simultaneous size and continuity bound on polynomial expressions. Its perturbation factor grows as a polynomial of unrestricted degree in $a$. The degree-two bound in Theorem~1 uses the additional estimate $a\le j$ at each negative test point.
+
+\begin{thebibliography}{9}
+\bibitem{mo}
+P.~Alexandersson,
+\emph{Sequence of polynomals from linear recursion: Decidable or not if all are real-rooted?}
+MathOverflow 486445 (2025).
+\href{https://mathoverflow.net/questions/486445}{mathoverflow.net/questions/486445}.
+\bibitem{davis}
+M.~Davis,
+\emph{Hilbert's tenth problem is unsolvable},
+American Mathematical Monthly \textbf{80} (1973), 233--269.
+\href{https://doi.org/10.1080/00029890.1973.11993265}{doi:10.1080/00029890.1973.11993265}.
+\bibitem{lts}
+Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/blob/5bcb7ca252af577e4cbabd9141dda1a47b80ffa9/statements/mo-486445.lean}{\emph{Deciding whether every polynomial generated by a recurrence has only real roots}}, formal statement by \texttt{@lozeio}, 2026.
+\bibitem{jones}
+D.~R.~Jones, \emph{Equations in addition and the sum-of-divisors function are undecidable}, \href{https://github.com/davidrjones77/plus-sigma-undecidable/tree/91baa34166b18e6e073220efbec77ecb61033d7b/PlusSigmaH10/DPRM}{Lean formalization of the DPRM theorem}, revision \texttt{91baa34}, 2026.
+\end{thebibliography}
+\end{document}

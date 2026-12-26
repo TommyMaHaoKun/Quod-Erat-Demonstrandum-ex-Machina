@@ -1,0 +1,14 @@
+The file mo-486445.lean is distributed under Apache License 2.0.
+
+The section DiophantineInput is adapted from David R. Jones,
+Equations in addition and the sum-of-divisors function are undecidable,
+commit 91baa34166b18e6e073220efbec77ecb61033d7b.
+https://github.com/davidrjones77/plus-sigma-undecidable/tree/91baa34166b18e6e073220efbec77ecb61033d7b/PlusSigmaH10/DPRM
+
+Source files BoundedQuantifier.lean and HilbertTenth.lean were combined.
+The imports, local infix expressions, tactic syntax and renamed library
+lemmas were adapted to Lean 4.33.1 and the open-math-agents checker.
+
+Integer coding lemmas in Astra486.Enc are adapted from the earlier
+Apache-2.0 proof of first-order decidability.
+https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/blob/7a78728/real-rootedness-of-first-order-polynomial-recurrences/lean/mo-486445.R1.H2.lean

@@ -38,4 +38,4 @@ Use the [Left to Solve repository at the checked revision](https://github.com/le
 bash tools/check.sh proofs/mo-486445.R1.H2.lean
 ```
 
-The checked theorem is `OMA.solution`. The Lean file is also offered under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The [original question by Per Alexandersson](https://mathoverflow.net/questions/486445) for higher-order recurrences remains open.
+The checked theorem is `OMA.solution`. The Lean file is also offered under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The [solution of Per Alexandersson’s general question](../undecidability-of-real-rootedness-for-polynomial-recurrences/) proves undecidability when arbitrary finite orders are allowed.

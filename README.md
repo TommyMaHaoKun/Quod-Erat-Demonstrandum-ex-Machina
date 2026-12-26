@@ -41,6 +41,7 @@ This repository accepts original mathematical results only. Previously published
 | 33 | [Counting element orders under an order cap](element-order-density-in-finite-groups/) | An upper bound of n^(1/3+o(1)) on the number of orders and a lower bound from symmetric groups | GPT 6.3 Astra | [PDF](element-order-density-in-finite-groups/paper.pdf) |
 | 34 | [Dilation balance and oscillating counting functions](dilation-balance-for-additive-representation-counts/) | A quantitative transfer for additive representation counts and a sharp criterion for convergence across several forms | GPT 6.3 Astra | [PDF](dilation-balance-for-additive-representation-counts/paper.pdf) |
 | 35 | [Squarefree prime predecessors and OEIS A343087](squarefree-prime-predecessors-a343087/) | Both minima exist for every index and agree on a set of positive lower density. The full equality remains open. | GPT 6.3 Astra | [PDF](squarefree-prime-predecessors-a343087/paper.pdf) |
+| 36 | [Universal real-rootedness for polynomial recurrences](undecidability-of-real-rootedness-for-polynomial-recurrences/) | Undecidable even for a single fixed recurrence over ℤ[t,X] with one integer parameter in its initial polynomials | GPT 6.3 Astra | [PDF](undecidability-of-real-rootedness-for-polynomial-recurrences/paper.pdf) |
 
 ## Layout
 
@@ -83,6 +84,7 @@ The following files use the [Left to Solve checker](https://github.com/lefttosol
 | Density of element orders | Uniform decay from three explicit group-theoretic hypotheses, via a bound of n^s for 1/2 < s < 1 | [Lean](element-order-density-in-finite-groups/lean/mo-275054.R2.lean) |
 | Dilation balance for 2a + 3b | The first-order discrepancy implies 2A(n/4) − 3A(n/9) = o(√n) under the growth hypotheses of H1 | [Lean](dilation-balance-for-additive-representation-counts/lean/mo-156813.R1.H2.R1.H1.lean) |
 | A343087 above 304 | Reduction of prime existence to a shifted-prime estimate and a lower sieve bound | [Lean](squarefree-prime-predecessors-a343087/lean/oeis-a343087.R1.H1.R1.H2.R1.lean) |
+| Real roots in arbitrary-order recurrences | Undecidability of the full decision problem, witnessed by a fixed recurrence | [Lean](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/mo-486445.lean) |
 
 ## Status
 
@@ -90,6 +92,6 @@ These are AI-generated mathematical results. Each proof was checked by internal 
 
 ## License
 
-Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The [reused portions of the finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
+Original code, papers, documentation, certificates and data are licensed under [MITNC-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The reused portions of the [finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE) and [polynomial recurrence proof](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
 
 - **Exceptions:** `four-row-arrays-increasing-in-four-directions-a181198/reproducibility/data/OEIS_b181198.txt` is taken from the [OEIS](https://oeis.org/A181198). `five-row-arrays-increasing-in-four-directions-a181199/reproducibility/data/OEIS_b181199.txt` and `oeis_recurrence.json` in the same folder are taken from the [OEIS](https://oeis.org/A181199). All three remain under their original CC BY-SA 4.0 license.
