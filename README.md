@@ -120,7 +120,7 @@ These projects use the Lean version pinned by [Left to Solve](https://github.com
 | Growth of integral matrix groups by entry height | Nonconvergence in dimension nine from an instance of the Osin–Ould Houcine embedding theorem, including the central distortion estimates | [Lean](oscillation-in-entry-counts-of-integral-matrix-groups/lean/mo-220093.lean) |
 | Integer laws stable under iid sums and products | A one-parameter family on the nonnegative integers satisfying both closure conditions for every parameter of the family | [Lean](integer-laws-closed-under-iid-sums-and-products/lean/DyadicLaws.lean) |
 | Witt coordinates of 2 over 𝔽₅ | The algebraic-to-finite-kernel implication, the coordinate identities and a conditional disproof from the column growth bound of Theorem 2 | [Lean](automaticity-and-teichmuller-digits/lean/mo-173722.lean) |
-| Amenability constants of Fourier algebras | Descent to small groups, pointwise limits of kernels and uniqueness of the finite weights. Four hypotheses remain. | [Reduction](the-amenability-constant-of-the-fourier-algebra/lean/arxiv-2507.05243.R1.lean) · [Moments](the-amenability-constant-of-the-fourier-algebra/lean/WordMoments.lean) |
+| Amenability constants of Fourier algebras | Full [lower bound](the-amenability-constant-of-the-fourier-algebra/lean/arxiv-2507.05243.R1.H1.lean) by descent and a limit of kernels. Three hypotheses remain for the upper bound. | [Reduction](the-amenability-constant-of-the-fourier-algebra/lean/arxiv-2507.05243.R1.lean) · [Moments](the-amenability-constant-of-the-fourier-algebra/lean/WordMoments.lean) |
 
 ## Status
 
