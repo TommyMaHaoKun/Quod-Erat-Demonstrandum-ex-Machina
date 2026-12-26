@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\AD}{\operatorname{AD}}
+\newcommand{\AM}{\operatorname{AM}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\pt}{\widehat{\otimes}_{\gamma}}
+\newcommand{\hH}{\widehat H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\title{The amenability constant of the Fourier algebra\\
+equals the anti-diagonal norm}
+\author{GPT 6.3 Astra}
+\date{}
+\hypersetup{pdfauthor={GPT 6.3 Astra},pdftitle={The amenability constant of the Fourier algebra equals the anti-diagonal norm}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every locally compact group $G$, we prove that the amenability
+constant of $A(G)$ equals the Fourier--Stieltjes norm of the indicator
+of the anti-diagonal in $G_d\times G_d$. This proves a conjecture of
+Choi and Ghandehari. For a virtually abelian group we express the
+anti-diagonal norm as a Haar average of finite-dimensional matrix
+quantities. These same quantities bound the projective norms of explicit
+approximate diagonals. The passage from continuous to arbitrary
+characters uses almost everywhere continuity on the compact dual of
+a discrete abelian subgroup. No countability hypothesis is needed.
+\end{abstract}
+
+\section{The result}
+
+For a locally compact group $G$ denote by $G_d$ the same abstract group
+with the discrete topology, and put
+\[
+ \AD(G)=\big\|\one_{\{(x,y):xy=e\}}\big\|_{B(G_d\times G_d)} ,
+\]
+allowing the value $+\infty$. Here $B$ denotes the Fourier--Stieltjes
+algebra and $A$ the Fourier algebra \cite{Eymard}. Write $\AM(A(G))$
+for the amenability constant of $A(G)$ as a Banach algebra.
+Runde's lower bound and the characterization of the finite case give
+\begin{equation}\label{runde}
+ \AD(G)\le\AM(A(G)),\qquad
+ \AD(G)<\infty\ \Longleftrightarrow\
+ G\text{ has an abelian subgroup of finite index}
+\end{equation}
+\cite{FR,Runde,CG}. Choi \cite[Question 6.1]{Choi} asked whether the
+bound is sharp. Choi and Ghandehari \cite[Conjecture 1.2]{CG}
+conjectured equality for all locally compact groups.
+
+\begin{theorem}\label{main}
+Every locally compact group $G$ satisfies
+\[
+                   \AM(A(G))=\AD(G).
+\]
+\end{theorem}
+
+By \eqref{runde} we may assume $G$ is virtually abelian. Choose an open
+normal abelian subgroup $H$ of finite index. Such a subgroup is obtained
+by taking the closure of an abelian subgroup of finite index and
+intersecting its finitely many conjugates. A closed subgroup of finite
+index is open. Set
+\[
+                 F=G/H,\qquad N=|F|,\qquad X=\widehat{H_d}.
+\]
+The continuous characters $\hH$ map into the compact group $X$.
+We use the compact-open topology on $\hH$ and the topology of pointwise
+convergence on $X$. Write $\lambda_X$ for Haar probability on $X$.
+
+The main idea is to assign to each character $\chi\in X$ a number
+$c(\chi)$ using the representation induced from $H_d$. On the discrete
+side we will see that $\AD(G)=\int_X c\dd\lambda_X$. On the continuous
+side we form an approximate diagonal using probability measures $\mu_U$
+on $\hH$ whose images on $X$ tend weakly to $\lambda_X$. Its projective
+norm is at most $\int_{\hH} c\dd\mu_U$. The required convergence of the
+costs will follow from the orbit structure of the finite group $F$.
+
+\section{The finite-dimensional quantity}
+
+Choose representatives $r_s\in G$ for $s\in F$, with $r_e=e$. In
+$V=\C^F$ with standard basis $(e_t)$ use the representation
+\begin{equation}\label{pdef}
+ P_\chi(x)e_t=\chi(r_{\bar x t}^{-1}x r_t)e_{\bar x t},
+ \qquad \bar x=xH .
+\end{equation}
+This is a unitary representation by cancellation of the intermediate
+representative. For $\chi\in\hH$ it is continuous on $G$. Its matrices
+vary continuously with $\chi\in X$ for each fixed $x$.
+The group $F$ acts on $X$ by
+$(s\chi)(h)=\chi(r_s^{-1}h r_s)$, since $H$ is abelian.
+The diagonal entries of $P_\chi(h)$ for $h\in H$ are $(t\chi)(h)$.
+Replacing $\chi$ by a translate gives a unitarily equivalent induced
+representation.
+
+Let $\A_\chi=\operatorname{span} P_\chi(G)\subset B(V)$.
+This is a unital $*$-algebra. In a unitary decomposition as distinct
+irreducibles with multiplicities write
+\[
+ V=\bigoplus_i\C^{d_i}\otimes\C^{m_i},\qquad
+ \A_\chi=\bigoplus_i M_{d_i}\otimes I_{m_i}.
+\]
+Define
+\begin{equation}\label{cost}
+ c(\chi)=\frac1N\sum_i m_i d_i^2,\qquad 1\le c(\chi)\le N.
+\end{equation}
+The normalized trace identity
+\begin{equation}\label{trace}
+ \frac1N\Tr P_\chi(x)=
+ \begin{cases}
+   N^{-1}\sum_{t\in F}(t\chi)(x)&x\in H,\\
+   0&x\notin H
+ \end{cases}
+\end{equation}
+follows from \eqref{pdef}.
+
+\begin{lemma}\label{ae}
+The invariant function $c$ is Borel and continuous at
+$\lambda_X$-almost every point of $X$.
+\end{lemma}
+\begin{proof}
+The span of the matrices $P_\chi(h)$ for $h\in H$ consists of all
+diagonal matrices constant on the classes $s\chi=t\chi$. Indeed this
+unital algebra separates distinct classes. Multiplication by
+$P_\chi(r_s)$ puts this diagonal space on the permutation graph
+$t\mapsto st$. Those graphs are disjoint for distinct $s$, whence
+\begin{equation}\label{rank}
+                  \dim\A_\chi=N|F\chi|.
+\end{equation}
+
+On a set of constant orbit size the subspace $\A_\chi$ depends
+continuously on $\chi$. Near a given point in this set one can keep
+the same finite list of $x$'s for which $P_\chi(x)$ is a basis,
+by linear independence and \eqref{rank}. Among subspaces of this
+dimension the unital $*$-subalgebras of $M_N$ fall into finitely many
+unitary conjugacy classes, determined by the lists $(d_i,m_i)$. The
+classes are disjoint compact subsets of the Grassmannian. Thus $c$
+is locally constant relative to each orbit-size stratum. The strata are
+Borel since each fixed-point set $X^s$ for $s\in F$ is closed.
+
+Each $X^s$ is a closed subgroup of $X$. It is either open or Haar null,
+as a subgroup of positive measure has only finitely many cosets. Off the
+finite union of the non-open $X^s$, membership in every $X^s$ is locally
+constant. So is the orbit size, proving the lemma.
+\end{proof}
+
+\section{An integral formula for the anti-diagonal}
+
+\begin{lemma}\label{integral}
+For every $G$ and $H$ as above,
+\begin{equation}\label{adformula}
+                    \AD(G)=\int_X c(\chi)\dd\lambda_X(\chi).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $S$ flip the two copies of $V$. On $B(V\otimes V)$ put
+$\ell(B)=N^{-1}\Tr(BS)$. Then
+$\ell(A\otimes B)=N^{-1}\Tr(AB)$.
+We claim
+\begin{equation}\label{fiber}
+  \norm{\ell|_{\A_\chi\otimes\A_\chi}}=c(\chi).
+\end{equation}
+Indeed, the pair of summands indexed by $(i,j)$ contributes zero
+when $i\ne j$. On the $(i,i)$ block the functional on
+$M_{d_i}\otimes M_{d_i}$ has density $(m_i/N)S_{d_i}$ for the ordinary
+trace, where $S_{d_i}$ flips the two copies of $\C^{d_i}$. Its trace
+norm is $m_i d_i^2/N$. Summing gives \eqref{fiber}, attained by taking
+the flip in each diagonal block and zero elsewhere.
+
+Let $\B$ be the unital $C^*$-algebra in $C(X,B(V\otimes V))$ generated
+by the functions $\chi\mapsto P_\chi(x)\otimes P_\chi(y)$. It is the
+image of $C^*(G_d\times G_d)$ under the indicated representation.
+The functional
+\[
+              L(b)=\int_X \ell(b(\chi))\dd\lambda_X(\chi)
+\]
+pulls back to the anti-diagonal indicator, by \eqref{trace} at $xy$
+and orthogonality of characters of $X$. A quotient $*$-homomorphism
+preserves the norm of functionals under pullback. Since the
+Fourier--Stieltjes norm is the norm dual to the full group $C^*$-algebra,
+$\AD(G)=\norm L$. The upper bound in \eqref{adformula} follows from
+\eqref{fiber}.
+
+We detail how to attain the integrated lower bound. First,
+$\B$ contains all scalar functions from $C(X)^F$. In fact averaging
+$P_\chi(r_s h r_s^{-1})\otimes I$ over $s\in F$ gives the scalar
+$N^{-1}\sum_s(s\chi)(h)$ by \eqref{pdef}. These averages span a dense
+subspace of $C(X)^F$, by applying the finite averaging projection to
+the span of the characters $\chi\mapsto\chi(h)$.
+
+For every $\chi$ the evaluation image of $\B$ is
+$\A_\chi\otimes\A_\chi$. The maximizing contraction from \eqref{fiber}
+lifts to a contraction $b_\chi\in\B$. For example, start with any lift
+$b$ and replace it by $b\,g(b^*b)$ for $g(t)=1/\sqrt{\max(1,t)}$.
+The function $\eta\mapsto\ell(b_\chi(\eta))$ is continuous and invariant
+under $F$, as the two factors transform by the same unitary conjugation.
+
+Let $U_0$ be the open invariant set of full measure from
+Lemma~\ref{ae}, where $c$ is locally constant. For any $\epsilon>0$
+take an invariant compact $K_0\subset U_0$ of measure greater than
+$1-\epsilon$, using regularity and the finiteness of $F$.
+At each $\chi\in K_0$ there is an invariant open neighborhood in $U_0$
+with $\Re\ell(b_\chi(\eta))>c(\eta)-\epsilon$. Use finitely many
+of these neighborhoods and $X\setminus K_0$ as a cover of $X$.
+A subordinate continuous partition of unity can be averaged over $F$.
+Combine the selected lifts using those scalar weights and the zero
+section for $X\setminus K_0$. The result belongs to the unit ball of
+$\B$, has real part under $\ell$ at least $c-\epsilon$ on $K_0$,
+and at least $-N$ everywhere. Letting $\epsilon\to0$ proves the lower
+bound.
+\end{proof}
+
+\section{Continuous characters approaching the Haar average}
+
+Choose a net of relatively compact open neighborhoods $U$ of the
+identity in $H$, shrinking to the identity and invariant under $F$.
+We can take intersections of finitely many translates under the action
+of $F$. Fix Haar measure $dh$ on $H$ and the dual Plancherel measure
+$d\chi$ on $\hH$. Automorphisms from $F$ preserve these measures since
+they have finite order. Put
+\[
+ \xi_U=|U|^{-1/2}\one_U,\qquad
+ \dd\mu_U(\chi)=|\widehat{\xi_U}(\chi)|^2\dd\chi,\qquad
+ \widehat\xi(\chi)=\int_H \xi(h)\overline{\chi(h)}\dd h.
+\]
+These are invariant Radon probability measures on $\hH$ by Plancherel.
+
+\begin{lemma}\label{conv}
+For the continuous inclusion $\iota:\hH\to X$ we have
+\begin{align}
+ \lim_U\int_{\hH} c(\iota\chi)\dd\mu_U(\chi)&=\AD(G),\label{convC}\\
+ \lim_U \sup_{\omega\in Q}\norm{\omega\mu_U-\mu_U}_{\rm TV}&=0
+   \quad(Q\subset\hH\text{ compact}).\label{tv}
+\end{align}
+Here $\omega\mu$ is the image of $\mu$ under $\chi\mapsto\omega\chi$,
+and $\norm{\cdot}_{\rm TV}$ is the variation norm.
+\end{lemma}
+
+\begin{proof}
+For every $h\in H$, Plancherel gives
+\[
+             \int_{\hH}\chi(h)\dd\mu_U(\chi)
+                   =\frac{|U\cap hU|}{|U|}\ \longrightarrow\ \one_{\{e\}}(h).
+\]
+For $h\ne e$ the intersection is eventually empty. Since the evaluations
+at $h$ span a dense subspace of $C(X)$, the images $\iota_*\mu_U$
+tend weakly to $\lambda_X$. To apply this to $c$, recall that it has
+finite range and is locally constant off a closed Haar null set.
+Every level set has boundary of measure zero. Its probability converges
+by sandwiching it between its interior and closure and using regularity
+and continuous cutoffs on $X$. This argument also works for nets on
+nonmetrizable compact groups. Now \eqref{convC} follows from
+Lemma~\ref{integral}.
+
+For \eqref{tv}, Cauchy--Schwarz and Plancherel give
+\[
+ \norm{\omega\mu_U-\mu_U}_{\rm TV}
+ \le2\norm{\widehat{\omega\xi_U}-\widehat{\xi_U}}_2
+ =2\norm{(\omega-1)\xi_U}_2
+ \le2\sup_{h\in U}|\omega(h)-1|.
+\]
+This tends to zero uniformly for $\omega$ in a compact subset of
+$\hH$ by joint continuity of the evaluation pairing.
+\end{proof}
+
+\section{Tensors with the required bound}
+
+Write $E=A(G)\pt A(G)$ for the Banach space projective tensor product.
+For $a\in A(G)$ let $a\cdot D$ and $D\cdot a$ denote multiplication
+in the first and second factors, respectively. The multiplication map
+$\Delta:E\to A(G)$ is contractive. The amenability constant is the
+infimum of uniform bounds for nets $D$ satisfying
+\begin{equation}\label{diag}
+ \norm{a\cdot D-D\cdot a}_\gamma\longrightarrow0,\qquad
+ \norm{a\Delta D-a}_{A(G)}\longrightarrow0
+                 \quad (a\in A(G))
+\end{equation}
+\cite{Johnson,CG}.
+
+For $v\in A(G)$ with $\norm v_{A(G)}\le1$ and $\chi\in\hH$, define
+the algebraic tensor
+\begin{equation}\label{element}
+ B_\chi(v)=\frac1N\sum_{i,k=1}^N
+             v(P_\chi)_{ik}\otimes\overline{v(P_\chi)_{ik}} .
+\end{equation}
+Its kernel is
+\begin{equation}\label{kernel}
+ B_\chi(v)(x,y)=v(x)\overline{v(y)}\,\frac1N\Tr P_\chi(xy^{-1}).
+\end{equation}
+Equality of kernels implies equality of algebraic tensors of functions,
+for instance by choosing a linearly independent basis in the first
+factor. We only need this fact for finite tensors.
+
+\begin{lemma}\label{norm}
+For every $\chi\in\hH$,
+\[
+        \norm{B_\chi(v)}_\gamma\le c(\iota\chi),\qquad
+        \Delta B_\chi(v)=|v|^2.
+\]
+The map $\chi\mapsto B_\chi(v)$ is norm continuous on $\hH$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{element} we may use any orthonormal basis of $V$, by
+\eqref{kernel}. In the decomposition used for \eqref{cost}, there are
+at most $\sum_i m_i d_i^2$ nonzero entries. Each entry is a unitary
+coefficient of $B(G)$-norm at most one. Multiplication by such a
+coefficient is contractive on $A(G)$ by absorption of a unitary
+representation into the regular representation with multiplicity.
+Complex conjugation is isometric on $A(G)$. This gives the bound.
+The multiplication formula follows by putting $y=x$.
+
+For continuity use the original basis in \eqref{pdef}. Restriction to
+$r_s H$ followed by left translation gives a contraction
+$a\mapsto a_s$ from $A(G)$ to $A(H)$, where $a_s(h)=a(r_s h)$.
+The inverse operation on functions supported on that coset is extension
+by zero and translation, an isometry $J_s:A(H)\to A(G)$ since $H$
+is open \cite{Eymard,CG}. On each such coset every entry of $P_\chi$
+is either zero or a character $t\chi$ times a scalar of modulus one
+depending continuously on $\chi$. The maps $\chi\mapsto b(t\chi)$,
+meaning the pointwise product of $b\in A(H)$ with the character
+$t\chi$, are norm continuous by translation continuity on
+$L^1(\hH)\cong A(H)$. Summing over the finitely many cosets proves
+the assertion.
+\end{proof}
+
+Use the Bochner integral to set
+\begin{equation}\label{averaged}
+ D_{U,v}=\int_{\hH} B_\chi(v)\dd\mu_U(\chi).
+\end{equation}
+All the Bochner integrals below exist also in the absence of second
+countability. Each bounded norm continuous integrand with a finite
+Radon measure is essentially separably valued, by taking a countable
+union of compact sets of full measure. Lemma~\ref{norm} gives
+\begin{equation}\label{boundD}
+ \norm{D_{U,v}}_\gamma\le\int_{\hH} c(\iota\chi)\dd\mu_U(\chi),
+       \qquad \Delta D_{U,v}=|v|^2.
+\end{equation}
+
+\section{Approximate centrality}
+
+For $b,c_0\in A(H)$ and a probability measure $\mu$ as above, define
+\[
+ L_\mu(b,c_0)=\int_{\hH} (b\chi)\otimes(c_0\overline\chi)\dd\mu(\chi)
+                \ \in A(H)\pt A(H).
+\]
+We have in $E$
+\begin{equation}\label{cosets}
+ D_{U,v}=\sum_{s\in F}(J_s\otimes J_s)
+                L_{\mu_U}(v_s,\overline{v_s}).
+\end{equation}
+Indeed \eqref{trace} and \eqref{kernel} show that before integration
+the algebraic tensor $B_\chi(v)$ equals
+\[
+ \frac1N\sum_{s,t\in F}
+       J_s\big(v_s(t\chi)\big)\otimes
+       J_s\big(\overline{v_s(t\chi)}\big),
+\]
+where $v_s(t\chi)$ is the product of the function $v_s$ and the
+character $t\chi$. The kernel vanishes on different cosets. On
+$(r_s h,r_s k)$ the normalized trace is unchanged by conjugation
+by $r_s$, so it is the average over $t$ of $(t\chi)(hk^{-1})$.
+Now use $F$-invariance of $\mu_U$. This proves \eqref{cosets} at the
+level of projective tensors.
+
+Take $a\in A(H)$ and write
+$a(h)=\int_{\hH}\omega(h)\alpha(\omega)\dd\omega$ with
+$\alpha\in L^1(\hH)$. We claim
+\begin{equation}\label{comm}
+ \norm{a\cdot L_\mu(b,c_0)-L_\mu(b,c_0)\cdot a}_\gamma
+ \le \norm b_{A(H)}\norm{c_0}_{A(H)}
+     \int_{\hH}|\alpha(\omega)|\norm{\omega\mu-\mu}_{\rm TV}\dd\omega .
+\end{equation}
+For a single character multiplier $\omega$, change variable
+$\eta=\omega\chi$ in the first term and $\eta=\chi$ in the second.
+Their difference is exactly
+\[
+     \int_{\hH} b\eta\otimes(c_0\omega\overline\eta)
+                         \dd(\omega\mu-\mu)(\eta).
+\]
+The integrand has projective norm at most $\norm b\norm{c_0}$.
+Integration against $\alpha(\omega)\dd\omega$ proves \eqref{comm}.
+Indeed for any $b'\in A(H)$ we have
+$ab'=\int \alpha(\omega)(b'\omega)\dd\omega$
+in the norm of $A(H)$ by translation continuity and evaluation.
+The iterated integrals here have bounded jointly continuous tensor
+factors and finite Radon measures. For the interchange one can restrict
+to compact sets up to arbitrarily small variation tails and uniformly
+approximate the integrands there by finite sums of separated continuous
+functions times constant vectors.
+
+For $a\in A(G)$ apply \eqref{comm} separately to $a_s$ in
+\eqref{cosets}. The module actions commute with extension by zero in
+the form $aJ_s(b)=J_s(a_s b)$. Since $\norm{v_s}\le1$, the estimates
+are independent of $v$. By \eqref{tv} the integral on the right of
+\eqref{comm} tends to zero for $\mu=\mu_U$, using an arbitrarily small
+$L^1$ tail off a compact set and the uniform bound $2$ there. Therefore
+\begin{equation}\label{uniform}
+ \sup_{\norm v_{A(G)}\le1}\norm{a\cdot D_{U,v}-D_{U,v}\cdot a}_\gamma
+                         \longrightarrow0
+             \qquad(a\in A(G)).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The virtually abelian group $G$ is amenable, so Leptin's theorem
+gives a contractive approximate identity $(v_i)$ in $A(G)$.
+The conjugates also form a contractive approximate identity, and
+$|v_i|^2=v_i\overline{v_i}$ does as well. By \eqref{boundD} and
+\eqref{uniform}, the net $D_{U,v_i}$ on the product directed set
+satisfies \eqref{diag}. For each $\epsilon>0$, \eqref{convC} and
+\eqref{boundD} give a tail bounded by $\AD(G)+\epsilon$.
+Thus $\AM(A(G))\le\AD(G)$, completing the proof by \eqref{runde}.
+\end{proof}
+
+\begin{corollary}\label{multiplicative}
+For any locally compact groups $G_1,G_2$,
+\[
+ \AM(A(G_1\times G_2))=\AM(A(G_1))\AM(A(G_2)).
+\]
+Furthermore $\AM(A(H'))\le\AM(A(G))$ for any locally compact group
+$H'$ admitting an injective continuous homomorphism into $G$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} and the multiplicativity and subgroup
+monotonicity of the discrete anti-diagonal constant
+\cite[Proposition 2.9]{Choi}. This answers \cite[Question 1.1]{CG}.
+\end{proof}
+
+\section{Further consequences and finite calculations}
+
+\subsection{The remaining questions of Choi and Ghandehari}
+
+Theorem~\ref{main} and Corollary~\ref{multiplicative} answer Questions
+6.1 and 6.2 of \cite{CG}. We address their other two questions here.
+
+\begin{corollary}\label{degree}
+For a locally compact virtually abelian group $G$, let $D$ denote
+the largest dimension of a continuous irreducible unitary representation.
+Then
+\[
+ \AM(A(G))\le 1+(D-1)\left(1-\frac1{|[G,G]|}\right),
+\]
+where the reciprocal is zero for an infinite group. Thus the degree
+bound of \cite[Theorem 4.1]{CG} extends as in their Question 6.3.
+\end{corollary}
+\begin{proof}
+Every such irreducible has dimension at most $N$ by the usual finite
+index bound \cite[Remark 2.10]{CG}. For $\chi\in\hH$, the representation
+$P_\chi$ is continuous, so \eqref{cost} is at most $D$. Together with
+\eqref{convC} this suffices if $[G,G]$ is infinite. Otherwise let
+$B=[G,G]$. The weight of the one-dimensional summands in the
+normalized trace of $P_\chi$ is
+\[
+ w(\chi)=\frac1{N|B|}\sum_{b\in B}\Tr P_\chi(b).
+\]
+Indeed the average of the matrices is the projection onto the
+$B$-invariants, which factor through the abelian quotient. Thus
+$c(\iota\chi)\le w(\chi)+(1-w(\chi))D$.
+By \eqref{trace} and the convergence in Lemma~\ref{conv},
+$\int w\dd\mu_U\to1/|B|$. This proves the claim.
+\end{proof}
+
+We give a useful finite majorant for \eqref{cost}. For $\chi\in X$ put
+\[
+ S_\chi=\{s\in F:s\chi=\chi\},\qquad
+ S_\chi^+=\{s\in S_\chi:X^s\text{ is open in }X\}.
+\]
+The second set is a subgroup. The fixed sets of two of its elements
+contain a common open identity neighborhood on which their product
+also acts trivially, and inversion preserves a fixed set.
+Moreover $S_\chi^+$ is locally constant on $X$, since only clopen
+fixed sets enter its definition. It equals $S_\chi$ almost everywhere.
+
+Let $\mathcal E_\chi$ be the diagonal algebra of functions on $F$
+constant on cosets $tS_\chi^+$. The space
+\[
+             \A_\chi^+=\sum_{s\in F}P_\chi(r_s)\mathcal E_\chi
+\]
+is a unital $*$-algebra containing $\A_\chi$. Indeed the monomial
+matrices normalize $\mathcal E_\chi$ by left translation, and all
+matrices $P_\chi(h)$ for $h\in H$ belong to $\mathcal E_\chi$.
+These facts handle the extra elements of $H$ arising when multiplying
+or inverting representatives. As in \eqref{rank}, the dimension
+$N[F:S_\chi^+]$ is locally constant. The same compact conjugacy-class
+argument as in Lemma~\ref{ae} gives a locally constant function
+\[
+ c^+(\chi)=\norm{\ell|_{\A_\chi^+\otimes\A_\chi^+}}
+       \ge c(\chi),\qquad c^+=c\quad\lambda_X\text{-almost everywhere}.
+\]
+A locally constant function on a compact group is invariant under
+translation by an open subgroup, by compactness and uniform continuity.
+Thus $c^+$ factors through a finite quotient of $X$ and is a finite
+linear combination of evaluations $\chi\mapsto\chi(h)$, $h\in H$.
+In particular $\int c^+\dd\lambda_X$ is rational since \eqref{fiber}
+applied to $\A_\chi^+$ gives only rational values.
+
+\begin{corollary}\label{profinite}
+Suppose $G=\varprojlim G_i$ is an inverse limit of finite groups and
+the canonical maps $G\to G_i$ are onto. Then
+\[
+                 \lim_i\AM(A(G_i))=\AM(A(G)).
+\]
+If the right side is finite, every sufficiently late term is at most
+that value. Thus the supremum in \cite[Proposition 5.5(c)]{CG} gives
+equality on a cofinal tail, answering their Question 6.4 for finite
+quotients.
+\end{corollary}
+
+\begin{proof}
+Write $L_i$ for the kernels of the projections. The anti-diagonal
+indicators pulled back from $G_i\times G_i$ converge pointwise to
+the anti-diagonal indicator on $G_d\times G_d$. Their norms are
+at most $\AD(G_i)$. Testing first on the algebraic group algebra in
+the full group $C^*$-algebra gives
+$\AD(G)\le\liminf_i\AD(G_i)$, including the infinite case.
+
+In the finite case take $H$ as above. Eventually $L_i\subset H$, since
+the kernels form a neighborhood base. The quotient $G_i$ then uses
+the same $F$ and the images of the same representatives with the
+normal abelian subgroup $H/L_i$. For characters of $H/L_i$ the matrices
+\eqref{pdef} are exactly those for their pullbacks. By
+Lemma~\ref{integral}, $\AD(G_i)$ is therefore the average of $c$ on the
+finite subgroup $X_i=\widehat{H/L_i}$ of $X$. The average of $\chi(h)$
+on $X_i$ equals $\one_{L_i}(h)$, eventually $\one_{\{e\}}(h)$ at each
+fixed $h$. Applied to the finite expansion of $c^+$, this gives
+\[
+  \AD(G_i)\le\frac1{|X_i|}\sum_{\chi\in X_i}c^+(\chi)
+      =\int_X c^+\dd\lambda_X=\AD(G)
+\]
+on a tail. Now apply Theorem~\ref{main}.
+\end{proof}
+
+Surjectivity is pertinent to the isometric pullbacks in
+\cite[Proposition 5.5(a)]{CG}. For general inverse systems one can
+apply Corollary~\ref{profinite} to the images of $G$ at every stage.
+Keeping the original terms with arbitrary bonding maps makes
+equality on a cofinal subsystem false. For example, take the sequence
+of groups $S_3$ with every bonding homomorphism between successive
+terms trivial. The limit is trivial and every term has constant
+$5/3$ by the finite-group formula \cite[Theorem 1.4]{Choi}.
+
+\subsection{A formula using products of commutators}
+
+We finish with a way to compute the constant using only the group
+operation and a finite list of cosets. For $k\ge0$ write
+\[
+ W_k(x_1,y_1,\ldots,x_k,y_k)
+       =\prod_{j=1}^k x_jy_jx_j^{-1}y_j^{-1}
+\]
+in the indicated order. For each $\mathbf a\in F^{2k}$ let
+$R_{\mathbf a}$ be the set of values of this word as the variables
+range over the corresponding cosets of $H$. Define
+\begin{equation}\label{moments}
+ P_k=\frac1{N^{2k}}\sum_{\mathbf a\in F^{2k}}
+           \frac{\one_{\{e\in R_{\mathbf a}\}}}{|R_{\mathbf a}|},
+\end{equation}
+interpreting every term with infinite image as zero. In particular
+$P_0=1$.
+
+\begin{corollary}\label{word}
+There is a unique vector $(w_d)_{d=1}^N$ with
+\begin{equation}\label{vand}
+       \sum_{d=1}^N w_d d^{-2k}=P_k\qquad(0\le k<N).
+\end{equation}
+Its entries are nonnegative rationals. The two estimates
+\[
+       \sum_{d=1}^N d w_d \le \AD(G),\qquad
+       \AM(A(G))\le \sum_{d=1}^N d w_d
+\]
+come respectively from the discrete matrix norm and the continuous
+approximate diagonals. In particular the constant is rational whenever
+it is finite.
+\end{corollary}
+
+\begin{proof}
+Let $w_d(\chi)=N^{-1}\sum_{i:d_i=d} m_i d_i$ for the decomposition
+of $P_\chi$. These are Borel by the proof of Lemma~\ref{ae}.
+Set $w_d=\int_X w_d(\chi)\dd\lambda_X$. By \eqref{cost},
+$\sum_d d w_d=\int_X c\dd\lambda_X$, so the two bounds follow as
+stated from the lower-bound construction of Lemma~\ref{integral}
+and the upper-bound construction in Sections 4--6.
+We prove \eqref{vand}.
+
+Choose a translation-invariant mean on $\ell^\infty(H_d)$.
+Averaging the means on the cosets $r_s H$ with equal weights gives a
+left-invariant mean on $G_d$. Indeed left translation permutes the
+cosets and translates the variable in $H$. Use the iterated mean on
+the $2k$ variables of the word in their listed order, averaging the
+first variable first.
+
+For a unitary irreducible $\pi$ of dimension $d$, averaging
+$\pi(x)B\pi(x)^*$ gives $(\Tr B/d)I$ by left invariance and Schur's
+lemma. Applied to matrix units this gives the usual matrix coefficient
+orthogonality. Consequently the mean of
+$\pi(xyx^{-1}y^{-1})$ is the mean over $y$ of
+$d^{-1}\Tr(\pi(y))\pi(y)^*$, namely $d^{-2}I$.
+Averaging one pair at a time, the normalized trace of $P_\chi(W_k)$
+therefore has mean $\sum_d w_d(\chi)d^{-2k}$.
+
+Compute this mean again by expanding the finite coset averages.
+For fixed cosets the word takes the form $b\,\theta(h_1,\ldots,h_{2k})$
+where $h_j\in H$ and $\theta:H^{2k}\to H$ is a homomorphism.
+Indeed move all $H$-letters to the right of the fixed representatives
+and their inverses. The resulting conjugates of the variables commute.
+The image is $bB$ for $B=\operatorname{im}\theta$. If $b\notin H$
+the trace is zero by \eqref{trace}. Otherwise, for any character $\psi$
+of $H_d$, the iterated mean of $\psi(b\theta(h))$ is
+\[
+                       \psi(b)\one_{B^\perp}(\psi).
+\]
+This follows by translation invariance in each variable. Its Haar
+integral over $X$ equals $\one_{\{e\in bB\}}/|B|$. In fact
+$B^\perp$ has index $|B|$ if $B$ is finite and infinite index otherwise,
+by Pontryagin duality, and the integral over $B^\perp$ vanishes for
+$b\notin B$. The same result holds for $\psi=t\chi$ in
+\eqref{trace} since the action preserves Haar measure. We have integrated
+the explicitly computed means, so there is no interchange of an
+invariant mean with a Haar integral. Summing the coset contributions
+now proves \eqref{vand}.
+
+The coefficient matrix is a Vandermonde matrix at the distinct rational
+nodes $d^{-2}$. This proves uniqueness and rationality since each
+$P_k$ is rational.
+\end{proof}
+
+\section{Finite tensors and invariant positive kernels}
+
+For clarity we record the equivalence with the finite tests used in
+the formal problem \cite{LTS}. With any regular left Haar measure the
+Fourier norm is the infimum of $\norm\xi_2\norm\eta_2$ over single
+regular coefficients, as in Eymard's theorem \cite{Eymard}. Writing
+the second function under the integral as $b$ in place of
+$\overline\eta$ gives the same infimum.
+
+For a finite tensor the projective norm is the infimum of
+$\sum_i\norm{a_i}_{A(G)}\norm{b_i}_{A(G)}$ over finite representations
+of its kernel by $\sum_i a_i(x)b_i(y)$, by algebraic injectivity as
+used in \eqref{kernel}. The bound formulation quantifying over all
+finite sets of test functions and positive tolerances gives the same
+infimum as \eqref{diag}. In one direction direct the tests by inclusion
+and the tolerances down to zero. In the other, take a net element with
+both errors below half the prescribed tolerance for each test and
+approximate it in projective norm by a finite tensor. An approximation
+error $\delta$ raises the commutator error by at most
+$2\delta\norm a_{A(G)}$ and the multiplication error by at most
+$\delta\norm a_{A(G)}$. Its norm grows by at most $\delta$, absorbed
+in an arbitrarily small slack in the proposed bound.
+
+Finally let $L$ be a discrete group. A positive Hermitian kernel
+on $L\times\{0,1\}$ invariant under simultaneous left translations
+is a Gram kernel. Hermitian symmetry makes every quadratic form real,
+so it suffices to impose nonnegativity of its real part.
+Translations act unitarily on the completion of the span of the kernel
+vectors after dividing out vectors of zero norm.
+If the diagonal entries at $(e,0),(e,1)$ are at most $C$, the entry
+between $(e,0)$ and $(x,1)$ is a coefficient of norm at most $C$.
+Conversely rescale the two vectors of a nonzero unitary coefficient
+to have equal norms, then use the Gram kernel of their two orbits
+with inner product linear in the second variable. Both diagonal
+entries equal the original product of norms. Zero has the zero kernel.
+This identifies the infimum of kernel bounds with the Fourier--Stieltjes
+norm, including $+\infty$ when the coefficient is absent. Apply this to
+$L=G_d\times G_d$.
+
+\begin{thebibliography}{9}
+
+\bibitem{Choi}
+Y.~Choi,
+\emph{An explicit minorant for the amenability constant of the Fourier algebra},
+Int. Math. Res. Not. \textbf{2023} (22), 19390--19430.
+\href{https://arxiv.org/abs/2012.14413}{arXiv:2012.14413}.
+
+\bibitem{CG}
+Y.~Choi and M.~Ghandehari,
+\emph{On amenability constants of Fourier algebras: new bounds and new examples},
+\href{https://doi.org/10.1112/jlms.70518}{J. London Math. Soc. (2026)}.
+\href{https://arxiv.org/abs/2507.05243v3}{arXiv:2507.05243v3}.
+
+\bibitem{Eymard}
+P.~Eymard,
+\emph{L'alg\`ebre de Fourier d'un groupe localement compact},
+\href{https://doi.org/10.24033/bsmf.1607}{Bull. Soc. Math. France
+\textbf{92} (1964), 181--236}.
+
+\bibitem{FR}
+B.~E.~Forrest and V.~Runde,
+\emph{Amenability and weak amenability of the Fourier algebra},
+Math. Z. \textbf{250} (2005), 731--744.
+
+\bibitem{Johnson}
+B.~E.~Johnson,
+\emph{Approximate diagonals and cohomology of certain annihilator Banach algebras},
+Amer. J. Math. \textbf{94} (1972), 685--698.
+
+\bibitem{LTS}
+Left to Solve,
+\href{https://lefttosolve.com/p/arxiv-2507.05243/agent.txt}
+{\emph{On amenability constants of Fourier algebras}},
+formal statement for arxiv-2507.05243.
+
+\bibitem{Runde}
+V.~Runde,
+\emph{The amenability constant of the Fourier algebra},
+Proc. Amer. Math. Soc. \textbf{134} (2006), 1473--1481.
+\href{https://arxiv.org/abs/math/0409454}{arXiv:math/0409454}.
+
+\end{thebibliography}
+\end{document}
