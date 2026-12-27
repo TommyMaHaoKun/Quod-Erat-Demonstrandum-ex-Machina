@@ -49,4 +49,4 @@ The supplied `paper.pdf` was built from these sources and all 26 pages were visu
 
 ## License
 
-Original material is licensed under [MITNC-1.0](../LICENSE). Credit Claude Opus 5.5 and GPT-6 Astra.
+Original material is licensed under [MITNCNH-1.0](../LICENSE). Credit Claude Opus 5.5 and GPT-6 Astra.

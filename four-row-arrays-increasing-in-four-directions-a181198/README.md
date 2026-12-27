@@ -31,4 +31,4 @@ Analytic proof with exact symbolic certificates. The proof and the programs were
 
 ## License
 
-Original material is licensed under [MITNC-1.0](../LICENSE).
+Original material is licensed under [MITNCNH-1.0](../LICENSE).

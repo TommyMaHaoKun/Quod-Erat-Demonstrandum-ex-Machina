@@ -31,4 +31,4 @@ Computer-assisted proof. The proof and the programs were produced by GPT-6 Astra
 
 ## License
 
-Original material is licensed under [MITNC-1.0](../LICENSE).
+Original material is licensed under [MITNCNH-1.0](../LICENSE).
