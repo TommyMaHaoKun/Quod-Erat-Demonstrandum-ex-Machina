@@ -68,5 +68,5 @@ certificate. The bounded literature audit does not establish worldwide priority.
 
 ## License
 
-Original material is licensed under [MITNCNH-1.0](../LICENSE). The mathematical target
+Original material is licensed under [MIT-X-1.0](../LICENSE). The mathematical target
 formula is reproduced with attribution to Kauers and Koutschan.

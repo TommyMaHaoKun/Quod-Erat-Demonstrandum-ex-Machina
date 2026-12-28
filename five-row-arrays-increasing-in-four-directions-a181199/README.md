@@ -48,4 +48,4 @@ Proof with exact symbolic certificates. The proof and the programs were produced
 
 ## License
 
-Original material is licensed under [MITNCNH-1.0](../LICENSE). The two OEIS-derived files in `reproducibility/data/` remain under the OEIS's CC BY-SA 4.0 license.
+Original material is licensed under [MIT-X-1.0](../LICENSE). The two OEIS-derived files in `reproducibility/data/` remain under the OEIS's CC BY-SA 4.0 license.

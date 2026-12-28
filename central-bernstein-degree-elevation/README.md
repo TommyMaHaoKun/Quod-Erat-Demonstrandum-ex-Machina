@@ -40,4 +40,4 @@ The coefficient formula and central maximum are attributed to Will Sawin.
 The original question is due to Peter Occil. The literature search found no
 previous complete proof of the exact finite bound in the inspected sources.
 
-Original material is licensed under [MITNCNH-1.0](../LICENSE).
+Original material is licensed under [MIT-X-1.0](../LICENSE).

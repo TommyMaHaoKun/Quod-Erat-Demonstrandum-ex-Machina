@@ -64,4 +64,4 @@ positive widths. It does not certify the paper's novelty claims, its
 literature survey, or every additional structural classification in the
 paper. Formal checking does not constitute external peer review.
 
-Original material is licensed under [MITNCNH-1.0](../../LICENSE).
+Original material is licensed under [MIT-X-1.0](../../LICENSE).
