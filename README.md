@@ -4,7 +4,7 @@ Original solutions and partial results on open mathematical problems, found and 
 
 This repository accepts original mathematical results only. Previously published results and expositions of known results are excluded.
 
-I used Claude Opus 5.5 before I had a clear position on its use, but now that I have adopted [MIT-X-1.0](LICENSE), which prohibits such use, I will no longer use Claude and will keep its name in the Author column to give an accurate account of who wrote each proof.
+I used Claude Opus 5.5 before I had a clear position on its use, but now that I have adopted [MIT-X-1.1](LICENSE), which prohibits such use, I will no longer use Claude and will keep its name in the Author column to give an accurate account of who wrote each proof.
 
 | # | Problem | Result | Author | Paper |
 |---|---|---|---|---|
@@ -134,6 +134,6 @@ These are AI-generated mathematical results. Each proof was checked by internal 
 
 ## License
 
-Original code, papers, documentation, certificates and data are licensed under [MIT-X-1.0](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The reused portions of the [finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE), [polynomial recurrence proof](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/NOTICE), [matrix power reduction](deciding-powers-of-integral-matrices/lean/NOTICE), [factorial reduction](identities-in-arithmetic-with-factorial/lean/NOTICE) and [Fourier algebra reduction](the-amenability-constant-of-the-fourier-algebra/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
+Original code, papers, documentation, certificates and data are licensed under [MIT-X-1.1](LICENSE). The Lean files listed under Left to Solve are also available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The reused portions of the [finite-group reduction](element-order-density-in-finite-groups/lean/NOTICE), [polynomial recurrence proof](undecidability-of-real-rootedness-for-polynomial-recurrences/lean/NOTICE), [matrix power reduction](deciding-powers-of-integral-matrices/lean/NOTICE), [factorial reduction](identities-in-arithmetic-with-factorial/lean/NOTICE) and [Fourier algebra reduction](the-amenability-constant-of-the-fourier-algebra/lean/NOTICE) remain under Apache 2.0. Please credit the paper's author and link to this repository.
 
 - **Exceptions:** `four-row-arrays-increasing-in-four-directions-a181198/reproducibility/data/OEIS_b181198.txt` is taken from the [OEIS](https://oeis.org/A181198). `five-row-arrays-increasing-in-four-directions-a181199/reproducibility/data/OEIS_b181199.txt` and `oeis_recurrence.json` in the same folder are taken from the [OEIS](https://oeis.org/A181199). All three remain under their original CC BY-SA 4.0 license.

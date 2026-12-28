@@ -48,4 +48,4 @@ the local verification record. Formal checking does not establish novelty
 or external peer review of the paper, and its scope is exactly the statement
 described above.
 
-Original material is licensed under [MIT-X-1.0](../../LICENSE).
+Original material is licensed under [MIT-X-1.1](../../LICENSE).

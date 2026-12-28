@@ -35,4 +35,4 @@ Analytic proof (Markov–WZ pair). The proof and the programs were produced by C
 
 ## License
 
-Original material is licensed under [MIT-X-1.0](../LICENSE).
+Original material is licensed under [MIT-X-1.1](../LICENSE).
