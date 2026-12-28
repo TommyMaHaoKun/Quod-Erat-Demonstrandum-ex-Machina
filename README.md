@@ -4,6 +4,8 @@ Original solutions and partial results on open mathematical problems, found and 
 
 This repository accepts original mathematical results only. Previously published results and expositions of known results are excluded.
 
+I used Claude Opus 5.5 before I had a clear position on its use, but now that I have adopted [MIT-X-1.0](LICENSE), which prohibits such use, I will no longer use Claude and will keep its name in the Author column to give an accurate account of who wrote each proof.
+
 | # | Problem | Result | Author | Paper |
 |---|---|---|---|---|
 | 1 | [Partitions into cubes: sharp log-concavity threshold](log-concavity-threshold-for-cube-partitions/) | T₃ = 15656 | GPT-6 Astra | [PDF](log-concavity-threshold-for-cube-partitions/paper.pdf) |
