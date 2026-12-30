@@ -31,4 +31,4 @@ Analytic proof (WZ certificate). The proof and the programs were produced by GPT
 
 ## License
 
-Original material is licensed under [MIT-X-1.3](../LICENSE).
+Original material is licensed under [MIT-X-1.4](../LICENSE).
