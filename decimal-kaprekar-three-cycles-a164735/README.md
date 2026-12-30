@@ -72,5 +72,5 @@ This computer-assisted proof was prepared by GPT-6 Astra and checked by
 independent AI review and the supplied exact verification programs. It has
 not undergone external human peer review and is not a Lean formalization.
 
-Original material is licensed under [MIT-X-1.2](../LICENSE). The target formula excerpt is
+Original material is licensed under [MIT-X-1.3](../LICENSE). The target formula excerpt is
 included with attribution to Kauers and Koutschan.
