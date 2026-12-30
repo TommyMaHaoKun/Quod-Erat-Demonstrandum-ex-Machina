@@ -79,4 +79,4 @@ See [VERIFICATION.md](VERIFICATION.md) for the build record and checked
 source hashes. This is formal verification of the stated mathematical
 result, not external peer review of the paper.
 
-Original material is licensed under [MIT-X-1.4](../../LICENSE).
+Original material is licensed under [MIT-X-1.5](../../LICENSE).

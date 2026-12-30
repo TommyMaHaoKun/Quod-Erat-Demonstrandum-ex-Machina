@@ -38,4 +38,4 @@ Analytic proof. The proof and the programs were produced by Claude Opus 5.5, an 
 
 ## License
 
-Original material is licensed under [MIT-X-1.4](../LICENSE).
+Original material is licensed under [MIT-X-1.5](../LICENSE).
